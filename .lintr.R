@@ -23,6 +23,14 @@ linters <- lintr::linters_with_defaults(
 
 # prevent warnings from lintr::read_settings:
 rm(snake_case_ACROs1)
+
+# `{ojs}` chunks hold Observable JavaScript, which Quarto runs in the browser.
+# lintr skips a chunk whose engine knitr knows and lints every other chunk as R,
+# so without this line it reports each OJS line as an R syntax error.
+# Register the engine name for lintr alone;
+# Quarto, not knitr, runs these chunks.
+knitr::knit_engines$set(ojs = function(options) NULL)
+
 exclusions <- list(
   `data-raw` = list(
     pipe_consistency_linter = Inf
