@@ -14,10 +14,10 @@ format:
 
 A figure with sliders redraws its curve or surface each time the reader moves one.
 Keep the ranges of its axes fixed by default,
-so that moving a slider moves the curve or surface relative to the axes
-(Ezra, 2026-11-29).
+so that moving a slider moves the curve or surface relative to the axes.
 A figure whose axes rescale to fit each redraw can look almost the same at every setting:
-the curve moves, and the axes move with it.
+the curve moves,
+and the axes move with it.
 
 ::: {.content-visible when-format="html"}
 
@@ -25,8 +25,9 @@ the curve moves, and the axes move with it.
 
 ## A line with fixed and rescaling axes
 
-The slider sets the slope $m$ of the line $y = m x$ for $x$ from 0 to 1.
-The left panel fixes its vertical axis at $-5$ to $5$,
+The slider sets the slope of a line through the origin,
+drawn for inputs from 0 to 1.
+The left panel fixes its vertical axis at `[-5, 5]`,
 and the right panel lets Observable Plot choose the vertical axis from the line.
 
 ```{ojs}
@@ -51,7 +52,8 @@ html`<div style="display:flex;flex-wrap:wrap;gap:2em">
 ```
 
 As the slope changes, the line on the left tilts.
-The line on the right stays a diagonal across the panel,
+For any slope but 0,
+the line on the right runs corner to corner across the panel,
 and only the tick labels change.
 
 :::
