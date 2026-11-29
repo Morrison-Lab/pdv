@@ -12,7 +12,8 @@ format:
 
 ## Keep the axes fixed under a slider
 
-A figure with sliders redraws its curve or surface each time the reader moves one.
+A figure with sliders redraws its curve or surface
+each time the reader moves one.
 Keep the ranges of its axes fixed by default,
 so that moving a slider moves the curve or surface relative to the axes.
 A figure whose axes rescale to fit each redraw can look almost the same at every setting:
@@ -51,7 +52,8 @@ html`<div style="display:flex;flex-wrap:wrap;gap:2em">
   ${fxPanel("Rescaling axes", {})}</div>`
 ```
 
-As the slope changes, the line on the left tilts.
+As the slope changes,
+the line on the left tilts.
 For any slope but 0,
 the line on the right runs corner to corner across the panel,
 and only the tick labels change.
