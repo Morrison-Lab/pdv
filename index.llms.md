@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:17:37 (PST)
+Last modified: 2026-12-07 14:42:57 (PST)
 
 # Welcome
 
@@ -14,6 +14,7 @@ These notes cover how to visualize data. Each page works through one plot, with 
 
 - [Plotting a Binary Outcome](chapters/binary-outcomes.llms.md): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.llms.md): how far apart a palette’s closest two colors are under simulated color vision deficiency.
+- [Placing Legends](chapters/legends.llms.md): put a figure’s legend below it, so the figure keeps its width on a phone.
 
 ## 0.2 Formats
 
