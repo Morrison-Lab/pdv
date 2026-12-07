@@ -2,9 +2,9 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "",
-    "text": "This site covers how to visualize data, for any document a reader sees on a page or a screen: lecture notes and slides, journal articles and reports, and books. Many articles, reports and books now have a web or ebook version as well as a print or PDF one, and readers may open that version on a phone. Each page states a rule once, then says under it where the advice differs by format, such as for slides or for print: a printed page has a fixed width and no phone layout. Each page works through one plot, with R and Python code side by side. The code runs when the site is built, so every figure comes from the data shown.\n\n\n\nPlotting a Binary Outcome: a rug and two histograms for a 0/1 outcome and a continuous feature.\nChoosing Colors: how far apart a palette’s closest two colors are under simulated color vision deficiency.\n\n\n\n\nEach page is available in these formats:\n\nan HTML web page;\nRevealJS slides, at the same address with -slides added to the page name;\na PDF handout and a Word document.",
+    "text": "Principles of Data Visualization covers how to visualize data, for any document a reader sees on a page or a screen: lecture notes and slides, journal articles and reports, and books. Many articles, reports and books now have a web or ebook version as well as a print or PDF one, and readers may open that version on a phone. Each page states a rule once, then says under it where the advice differs by format, such as for slides or for print: a printed page has a fixed width and no phone layout. Each page works through one plot, with R and Python code side by side. The code runs when the site is built, so every figure comes from the data shown.\n\n\n\nPlotting a Binary Outcome: a rug and two histograms for a 0/1 outcome and a continuous feature.\nChoosing Colors: how far apart a palette’s closest two colors are under simulated color vision deficiency.\n\n\n\n\nEach page is available in these formats:\n\nan HTML web page;\nRevealJS slides, at the same address with -slides added to the page name;\na PDF handout and a Word document.",
     "crumbs": [
       "Home"
     ]
@@ -12,7 +12,7 @@
   {
     "objectID": "index.html#pages",
     "href": "index.html#pages",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "",
     "text": "Plotting a Binary Outcome: a rug and two histograms for a 0/1 outcome and a continuous feature.\nChoosing Colors: how far apart a palette’s closest two colors are under simulated color vision deficiency.",
     "crumbs": [
@@ -22,7 +22,7 @@
   {
     "objectID": "index.html#formats",
     "href": "index.html#formats",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "",
     "text": "Each page is available in these formats:\n\nan HTML web page;\nRevealJS slides, at the same address with -slides added to the page name;\na PDF handout and a Word document.",
     "crumbs": [
@@ -32,21 +32,21 @@
   {
     "objectID": "index-slides.html#pages",
     "href": "index-slides.html#pages",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "0.1 Pages",
     "text": "0.1 Pages"
   },
   {
     "objectID": "index-slides.html#formats",
     "href": "index-slides.html#formats",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "0.2 Formats",
     "text": "0.2 Formats"
   },
   {
     "objectID": "index-slides.html#references",
     "href": "index-slides.html#references",
-    "title": "Visualization for Data Science",
+    "title": "Principles of Data Visualization",
     "section": "References",
     "text": "References"
   },

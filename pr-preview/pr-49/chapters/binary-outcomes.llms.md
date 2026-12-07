@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 13:01:27 (PST)
+Last modified: 2026-12-07 13:56:47 (PST)
 
 ## 0.1 Why a scatterplot fails
 
