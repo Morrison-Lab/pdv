@@ -14,8 +14,10 @@ format:
 
 Put a figure's legend below its plotting area by default,
 not beside it.
-Many readers open the notes on a phone,
+Many readers open a web page on a phone,
 whose screen is narrow and tall.
+That holds for lecture notes,
+and for the web version of a journal article or report.
 A figure shrinks to fit the width of the screen,
 so a legend beside the plotting area takes width from the plotting area,
 and everything in the figure gets smaller.
