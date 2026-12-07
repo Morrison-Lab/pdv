@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 12:52:07 (PST)
+Last modified: 2026-12-07 13:01:41 (PST)
 
 ## 0.1 Put the legend below the figure
 
@@ -64,6 +64,12 @@ A legend can go somewhere else in these cases:
 - **An inset legend that covers no data.** A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.
 
 For any other exception, say why in a comment next to the code that places the legend.
+
+## 0.4 Differences by format
+
+- **Web pages and ebooks.** The rule applies as stated. Check the figure at the width of a phone screen.
+- **Slides.** A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.
+- **Print and PDF.** A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.
 
 # References
 
