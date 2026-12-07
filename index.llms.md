@@ -1,14 +1,14 @@
-# Visualization Notes
+# Principles of Data Visualization
 
 Code
 
 Published
 
-Last modified: 2026-12-07 14:42:57 (PST)
+Last modified: 2026-12-07 14:48:55 (PST)
 
 # Welcome
 
-These notes cover how to visualize data. Each page works through one plot, with R and Python code side by side. The code runs when the site is built, so every figure comes from the data shown.
+*Principles of Data Visualization* covers how to visualize data, for any document a reader sees on a page or a screen: lecture notes and slides, journal articles and reports, and books. Many articles, reports and books now have a web or ebook version as well as a print or PDF one, and readers may open that version on a phone. Each page states a rule once, then says under it where the advice differs by format, such as for slides or for print: a printed page has a fixed width and no phone layout. Each page works through one plot, with R and Python code side by side. The code runs when the site is built, so every figure comes from the data shown.
 
 ## 0.1 Pages
 
