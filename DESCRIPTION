@@ -3,8 +3,8 @@ Title: Visualization for Data Science
 Version: 0.1.0
 Authors@R: 
     person("Ezra", "Morrison", email = "d.ezra.morrison@gmail.com", role = c("aut", "cre"))
-Description: Guidance on visualizing data, for lecture notes, articles,
-    reports and slides, as a Quarto website with R and Python code.
+Description: Guidance on visualizing data, for lecture notes, slides,
+    articles, reports and books, as a Quarto website with R and Python code.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

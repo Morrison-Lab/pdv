@@ -4,9 +4,9 @@
 \name{vds-package}
 \alias{vds}
 \alias{vds-package}
-\title{vds: Visualization Notes}
+\title{vds: Visualization for Data Science}
 \description{
-Notes on visualizing data, as a Quarto website with R and Python code.
+Guidance on visualizing data, for lecture notes, slides, articles, reports and books, as a Quarto website with R and Python code.
 }
 \seealso{
 Useful links:
