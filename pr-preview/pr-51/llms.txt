@@ -1,10 +1,11 @@
-# Visualization Notes
+# Principles of Data Visualization
 
-> Notes on visualizing data
+> Guidance on visualizing data
 
 ## Pages
 
-- [Visualization Notes](https://morrison-lab.github.io/vds/index.llms.md)
-- [Choosing Colors](https://morrison-lab.github.io/vds/chapters/colors.llms.md)
-- [Plotting a Binary Outcome](https://morrison-lab.github.io/vds/chapters/binary-outcomes.llms.md)
-- [Interactive Figures](https://morrison-lab.github.io/vds/chapters/interactive-figures.llms.md)
+- [Principles of Data Visualization](https://morrison-lab.github.io/pdv/index.llms.md)
+- [Interactive Figures](https://morrison-lab.github.io/pdv/chapters/interactive-figures.llms.md)
+- [Plotting a Binary Outcome](https://morrison-lab.github.io/pdv/chapters/binary-outcomes.llms.md)
+- [Choosing Colors](https://morrison-lab.github.io/pdv/chapters/colors.llms.md)
+- [Placing Legends](https://morrison-lab.github.io/pdv/chapters/legends.llms.md)
