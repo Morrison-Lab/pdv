@@ -45,6 +45,8 @@ website:
             href: chapters/colors.qmd
           - text: "Interactive Figures"
             href: chapters/interactive-figures.qmd
+          - text: "Placing Legends"
+            href: chapters/legends.qmd
     right:
       - icon: github
         href: https://github.com/Morrison-Lab/vds
@@ -68,6 +70,7 @@ website:
           - chapters/binary-outcomes.qmd
           - chapters/colors.qmd
           - chapters/interactive-figures.qmd
+          - chapters/legends.qmd
 
 callouty-theorem:
   thm:
