@@ -14,9 +14,9 @@ project:
     - "!latex-macros/"
 
 website:
-  title: "Visualization Notes"
+  title: "Visualization for Data Science"
   site-url: https://morrison-lab.github.io/vds/
-  description: "Notes on visualizing data"
+  description: "Guidance on visualizing data"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
   page-footer:

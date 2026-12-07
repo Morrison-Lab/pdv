@@ -1,9 +1,9 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# vds (Visualization Notes)
+# vds (Visualization for Data Science)
 
-Notes on visualizing data, as a [Quarto](https://quarto.org/) website with R and Python code.
+Guidance on visualizing data, for lecture notes, slides, articles, reports and books, as a [Quarto](https://quarto.org/) website with R and Python code.
 The site is at <https://morrison-lab.github.io/vds/>.
 
 ## Building the site

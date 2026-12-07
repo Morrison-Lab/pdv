@@ -4,7 +4,7 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`vds` is the Quarto website of visualization notes at <https://morrison-lab.github.io/vds/>,
+`vds` is the Quarto website of visualization guidance, for notes, slides, articles, reports and books, at <https://morrison-lab.github.io/vds/>,
 created from the `qwt` Quarto website template.
 Pages hold R and Python code that runs when the site is built.
 
