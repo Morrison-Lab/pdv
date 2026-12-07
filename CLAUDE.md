@@ -4,7 +4,7 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`vds` is the Quarto website of visualization notes at <https://morrison-lab.github.io/vds/>,
+`pdv` is the Quarto website of visualization guidance, for notes, slides, articles, reports and books, at <https://morrison-lab.github.io/pdv/>,
 created from the `qwt` Quarto website template.
 Pages hold R and Python code that runs when the site is built.
 
@@ -46,6 +46,7 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **R style**: respect `.lintr.R`. Run `lintr::lint_dir()` before declaring R changes done.
 - **Navigation**: `_quarto-website.yml` defines a docked sidebar because `page-navigation: true` builds its previous/next links from the sidebar. Add each new page to both the navbar and the sidebar, in the same order. Keep Home as the first sidebar entry and keep `page-navigation.html` included, which fixes the navbar highlighting that entry would otherwise break (see the README's "Page navigation" section).
 - **Quarto chunks**: prefer chunk options as YAML-style `#|` directives, not as inline `r, opt = val` arguments.
+- **Format differences**: state each rule once, as the general principle, and put what differs by format (web on a phone, slides, print or PDF) under that rule, in a subsection of the same page, never on a page of its own.
 
 ## Working in this repo
 

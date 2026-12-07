@@ -53,6 +53,13 @@ Always put a blank line before the start of a bullet-point list in markdown (`.m
 - Use bullet lists when the items are important and deserve emphasis
 - Technical lists (commands, file names, features) typically benefit from bullet format
 
+### Format Differences
+
+pdv covers figures in lecture notes, slides, articles, reports and books, in web, ebook and print editions.
+State each rule once, as the general principle,
+and put what differs by format (web on a phone, slides, print or PDF) under that rule,
+in a subsection of the same page, never on a page of its own.
+
 ## Code Chunks
 
 ### Code Folding
