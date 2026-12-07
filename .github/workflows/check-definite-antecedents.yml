@@ -1,0 +1,25 @@
+# Thin caller of Morrison-Lab/gha's reusable definite-antecedents check.
+#
+# Flags, on lines a PR adds, a bare demonstrative used as a pronoun
+# ("That holds for ..."), and a div or file whose first sentence opens with an
+# unlinked "The", "This", "That", "These" or "Those". It is diff-scoped, so it
+# never reflags older text. Blocking.
+#
+# Why it exists: a bare "That holds for lecture notes" reached review on
+# Morrison-Lab/vds#48 because vds ran no caller for this check.
+
+name: Check definite antecedents
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: Morrison-Lab/gha/.github/workflows/check-definite-antecedents.yml@v3
+    with:
+      globs: '*.qmd *.md *.Rmd'
+      # Vendored Quarto extensions and the macros submodule are not ours to edit.
+      paths-ignore: '_extensions/**,latex-macros/**'
+      fail: true
