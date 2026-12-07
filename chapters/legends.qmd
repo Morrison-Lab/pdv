@@ -137,8 +137,8 @@ say why in a comment next to the code that places the legend.
   as on this site,
   keep the legend below.
 - **Print and PDF.**
-  A printed page has a fixed width,
-  and nobody reads it on a phone,
+  A printed page has a fixed width
+  and no phone layout,
   so the reason for the rule does not apply.
   A figure drawn only for print may put its legend beside the plotting area,
   when the plotting area stays wide enough.
