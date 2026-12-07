@@ -1,5 +1,5 @@
 ---
-title: "Visualization for Data Science"
+title: "Principles of Data Visualization"
 format:
   html: default
   revealjs:
@@ -12,7 +12,7 @@ format:
 
 # Welcome {.unnumbered}
 
-*Visualization for Data Science* covers how to visualize data,
+*Principles of Data Visualization* covers how to visualize data,
 for any document a reader sees on a page or a screen:
 lecture notes and slides,
 journal articles and reports,

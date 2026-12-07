@@ -14,8 +14,8 @@ project:
     - "!latex-macros/"
 
 website:
-  title: "Visualization for Data Science"
-  site-url: https://morrison-lab.github.io/vds/
+  title: "Principles of Data Visualization"
+  site-url: https://morrison-lab.github.io/pdv/
   description: "Guidance on visualizing data"
   # https://quarto.org/docs/websites/website-llms.html --- use `llms-txt:`, not `llms:` (schema error)
   llms-txt: true
@@ -31,7 +31,7 @@ website:
   # Ctrl/Cmd-F (find in page) and Ctrl/Cmd-S (save). Keep only "/".
   search:
     keyboard-shortcut: ["/"]
-  repo-url: https://github.com/Morrison-Lab/vds
+  repo-url: https://github.com/Morrison-Lab/pdv
   repo-actions: [edit, issue, source]
   navbar:
     left:
@@ -47,7 +47,7 @@ website:
             href: chapters/interactive-figures.qmd
     right:
       - icon: github
-        href: https://github.com/Morrison-Lab/vds
+        href: https://github.com/Morrison-Lab/pdv
         aria-label: GitHub
 
   # The sidebar sets the previous/next page links, so keep it in the same
