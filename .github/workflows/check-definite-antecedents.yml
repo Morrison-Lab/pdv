@@ -6,7 +6,7 @@
 # never reflags older text. Blocking.
 #
 # Why it exists: a bare "That holds for lecture notes" reached review on
-# Morrison-Lab/vds#48 because vds ran no caller for this check.
+# Morrison-Lab/pdv#48 because pdv ran no caller for this check.
 
 name: Check definite antecedents
 
