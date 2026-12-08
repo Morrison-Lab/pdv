@@ -1,78 +1,78 @@
 /*-- scss:rules --*/
 
-// vds revealjs light/dark palette.
+// pdv revealjs light/dark palette.
 //
 // Quarto's `revealjs:` block only accepts a scalar `theme:` (no
 // `{light, dark}` map like the HTML format), so we layer this file on top
 // of the upstream `simple` theme via `theme: [simple, styles-reveal.scss]`
-// and switch palettes at runtime by toggling `body.vds-dark`. The toggle
-// button + persistence logic lives in `vds-reveal-toggle.html`; the
+// and switch palettes at runtime by toggling `body.pdv-dark`. The toggle
+// button + persistence logic lives in `pdv-reveal-toggle.html`; the
 // "Webpage version" link injected by `revealjs-html-links.lua` reads the
 // same vars so it stays legible in both modes.
 
 :root {
-  --vds-bg: #fff;
-  --vds-fg: #000;
-  --vds-heading: #000;
+  --pdv-bg: #fff;
+  --pdv-fg: #000;
+  --pdv-heading: #000;
   // reveal.js's #2a76dd is 4.44:1 on white, just under AA.
-  --vds-link: #1a64b8;
-  --vds-link-hover: #6ca0e8;
+  --pdv-link: #1a64b8;
+  --pdv-link-hover: #6ca0e8;
   // 0.99 (not 1) is a deliberate carryover from reveal.js's `simple` theme:
   // some browsers render fully-opaque selections on a different compositing
   // path, so the upstream theme uses 0.99. We keep it for consistency.
-  --vds-selection-bg: rgba(0, 0, 0, 0.99);
-  --vds-selection-fg: #fff;
-  --vds-border: rgba(0, 0, 0, 0.2);
-  --vds-muted: rgba(0, 0, 0, 0.5);
-  --vds-chip-bg: rgba(255, 255, 255, 0.8);
-  --vds-chip-bg-hover: rgba(255, 255, 255, 0.98);
+  --pdv-selection-bg: rgba(0, 0, 0, 0.99);
+  --pdv-selection-fg: #fff;
+  --pdv-border: rgba(0, 0, 0, 0.2);
+  --pdv-muted: rgba(0, 0, 0, 0.5);
+  --pdv-chip-bg: rgba(255, 255, 255, 0.8);
+  --pdv-chip-bg-hover: rgba(255, 255, 255, 0.98);
 }
 
 // Off-white and Parchment, the same palettes as the website's theme dropdown
-// (offwhite.scss). vds-reveal-toggle.html sets data-palette on <html>; Dark
-// stays the body.vds-dark class below. The attribute selector outranks :root.
-@mixin vds-palette($bg, $fg, $link, $link-hover, $muted) {
-  --vds-bg: #{$bg};
-  --vds-fg: #{$fg};
-  --vds-heading: #{$fg};
-  --vds-link: #{$link};
-  --vds-link-hover: #{$link-hover};
-  --vds-selection-bg: #{rgba($fg, 0.99)};
-  --vds-selection-fg: #{$bg};
-  --vds-border: #{rgba($fg, 0.25)};
-  --vds-muted: #{$muted};
-  --vds-chip-bg: #{rgba($bg, 0.85)};
-  --vds-chip-bg-hover: #{rgba($bg, 0.98)};
+// (offwhite.scss). pdv-reveal-toggle.html sets data-palette on <html>; Dark
+// stays the body.pdv-dark class below. The attribute selector outranks :root.
+@mixin pdv-palette($bg, $fg, $link, $link-hover, $muted) {
+  --pdv-bg: #{$bg};
+  --pdv-fg: #{$fg};
+  --pdv-heading: #{$fg};
+  --pdv-link: #{$link};
+  --pdv-link-hover: #{$link-hover};
+  --pdv-selection-bg: #{rgba($fg, 0.99)};
+  --pdv-selection-fg: #{$bg};
+  --pdv-border: #{rgba($fg, 0.25)};
+  --pdv-muted: #{$muted};
+  --pdv-chip-bg: #{rgba($bg, 0.85)};
+  --pdv-chip-bg-hover: #{rgba($bg, 0.98)};
 }
 
 html[data-palette="offwhite"] {
-  @include vds-palette(#f5f2ea, #2b2a27, #1a64b8, #134a88, #5f666d);
+  @include pdv-palette(#f5f2ea, #2b2a27, #1a64b8, #134a88, #5f666d);
 }
 
 html[data-palette="parchment"] {
-  @include vds-palette(#f1e8d0, #3a2f1f, #8a3b0f, #5e2808, #6b5a43);
+  @include pdv-palette(#f1e8d0, #3a2f1f, #8a3b0f, #5e2808, #6b5a43);
 }
 
-body.vds-dark {
-  --vds-bg: #1c1e20;
-  --vds-fg: #f8f9fa;
-  --vds-heading: #f8f9fa;
-  --vds-link: #42affa;
-  --vds-link-hover: #8dcffc;
-  --vds-selection-bg: rgba(248, 249, 250, 0.99);
-  --vds-selection-fg: #1c1e20;
-  --vds-border: rgba(248, 249, 250, 0.3);
-  --vds-muted: rgba(248, 249, 250, 0.7);
-  --vds-chip-bg: rgba(28, 30, 32, 0.85);
-  --vds-chip-bg-hover: rgba(28, 30, 32, 0.98);
+body.pdv-dark {
+  --pdv-bg: #1c1e20;
+  --pdv-fg: #f8f9fa;
+  --pdv-heading: #f8f9fa;
+  --pdv-link: #42affa;
+  --pdv-link-hover: #8dcffc;
+  --pdv-selection-bg: rgba(248, 249, 250, 0.99);
+  --pdv-selection-fg: #1c1e20;
+  --pdv-border: rgba(248, 249, 250, 0.3);
+  --pdv-muted: rgba(248, 249, 250, 0.7);
+  --pdv-chip-bg: rgba(28, 30, 32, 0.85);
+  --pdv-chip-bg-hover: rgba(28, 30, 32, 0.98);
 }
 
 // Quarto loads its light syntax colours in every deck, and some of them (the
 // function blue) vanish on the dark page. These are Quarto's own dark token
-// colours, scoped under body.vds-dark so they outrank the light ones.
-body.vds-dark .reveal {
+// colours, scoped under body.pdv-dark so they outrank the light ones.
+body.pdv-dark .reveal {
   // Inline code keeps the simple theme's blue, which is 2.6:1 on this page.
-  code:not(pre > code) { color: var(--vds-fg); }
+  code:not(pre > code) { color: var(--pdv-fg); }
   code span.al { color: #f07178; }
   code span.an { color: #d4d0ab; }
   code span.at { color: #00e0e0; }
@@ -109,13 +109,13 @@ body.vds-dark .reveal {
 // which stays above AA on every palette.
 .reveal details > summary,
 .reveal details > summary p {
-  color: color-mix(in srgb, var(--vds-fg) 70%, var(--vds-bg));
+  color: color-mix(in srgb, var(--pdv-fg) 70%, var(--pdv-bg));
 }
 
 .reveal-viewport,
 .reveal {
-  background-color: var(--vds-bg);
-  color: var(--vds-fg);
+  background-color: var(--pdv-bg);
+  color: var(--pdv-fg);
 }
 
 .reveal h1,
@@ -124,32 +124,32 @@ body.vds-dark .reveal {
 .reveal h4,
 .reveal h5,
 .reveal h6 {
-  color: var(--vds-heading);
+  color: var(--pdv-heading);
 }
 
 .reveal a {
-  color: var(--vds-link);
+  color: var(--pdv-link);
 
   &:hover {
-    color: var(--vds-link-hover);
+    color: var(--pdv-link-hover);
   }
 }
 
 .reveal ::selection {
-  background-color: var(--vds-selection-bg);
-  color: var(--vds-selection-fg);
+  background-color: var(--pdv-selection-bg);
+  color: var(--pdv-selection-fg);
 }
 
 .reveal .controls {
-  color: var(--vds-link);
+  color: var(--pdv-link);
 }
 
 .reveal .progress {
-  color: var(--vds-link);
-  background-color: var(--vds-border);
+  color: var(--pdv-link);
+  background-color: var(--pdv-border);
 }
 
 .reveal .slide-number {
-  color: var(--vds-muted);
+  color: var(--pdv-muted);
   background-color: transparent;
 }
