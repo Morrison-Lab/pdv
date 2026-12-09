@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 21:34:54 (PST)
+Last modified: 2026-12-09 05:37:52 (PST)
 
 ## 0.1 Put the legend below the figure
 
@@ -18,7 +18,7 @@ Lay out the entries of a legend below the figure in a row. When they do not fit 
 >
 > Show R code
 >
-> ``` r
+> ``` downlit
 > library(ggplot2)
 >
 > # Okabe-Ito blue, vermillion and bluish green (see the colors chapter)
@@ -50,7 +50,7 @@ Lay out the entries of a legend below the figure in a row. When they do not fit 
 
 ## 0.2 Set the position in each library
 
-- In ggplot2, add `theme(legend.position = "bottom")`. Add `legend.title.position = "top"` to the same `theme()` call to put the title above the entries, or `guides(color = guide_legend(nrow = 2))` to break the entries into two rows.
+- In ggplot2, add `theme(legend.position = "bottom")`. Add `legend.title.position = "top"` to the same [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) call to put the title above the entries, or `guides(color = guide_legend(nrow = 2))` to break the entries into two rows.
 - In plotly, set `orientation: "h"` on the layout’s `legend`, which places the legend below the plot ([plotly reference](https://plotly.com/javascript/reference/layout/#layout-legend-orientation)).
 - In Observable Plot, `legend: true` on a scale draws the legend above the plot. Instead, draw the plot without it, and put `plot.legend("color")` after the plot ([Plot legends](https://observablehq.com/plot/features/legends)).
 - In matplotlib, use `fig.legend(loc="outside lower center", ncols=...)` on a figure made with `layout="constrained"` ([matplotlib legend guide](https://matplotlib.org/stable/users/explain/axes/legend_guide.html)).

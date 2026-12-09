@@ -7,16 +7,15 @@
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Principles of Data Visualization – Choosing Colors</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Principles of Data Visualization – Choosing Colors</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -120,12 +119,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -213,7 +212,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the pdv revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -224,8 +223,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #pdv-theme-select {
       position: fixed;
       bottom: 8px;
@@ -254,7 +252,7 @@
     }
     @media print { #pdv-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -318,35 +316,27 @@
       init();
     }
   })();
-  </script>
-  <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Choosing Colors</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Choosing Colors</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 21:34:54 (PST)</p>
-</section>
-<section id="why-test-a-palette" class="slide level2" data-number="0.1">
-<h2><span class="header-section-number">0.1</span> Why test a palette</h2>
-</section>
-<section class="slide level2">
-
-<p>A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.</p>
+  <p class="date">Last modified: 2026-12-09 05:37:52 (PST)</p>
+</section><section id="why-test-a-palette" class="slide level2" data-number="0.1"><h2>
+<span class="header-section-number">0.1</span> Why test a palette</h2>
+</section><section class="slide level2"><p>A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.</p>
 <p>The <code>colorblindcheck</code> package <span class="citation" data-cites="colorblindcheck">(<a href="#/references" role="doc-biblioref" onclick="">Nowosad 2025</a>)</span> does this. Its <code>palette_check()</code> function returns the smallest distance between two colors of a palette, under normal vision and under each simulated deficiency. As a rule of thumb, a smallest distance of about 10 or more means every pair is easy to tell apart. This chapter uses that rule of thumb as its cutoff; the package does not define one. Below the cutoff, some pair is hard to tell apart for some readers.</p>
 <div id="exm-palette-comparison" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Comparing qualitative palettes)</strong></span> This example computes, for each palette and number of groups, the smallest distance between two colors under the worst of the three simulated deficiencies (deuteranopia, protanopia and tritanopia). A dash marks a palette that has fewer colors than groups.</p>
 <div class="cell">
-<details class="code-fold">
-<summary>[R code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="at">knitr.kable.NA =</span> <span class="st">"-"</span>)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">options</span>(<span class="at">knitr.kable.NA =</span> <span class="st">"-"</span>)</span>
 <span id="cb1-2"><a aria-label="2"></a></span>
 <span id="cb1-3"><a aria-label="3"></a><span class="co"># order puts blue and vermillion first and leaves out black and grey</span></span>
 <span id="cb1-4"><a aria-label="4"></a>okabe_ito_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">4</span>)</span>
@@ -393,24 +383,19 @@
 <span id="cb1-45"><a aria-label="45"></a>    <span class="at">names_prefix =</span> <span class="st">"n = "</span></span>
 <span id="cb1-46"><a aria-label="46"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb1-47"><a aria-label="47"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="tbl-palette-comparison" class="cell quarto-float quarto-figure quarto-figure-center">
-<figure class="quarto-float quarto-float-tbl">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-palette-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</details><div id="tbl-palette-comparison" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-palette-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: Smallest distance between two colors under simulated color vision deficiency, by palette and number of groups. Higher is better; about 10 or more is easy to tell apart.
-</figcaption>
-<div aria-describedby="tbl-palette-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="tbl-palette-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
 <table class="cell caption-top">
-<thead>
-<tr class="header">
+<thead><tr class="header">
 <th style="text-align: left;">palette</th>
 <th style="text-align: right;">n = 3</th>
 <th style="text-align: right;">n = 5</th>
 <th style="text-align: right;">n = 7</th>
 <th style="text-align: right;">n = 10</th>
-</tr>
-</thead>
+</tr></thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Okabe-Ito (ggokabeito)</td>
@@ -470,23 +455,13 @@ Table&nbsp;1: Smallest distance between two colors under simulated color vision 
 </div>
 </div>
 <p><a href="#/exm-palette-comparison" class="quarto-xref">Example&nbsp;1</a> shows the results. The Okabe-Ito palette <span class="citation" data-cites="okabe2008">(<a href="#/references" role="doc-biblioref" onclick="">Okabe and Ito 2008</a>)</span> stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The <code>khroma</code> package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its <code>muted</code> scheme has at most 9 colors.</p>
-</section>
-<section id="what-to-do-with-many-groups" class="slide level2" data-number="0.2">
-<h2><span class="header-section-number">0.2</span> What to do with many groups</h2>
-</section>
-<section class="slide level2">
-
-<p>With 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.</p>
+</section><section id="what-to-do-with-many-groups" class="slide level2" data-number="0.2"><h2>
+<span class="header-section-number">0.2</span> What to do with many groups</h2>
+</section><section class="slide level2"><p>With 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.</p>
 <p>The <code>rcartocolor</code> package’s <code>Safe</code> palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The <a href="https://github.com/ucdavis/fxtas"><code>fxtas</code> package</a> uses it for its biomarker groups.</p>
-</section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-colorblindcheck" class="csl-entry" role="listitem">
 Nowosad, Jakub. 2025. <em>Colorblindcheck: Check Color Palettes for Problems with Color Vision Deficiency</em>. <a href="https://CRAN.R-project.org/package=colorblindcheck">https://CRAN.R-project.org/package=colorblindcheck</a>.
 </div>
@@ -769,9 +744,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -885,33 +858,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1102,8 +1057,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1334,6 +1288,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
         }
       });
       </script>
-    
+
 
 </body></html>

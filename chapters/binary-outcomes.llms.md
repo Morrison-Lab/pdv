@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 21:34:54 (PST)
+Last modified: 2026-12-09 05:37:52 (PST)
 
 ## 0.1 Why a scatterplot fails
 
@@ -14,7 +14,7 @@ The examples use the Western Collaborative Group Study, which followed 3154 midd
 
 ## R
 
-``` r
+``` downlit
 wcgs <- readr::read_csv("data/wcgs.csv", show_col_types = FALSE)
 fit_bmi <- lm(chd ~ bmi, data = wcgs)
 ```
@@ -38,7 +38,7 @@ fitted_bmi = intercept + slope * wcgs["bmi"]
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > library(ggplot2)
 > ggplot(wcgs, aes(bmi, chd)) +
 >   geom_rug(data = subset(wcgs, chd == 0), sides = "b", alpha = 0.3) +
@@ -81,7 +81,7 @@ fitted_bmi = intercept + slope * wcgs["bmi"]
 >
 > ## R
 >
-> ``` r
+> ``` downlit
 > breaks <- seq(floor(min(wcgs$bmi)), ceiling(max(wcgs$bmi)), by = 1)
 > bars <- function(data, chd_value) {
 >   counts <- hist(data$bmi[data$chd == chd_value], breaks = breaks,

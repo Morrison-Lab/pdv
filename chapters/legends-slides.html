@@ -10,16 +10,15 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Principles of Data Visualization – Placing Legends</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Principles of Data Visualization – Placing Legends</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -123,12 +122,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -216,7 +215,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the pdv revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -227,8 +226,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #pdv-theme-select {
       position: fixed;
       bottom: 8px;
@@ -257,7 +255,7 @@
     }
     @media print { #pdv-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -321,34 +319,26 @@
       init();
     }
   })();
-  </script>
-  <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Placing Legends</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Placing Legends</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 21:34:54 (PST)</p>
-</section>
-<section id="put-the-legend-below-the-figure" class="slide level2" data-number="0.1">
-<h2><span class="header-section-number">0.1</span> Put the legend below the figure</h2>
-</section>
-<section class="slide level2">
-
-<p>Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.</p>
+  <p class="date">Last modified: 2026-12-09 05:37:52 (PST)</p>
+</section><section id="put-the-legend-below-the-figure" class="slide level2" data-number="0.1"><h2>
+<span class="header-section-number">0.1</span> Put the legend below the figure</h2>
+</section><section class="slide level2"><p>Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.</p>
 <p>Lay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.</p>
 <div id="exm-legend-below" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The same scatterplot with its legend beside and below it)</strong></span> Each panel plots the body mass of the penguins in R’s <code>penguins</code> data <span class="citation" data-cites="penguins">(<a href="#/references" role="doc-biblioref" onclick="">Gorman et al. 2014</a>)</span> against their flipper length, colored by species. The two panels are drawn at the same size, about the width of a phone screen.</p>
-<details class="code-fold">
-<summary>[R code]</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb1-2"><a aria-label="2"></a></span>
 <span id="cb1-3"><a aria-label="3"></a><span class="co"># Okabe-Ito blue, vermillion and bluish green (see the colors chapter)</span></span>
 <span id="cb1-4"><a aria-label="4"></a>species_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
@@ -363,21 +353,16 @@
 <span id="cb1-13"><a aria-label="13"></a></span>
 <span id="cb1-14"><a aria-label="14"></a>penguin_plot <span class="sc">+</span></span>
 <span id="cb1-15"><a aria-label="15"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title.position =</span> <span class="st">"top"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div id="fig-legend-placement" class="quarto-layout-panel">
-<figure class="quarto-float quarto-float-fig">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-legend-placement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</details><div id="fig-legend-placement" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-legend-placement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Body mass against flipper length, by species.
-</figcaption>
-<div aria-describedby="fig-legend-placement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-legend-placement-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-legend-placement" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-legend-placement-1" class="quarto-float quarto-figure quarto-figure-center" alt="Scatterplot of body mass in grams against flipper length in millimeters for three penguin species, with the species legend at the right. The legend takes about a third of the figure's width, so the plotting area is narrow.">
-<figure class="quarto-float quarto-subfloat-fig">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-legend-placement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-legend-placement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Legend beside the plotting area
-</figcaption>
-<div aria-describedby="fig-legend-placement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-legend-placement-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="legends_files/figure-html/fig-legend-placement-1.png" class="lightbox" data-gallery="fig-legend-placement" title="Figure&nbsp;1&nbsp;(a): Legend beside the plotting area"><img data-src="legends_files/figure-html/fig-legend-placement-1.png" data-ref-parent="fig-legend-placement" alt="Scatterplot of body mass in grams against flipper length in millimeters for three penguin species, with the species legend at the right. The legend takes about a third of the figure's width, so the plotting area is narrow." width="336"></a>
 </div>
 </figure>
@@ -385,11 +370,9 @@ Figure&nbsp;1: Body mass against flipper length, by species.
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-legend-placement" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div id="fig-legend-placement-2" class="quarto-float quarto-figure quarto-figure-center" alt="The same scatterplot with the species legend below it, its title above one row of entries. The plotting area spans the full width of the figure.">
-<figure class="quarto-float quarto-subfloat-fig">
-<figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-legend-placement-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-legend-placement-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (b) Legend below the plotting area
-</figcaption>
-<div aria-describedby="fig-legend-placement-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figcaption><div aria-describedby="fig-legend-placement-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="legends_files/figure-html/fig-legend-placement-2.png" class="lightbox" data-gallery="fig-legend-placement" title="Figure&nbsp;1&nbsp;(b): Legend below the plotting area"><img data-src="legends_files/figure-html/fig-legend-placement-2.png" data-ref-parent="fig-legend-placement" alt="The same scatterplot with the species legend below it, its title above one row of entries. The plotting area spans the full width of the figure." width="336"></a>
 </div>
 </figure>
@@ -401,51 +384,37 @@ Figure&nbsp;1: Body mass against flipper length, by species.
 </div>
 <p>In <a href="#/fig-legend-placement-1" class="quarto-xref">Figure&nbsp;1 (a)</a>, the legend takes a wide strip at the right, and the points crowd into the space left over. In <a href="#/fig-legend-placement-2" class="quarto-xref">Figure&nbsp;1 (b)</a>, the points spread across the full width, and the legend adds a short strip at the bottom.</p>
 </div>
-</section>
-<section id="set-the-position-in-each-library" class="slide level2" data-number="0.2">
-<h2><span class="header-section-number">0.2</span> Set the position in each library</h2>
-</section>
-<section class="slide level2">
-
-<ul>
+</section><section id="set-the-position-in-each-library" class="slide level2" data-number="0.2"><h2>
+<span class="header-section-number">0.2</span> Set the position in each library</h2>
+</section><section class="slide level2"><ul>
 <li>In ggplot2, add <code>theme(legend.position = "bottom")</code>. Add <code>legend.title.position = "top"</code> to the same <code>theme()</code> call to put the title above the entries, or <code>guides(color = guide_legend(nrow = 2))</code> to break the entries into two rows.</li>
 <li>In plotly, set <code>orientation: "h"</code> on the layout’s <code>legend</code>, which places the legend below the plot (<a href="https://plotly.com/javascript/reference/layout/#layout-legend-orientation">plotly reference</a>).</li>
 <li>In Observable Plot, <code>legend: true</code> on a scale draws the legend above the plot. Instead, draw the plot without it, and put <code>plot.legend("color")</code> after the plot (<a href="https://observablehq.com/plot/features/legends">Plot legends</a>).</li>
 <li>In matplotlib, use <code>fig.legend(loc="outside lower center", ncols=...)</code> on a figure made with <code>layout="constrained"</code> (<a href="https://matplotlib.org/stable/users/explain/axes/legend_guide.html">matplotlib legend guide</a>).</li>
-</ul>
-</section>
-<section id="exceptions" class="slide level2" data-number="0.3">
-<h2><span class="header-section-number">0.3</span> Exceptions</h2>
-</section>
-<section class="slide level2">
-
-<p>A legend can go somewhere else in these cases:</p>
+</ul></section><section id="exceptions" class="slide level2" data-number="0.3"><h2>
+<span class="header-section-number">0.3</span> Exceptions</h2>
+</section><section class="slide level2"><p>A legend can go somewhere else in these cases:</p>
 <ul>
-<li><strong>Direct labels.</strong> When a label can sit next to each line or group, such as at the end of each line, label the groups on the figure and drop the legend. Readers then do not look back and forth between the data and a key.</li>
-<li><strong>No groups to name.</strong> A figure with one group, or whose groups its axis or its panel titles already name, needs no legend.</li>
-<li><strong>An inset legend that covers no data.</strong> A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.</li>
+<li>
+<strong>Direct labels.</strong> When a label can sit next to each line or group, such as at the end of each line, label the groups on the figure and drop the legend. Readers then do not look back and forth between the data and a key.</li>
+<li>
+<strong>No groups to name.</strong> A figure with one group, or whose groups its axis or its panel titles already name, needs no legend.</li>
+<li>
+<strong>An inset legend that covers no data.</strong> A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.</li>
 </ul>
 <p>For any other exception, say why in a comment next to the code that places the legend.</p>
-</section>
-<section id="differences-by-format" class="slide level2" data-number="0.4">
-<h2><span class="header-section-number">0.4</span> Differences by format</h2>
-</section>
-<section class="slide level2">
+</section><section id="differences-by-format" class="slide level2" data-number="0.4"><h2>
+<span class="header-section-number">0.4</span> Differences by format</h2>
+</section><section class="slide level2"><ul>
+<li>
+<strong>Web pages and ebooks.</strong> The rule applies as stated. Check the figure at the width of a phone screen.</li>
+<li>
+<strong>Slides.</strong> A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.</li>
+<li>
+<strong>Print and PDF.</strong> A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.</li>
+</ul></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-<ul>
-<li><strong>Web pages and ebooks.</strong> The rule applies as stated. Check the figure at the width of a phone screen.</li>
-<li><strong>Slides.</strong> A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.</li>
-<li><strong>Print and PDF.</strong> A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.</li>
-</ul>
-</section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
-
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-penguins" class="csl-entry" role="listitem">
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. <span>“Ecological Sexual Dimorphism and Environmental Variability Within a Community of <span>Antarctic</span> Penguins (Genus <em>Pygoscelis</em>).”</span> <em>PLoS ONE</em> 9 (3): e90081. <a href="https://doi.org/10.1371/journal.pone.0090081">https://doi.org/10.1371/journal.pone.0090081</a>.
 </div>
@@ -725,9 +694,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -841,33 +808,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1058,8 +1007,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1289,8 +1237,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {
       let previousOnload = window.onload;
       window.onload = () => {
@@ -1322,6 +1269,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       
     })();
               </script>
-    
+
 
 </body></html>

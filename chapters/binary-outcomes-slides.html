@@ -10,16 +10,15 @@
 <link href="../site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.11.9">
-
-  <title>Principles of Data Visualization – Plotting a Binary Outcome</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
-  <style>
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Principles of Data Visualization – Plotting a Binary Outcome</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+<style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
@@ -123,12 +122,12 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
-  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
-  <style type="text/css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
+<link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
       overflow: auto;
@@ -216,7 +215,7 @@
       margin-right: 0; 
     }
   </style>
-  <!--
+<!--
     Colour-theme dropdown for the pdv revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
@@ -227,8 +226,7 @@
     "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
     so it carries across the site and the decks. First-time visitors get
     Dark if their system prefers it, and Off-white otherwise.
-  -->
-  <style>
+  --><style>
     #pdv-theme-select {
       position: fixed;
       bottom: 8px;
@@ -257,7 +255,7 @@
     }
     @media print { #pdv-theme-select { display: none; } }
   </style>
-  <script>
+<script>
   (function () {
     "use strict";
     var KEY = "mln-theme";
@@ -321,31 +319,28 @@
       init();
     }
   })();
-  </script>
-  <link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
-  <script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+  </script><link href="../site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="../site_libs/pagedtable-1.1/js/pagedtable.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Plotting a Binary Outcome</h1>
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Plotting a Binary Outcome</h1>
 
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-07 21:34:54 (PST)</p>
-</section>
-<section id="why-a-scatterplot-fails" class="slide level2" data-number="0.1">
-<h2><span class="header-section-number">0.1</span> Why a scatterplot fails</h2>
-</section>
-<section class="slide level2">
-
-<p>An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.</p>
+  <p class="date">Last modified: 2026-12-09 05:37:52 (PST)</p>
+</section><section id="why-a-scatterplot-fails" class="slide level2" data-number="0.1"><h2>
+<span class="header-section-number">0.1</span> Why a scatterplot fails</h2>
+</section><section class="slide level2"><p>An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.</p>
 <p>The examples use the Western Collaborative Group Study, which followed 3154 middle-aged men for coronary heart disease <span class="citation" data-cites="rosenman1975coronary">(<a href="#/references" role="doc-biblioref" onclick="">Rosenman et al. 1975</a>)</span>. In <code>data/wcgs.csv</code>, the outcome <code>chd</code> is 1 for a man with an incident case and 0 for a man without one. The feature is his body mass index, <code>bmi</code>. Each plot also shows the line fitted to <code>chd</code> by least squares on <code>bmi</code>.</p>
 <div class="panel-tabset">
-<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">R</a></li><li><a href="#tabset-1-2">Python</a></li></ul>
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
 <div class="tab-content">
 <div id="tabset-1-1">
 <div class="cell">
@@ -365,16 +360,15 @@
 </div>
 </div>
 </div>
-</section>
-<section id="a-rug" class="slide level2" data-number="0.2">
-<h2><span class="header-section-number">0.2</span> A rug</h2>
-</section>
-<section class="slide level2">
-
-<div id="exm-rug-plot" class="theorem example">
+</section><section id="a-rug" class="slide level2" data-number="0.2"><h2>
+<span class="header-section-number">0.2</span> A rug</h2>
+</section><section class="slide level2"><div id="exm-rug-plot" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A rug of the WCGS outcome)</strong></span> A rug draws one tick per observation along an axis. Draw the men with <code>chd</code> <span class="math inline">\(= 0\)</span> along the bottom edge and the men with <code>chd</code> <span class="math inline">\(= 1\)</span> along the top edge. Transparent ticks darken where many observations share nearly the same <code>bmi</code>.</p>
 <div class="panel-tabset">
-<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">R</a></li><li><a href="#tabset-2-2">Python</a></li></ul>
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
 <div class="tab-content">
 <div id="tabset-2-1">
 <div class="cell">
@@ -387,9 +381,7 @@
 <span id="cb3-7"><a aria-label="7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Body mass index (bmi)"</span>, <span class="at">y =</span> <span class="st">"Fitted chd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<figcaption>Fitted line of <code>chd</code> on <code>bmi</code> in the WCGS data, with a rug of the men with <code>chd</code> = 1 along the top and <code>chd</code> = 0 along the bottom.</figcaption>
-<p><a href="binary-outcomes_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Fitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-4-1.png" alt="A straight line rising gently from near 0 at low body mass index to about 0.18 at the highest, drawn over dense tick marks along the bottom edge for men without coronary heart disease and sparse tick marks along the top edge for men with it. The line dips just below 0 at the far left." width="672"></a></p>
+<figure><figcaption>Fitted line of <code>chd</code> on <code>bmi</code> in the WCGS data, with a rug of the men with <code>chd</code> = 1 along the top and <code>chd</code> = 0 along the bottom.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Fitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-4-1.png" alt="A straight line rising gently from near 0 at low body mass index to about 0.18 at the highest, drawn over dense tick marks along the bottom edge for men without coronary heart disease and sparse tick marks along the top edge for men with it. The line dips just below 0 at the far left." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -411,9 +403,7 @@
 <span id="cb4-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<figcaption>Fitted line of <code>chd</code> on <code>bmi</code> in the WCGS data, with a rug of the men with <code>chd</code> = 1 along the top and <code>chd</code> = 0 along the bottom.</figcaption>
-<p><a href="binary-outcomes_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Fitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-5-1.png" alt="A straight line rising gently from near 0 at low body mass index to about 0.18 at the highest, drawn over dense tick marks along the bottom edge for men without coronary heart disease and sparse tick marks along the top edge for men with it. The line dips just below 0 at the far left." width="672"></a></p>
+<figure><figcaption>Fitted line of <code>chd</code> on <code>bmi</code> in the WCGS data, with a rug of the men with <code>chd</code> = 1 along the top and <code>chd</code> = 0 along the bottom.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Fitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-5-1.png" alt="A straight line rising gently from near 0 at low body mass index to about 0.18 at the highest, drawn over dense tick marks along the bottom edge for men without coronary heart disease and sparse tick marks along the top edge for men with it. The line dips just below 0 at the far left." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -422,16 +412,15 @@
 </div>
 </div>
 </div>
-</section>
-<section id="two-histograms" class="slide level2" data-number="0.3">
-<h2><span class="header-section-number">0.3</span> Two histograms</h2>
-</section>
-<section class="slide level2">
-
-<div id="exm-two-histograms" class="theorem example">
+</section><section id="two-histograms" class="slide level2" data-number="0.3"><h2>
+<span class="header-section-number">0.3</span> Two histograms</h2>
+</section><section class="slide level2"><div id="exm-two-histograms" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Two histograms of the WCGS feature)</strong></span> A histogram of <code>bmi</code> for the men with <code>chd</code> <span class="math inline">\(= 0\)</span> stands on the line <span class="math inline">\(y = 0\)</span>. A histogram for the men with <code>chd</code> <span class="math inline">\(= 1\)</span> hangs down from the line <span class="math inline">\(y = 1\)</span>. Each histogram is scaled so its tallest bar is <span class="math inline">\(0.3\)</span> high, because there are far fewer cases than non-cases and the raw counts would hide the smaller group. The heights then show each group’s shape, not how many men it holds.</p>
 <div class="panel-tabset">
-<ul id="tabset-3" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-3-1">R</a></li><li><a href="#tabset-3-2">Python</a></li></ul>
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
 <div class="tab-content">
 <div id="tabset-3-1">
 <div class="cell">
@@ -455,9 +444,7 @@
 <span id="cb5-18"><a aria-label="18"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Body mass index (bmi)"</span>, <span class="at">y =</span> <span class="st">"Fitted chd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<figcaption>The same line, with a histogram of <code>bmi</code> for the men with <code>chd</code> = 0 standing on the line y = 0 and one for the men with <code>chd</code> = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.</figcaption>
-<p><a href="binary-outcomes_files/figure-html/unnamed-chunk-6-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-6-3.png" alt="The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left." width="672"></a></p>
+<figure><figcaption>The same line, with a histogram of <code>bmi</code> for the men with <code>chd</code> = 0 standing on the line y = 0 and one for the men with <code>chd</code> = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-6-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-6-3.png" alt="The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -483,9 +470,7 @@
 <span id="cb6-16"><a aria-label="16"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<figcaption>The same line, with a histogram of <code>bmi</code> for the men with <code>chd</code> = 0 standing on the line y = 0 and one for the men with <code>chd</code> = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.</figcaption>
-<p><a href="binary-outcomes_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="The same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-7-1.png" alt="The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left." width="672"></a></p>
+<figure><figcaption>The same line, with a histogram of <code>bmi</code> for the men with <code>chd</code> = 0 standing on the line y = 0 and one for the men with <code>chd</code> = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-7-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="The same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-7-1.png" alt="The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -494,15 +479,9 @@
 </div>
 </div>
 </div>
-</section>
-<section>
-<section id="references" class="title-slide slide level1 unnumbered center">
-<h1>References</h1>
+</section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
-</section>
-<section class="slide level2 smaller scrollable" id="references">
-
-<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+</section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-rosenman1975coronary" class="csl-entry" role="listitem">
 Rosenman, Ray H, Richard J Brand, C David Jenkins, Meyer Friedman, Reuben Straus, and Moses Wurm. 1975. <span>“Coronary Heart Disease in the <span>Western Collaborative Group Study</span>: Final Follow-up Experience of 8 1/2 Years.”</span> <em>JAMA</em> 233 (8): 872–77. <a href="https://doi.org/10.1001/jama.1975.03260080034016">https://doi.org/10.1001/jama.1975.03260080034016</a>.
 </div>
@@ -782,9 +761,7 @@ window.addEventListener("load", function () {
   revealEquationHashTarget();
 });
 window.addEventListener("hashchange", revealEquationHashTarget);
-</script>
-
-<script>
+</script><script>
 (function () {
   var css = [
     "#revealjs-html-link {",
@@ -898,33 +875,15 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script>
-
-</section></section>
-    </div>
+</script></section></section>
+</div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
 
 </div>
 </div></div>
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="../site_libs/revealjs/dist/reveal.js"></script>
-  <!-- reveal.js plugins -->
-  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
-  
-
-  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
-  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
-
-  <script>
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="../site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="../site_libs/revealjs/plugin/notes/notes.js"></script><script src="../site_libs/revealjs/plugin/search/search.js"></script><script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="../site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
 
       // Full list of configuration options available at:
       // https://revealjs.com/config/
@@ -1115,8 +1074,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           RevealZoom
         ]
       });
-    </script>
-    <script id="quarto-html-after-body" type="application/javascript">
+    </script><script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
         tabsets.forEach(function(tabset) {
@@ -1346,8 +1304,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
-    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {
       let previousOnload = window.onload;
       window.onload = () => {
@@ -1379,6 +1336,6 @@ window.addEventListener("hashchange", revealEquationHashTarget);
       
     })();
               </script>
-    
+
 
 </body></html>

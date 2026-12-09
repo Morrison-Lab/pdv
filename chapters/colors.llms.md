@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-07 21:34:54 (PST)
+Last modified: 2026-12-09 05:37:52 (PST)
 
 ## 0.1 Why test a palette
 
@@ -28,7 +28,7 @@ The `colorblindcheck` package ([Nowosad 2025](#ref-colorblindcheck)) does this. 
 >
 > Show R code
 >
-> ``` r
+> ``` downlit
 > options(knitr.kable.NA = "-")
 >
 > # order puts blue and vermillion first and leaves out black and grey
