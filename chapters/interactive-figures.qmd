@@ -214,7 +214,7 @@ rather than fixing it once in the layout.
 
 ## A saddle that keeps its view under a slider
 
-The slider sets the curvature $a$ of the saddle $z = a (x^2 - y^2)$.
+A slider sets the curvature $a$ of a saddle, $z = a (x^2 - y^2)$.
 Drag the surface to turn it,
 then move the slider:
 the surface bends,
