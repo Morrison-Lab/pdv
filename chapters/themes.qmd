@@ -165,6 +165,40 @@ Before you adopt a theme from a package,
 check that its colors pass the tests on the
 [Choosing Colors](colors.qmd) page.
 
+## Learn from a house style: `bbplot`
+
+The BBC News data team publishes its ggplot2 house style
+as the R package [`bbplot`](https://github.com/bbc/bbplot) [@bbplot],
+which is on GitHub, not CRAN.
+It has two functions:
+
+- `bbc_style()` is one `theme()` call wrapped in a function,
+  so adding it to any plot applies the whole style.
+- `finalise_plot()` adds a source line and a logo below the plot,
+  and saves it as a PNG, 640 by 450 pixels unless you set another size.
+
+Two of its choices carry over to notes, slides and reports:
+
+- **Keep a style in one function.**
+  A function that returns your `theme()` settings,
+  set once with `theme_set()`,
+  keeps every figure in a project alike,
+  and a change to the style is one edit.
+- **Draw few grid lines.**
+  `bbc_style()` drops the minor grid lines and the vertical major ones,
+  and keeps light horizontal lines to read values against.
+
+Two choices fit a news graphic but not a figure in notes or a paper:
+
+- **It removes the axis titles and the legend title.**
+  A news graphic states what it shows in its headline and subtitle.
+  A figure in notes or a paper is read with only its caption,
+  so keep the titles that name each variable.
+- **It fixes the font and the text sizes.**
+  Helvetica at 18 to 28 points suits a 640-pixel web graphic;
+  `base_size` sizes the text for where your figure goes instead
+  (see [Size the text for where the figure goes](#size-the-text-for-where-the-figure-goes)).
+
 # References {.unnumbered}
 
 ::: {#refs}
