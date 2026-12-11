@@ -47,6 +47,8 @@ website:
             href: chapters/interactive-figures.qmd
           - text: "Placing Legends"
             href: chapters/legends.qmd
+          - text: "Choosing a ggplot2 Theme"
+            href: chapters/themes.qmd
           - text: "Quick Plots with tinyplot"
             href: chapters/tinyplot.qmd
     right:
@@ -73,6 +75,7 @@ website:
           - chapters/colors.qmd
           - chapters/interactive-figures.qmd
           - chapters/legends.qmd
+          - chapters/themes.qmd
           - chapters/tinyplot.qmd
 
 callouty-theorem:
