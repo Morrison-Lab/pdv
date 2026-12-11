@@ -12,7 +12,7 @@ format:
 
 ## What tinyplot adds to base R graphics
 
-The `tinyplot` package [@tinyplot] extends R's built-in `graphics` package.
+`tinyplot` [@tinyplot] is an R package that extends R's built-in `graphics` package.
 It depends only on packages that ship with R,
 so a script that uses it installs one package and nothing else.
 It adds what base graphics leaves to the user:
@@ -42,9 +42,9 @@ as the [Placing Legends](legends.qmd) page recommends.
 
 ## A grouped scatterplot in the default theme
 
-The plot shows the body mass of the penguins in R's `penguins` data [@penguins]
-against their flipper length,
-colored by species with three Okabe-Ito colors [@okabe2008].
+Each point is one penguin in R's `penguins` data [@penguins],
+placed by flipper length and body mass,
+and colored by species with three Okabe-Ito colors [@okabe2008].
 
 ```{r}
 #| label: fig-tinyplot-default
