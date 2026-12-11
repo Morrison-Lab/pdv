@@ -13,7 +13,7 @@ format:
 ## What tinyplot adds to base R graphics
 
 `tinyplot` [@tinyplot] is an R package that extends R's built-in `graphics` package.
-It depends only on packages that ship with R,
+As of version 0.8.1, it depends only on packages that ship with R,
 so a script that uses it installs one package and nothing else.
 It adds what base graphics leaves to the user:
 
