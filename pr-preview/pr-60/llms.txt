@@ -5,8 +5,9 @@
 ## Pages
 
 - [Principles of Data Visualization](https://morrison-lab.github.io/pdv/index.llms.md)
-- [Placing Legends](https://morrison-lab.github.io/pdv/chapters/legends.llms.md)
-- [Choosing Colors](https://morrison-lab.github.io/pdv/chapters/colors.llms.md)
-- [Plotting a Binary Outcome](https://morrison-lab.github.io/pdv/chapters/binary-outcomes.llms.md)
+- [Choosing a ggplot2 Theme](https://morrison-lab.github.io/pdv/chapters/themes.llms.md)
 - [Interactive Figures](https://morrison-lab.github.io/pdv/chapters/interactive-figures.llms.md)
+- [Plotting a Binary Outcome](https://morrison-lab.github.io/pdv/chapters/binary-outcomes.llms.md)
+- [Choosing Colors](https://morrison-lab.github.io/pdv/chapters/colors.llms.md)
+- [Placing Legends](https://morrison-lab.github.io/pdv/chapters/legends.llms.md)
 - [Quick Plots with tinyplot](https://morrison-lab.github.io/pdv/chapters/tinyplot.llms.md)
