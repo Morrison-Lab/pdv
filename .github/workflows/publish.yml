@@ -38,6 +38,7 @@ jobs:
         any::khroma
         any::viridisLite
         any::rcartocolor
+        any::tinyplot
       tinytex: true
       # One bare `quarto render` of every declared format, as before.
       formats: ''
