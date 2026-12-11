@@ -2,42 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/pdv/index.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/pdv/index-slides.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/interactive-figures.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/interactive-figures-slides.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/binary-outcomes.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/binary-outcomes-slides.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/colors-slides.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/colors.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
-  </url>
-  <url>
-    <loc>https://morrison-lab.github.io/pdv/chapters/legends-slides.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/pdv/chapters/legends.html</loc>
-    <lastmod>2026-12-11T20:09:08.567Z</lastmod>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/legends-slides.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/colors.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/colors-slides.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/binary-outcomes-slides.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/binary-outcomes.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/interactive-figures-slides.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/interactive-figures.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/themes-slides.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/pdv/chapters/themes.html</loc>
+    <lastmod>2026-12-11T20:22:13.647Z</lastmod>
   </url>
 </urlset>
