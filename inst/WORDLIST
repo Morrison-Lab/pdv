@@ -8,6 +8,7 @@ RevealJS
 SERG
 Set2
 Stata
+Tableau
 TinyTeX
 UCD
 biomarker
@@ -26,5 +27,6 @@ plotly
 protanopia
 rulesets
 submodule
+tinyplot
 tritanopia
 viridis

@@ -1,0 +1,144 @@
+---
+title: "Quick Plots with tinyplot"
+format:
+  html: default
+  revealjs:
+    output-file: tinyplot-slides.html
+  pdf:
+    output-file: tinyplot-handout.pdf
+  docx:
+    output-file: tinyplot.docx
+---
+
+## What tinyplot adds to base R graphics
+
+`tinyplot` [@tinyplot] is an R package that extends R's built-in `graphics` package.
+As of version 0.8.1, it depends only on packages that ship with R,
+so a script that uses it installs one package and nothing else.
+It adds what base graphics leaves to the user:
+
+- a formula interface that splits the data into groups,
+  with `y ~ x | group`;
+- a legend drawn from the groups automatically,
+  inside or outside the plotting area;
+- facets, with `facet = ~ variable`;
+- themes, set once with `tinytheme()`,
+  that apply to every plot after them.
+
+The package's website,
+[grantmcdermott.com/tinyplot](https://grantmcdermott.com/tinyplot/),
+has a tutorial and a gallery of plot types.
+
+## Draw a grouped scatterplot
+
+`tinyplot()` takes a formula and a data frame.
+The variable after `|` colors the points
+and builds the legend.
+`legend = "bottom!"` puts the legend below the plotting area;
+the trailing `!` places it outside the plotting area,
+as the [Placing Legends](legends.qmd) page recommends.
+
+::: {#exm-tinyplot-default}
+
+## A grouped scatterplot in the default theme
+
+Each point is one penguin in R's `penguins` data [@penguins],
+placed by flipper length and body mass,
+and colored by species with three Okabe-Ito colors [@okabe2008].
+
+```{r}
+#| label: fig-tinyplot-default
+#| fig-cap: >-
+#|   Body mass against flipper length by species,
+#|   in tinyplot's default theme.
+#| fig-alt: >-
+#|   Scatterplot of penguin body mass in grams
+#|   against flipper length in millimeters,
+#|   with open circles colored by species.
+#|   The plotting area is short and wide,
+#|   the y-axis numbers are rotated to read upward,
+#|   and the legend sits below the axis title.
+#| fig-width: 3.5
+#| fig-height: 3.5
+library(tinyplot)
+
+# Okabe-Ito blue, vermilion and bluish green (see the colors chapter)
+species_colors <- c("#0072B2", "#D55E00", "#009E73")
+
+tinyplot(
+  body_mass ~ flipper_len | species,
+  data = penguins,
+  palette = species_colors,
+  legend = legend("bottom!", title = "Species"),
+  xlab = "Flipper length (mm)",
+  ylab = "Body mass (g)"
+)
+```
+
+:::
+
+## Set a theme once with `tinytheme()`
+
+The default theme keeps base R's wide margins
+and its y-axis numbers rotated to read upward.
+`tinytheme()` sets a theme for every plot that follows,
+as `theme_set()` does in ggplot2;
+`tinytheme()` with no argument restores the default.
+The `tinytheme()` help page lists the themes and what each changes.
+Some themes also change the default colors:
+`"clean"` uses the Tableau 10 palette,
+and `"classic"` uses Okabe-Ito,
+so pass `palette` yourself when the colors matter.
+
+::: {#exm-tinyplot-clean}
+
+## The grouped scatterplot in the clean theme
+
+The same call as in @exm-tinyplot-default,
+after `tinytheme("clean")`.
+
+```{r}
+#| label: fig-tinyplot-clean
+#| fig-cap: >-
+#|   Body mass against flipper length by species,
+#|   in tinyplot's clean theme.
+#| fig-alt: >-
+#|   The same scatterplot with filled points,
+#|   light dotted grid lines,
+#|   horizontal y-axis numbers,
+#|   and a taller plotting area.
+#|   The species legend sits below the plotting area,
+#|   its title above one row of entries.
+#| fig-width: 3.5
+#| fig-height: 3.5
+tinytheme("clean")
+
+tinyplot(
+  body_mass ~ flipper_len | species,
+  data = penguins,
+  palette = species_colors,
+  legend = legend("bottom!", title = "Species"),
+  xlab = "Flipper length (mm)",
+  ylab = "Body mass (g)"
+)
+
+tinytheme()
+```
+
+:::
+
+## When to use tinyplot
+
+Use `tinyplot` where a script should not depend on ggplot2,
+or where it already draws with base graphics:
+`tinyplot()` draws on the current base graphics device,
+so base functions such as `abline()` and `text()` can add to its plots.
+Use ggplot2 where you need its extension packages,
+or a plot built up from many layers.
+Either way, choose colors that pass the tests on the
+[Choosing Colors](colors.qmd) page.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
