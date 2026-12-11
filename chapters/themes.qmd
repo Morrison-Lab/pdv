@@ -93,14 +93,15 @@ and a plot can still override it.
 Each complete theme takes a `base_size` argument,
 the font size in points that its text sizes are scaled from.
 The default is 11.
-Pick `base_size` for the medium,
+Pick `base_size` for where the figure will be shown,
 since the same figure is read at different sizes:
 
 - **Web pages and documents.**
   The default suits a figure drawn at about the width of the text.
 - **Slides.**
   Readers sit far from the screen,
-  so raise `base_size`, for example `theme_bw(base_size = 18)`,
+  so raise `base_size`,
+  for example `theme_bw(base_size = 18)`,
   and check the smallest text from the back of the room.
 - **Print.**
   A figure shrunk to fit a column shrinks its text too,
@@ -120,7 +121,8 @@ or the complete theme replaces its changes.
 Each point is one penguin, placed by flipper length and body mass
 and colored by species.
 The code uses `theme_bw()`
-and then moves the legend below the plotting area, with its title above its entries,
+and then moves the legend below the plotting area,
+with its title above its entries,
 as the [Placing Legends](legends.qmd) page recommends.
 
 ```{r}
@@ -152,8 +154,9 @@ ggplot(penguins, aes(x = flipper_len, y = body_mass, color = species)) +
 ## Themes from other packages
 
 Packages extend ggplot2 with more themes.
-The `ggthemes` package [@ggthemes] adds themes that imitate the house styles
-of publications and other software, with matching color scales.
+The `ggthemes` package [@ggthemes] adds themes and color scales
+that copy the look of plots in *The Economist*, *The Wall Street Journal*,
+Stata and Excel, among others.
 The gallery
 [All Your Figure Are Belong To Us](https://yutannihilation.github.io/allYourFigureAreBelongToUs/)
 collects the example figures from the help pages of many ggplot2 extension packages,
