@@ -117,7 +117,8 @@ or the complete theme replaces its changes.
 
 ## Moving the legend below a themed plot
 
-This plot colors the points by species,
+The scatterplot of body mass against flipper length
+colors the points by species,
 uses `theme_bw()`,
 and then moves the legend below the plotting area, with its title above its entries,
 as the [Placing Legends](legends.qmd) page recommends.
