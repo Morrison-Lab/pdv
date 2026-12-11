@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-09 05:37:52 (PST)
+Last modified: 2026-12-10 16:25:19 (PST)
 
 ## 1 Keep the axes fixed under a slider
 
@@ -103,7 +103,63 @@ In Observable JavaScript, put the cell that makes the controls between the cells
 >
 > As the slope changes, the line turns in the top row and the dot slides along the error curve in the bottom row.
 
-## 4 Let the reader hide layers and groups
+## 4 Show linked views as subfigures of one figure
+
+When two or more panels show the same setting from different views, such as a contour map and the surface above it, draw them as subfigures of one figure, with one set of controls between them, as the [Put the controls between the rows](#put-the-controls-between-the-rows) section says. Two separate figures make the reader scroll between them to see what a slider does to each view, and give each view a caption that repeats the other’s. One figure lets the reader watch both views change together, under one caption that explains both.
+
+In Quarto, give the figure’s div an id, and give each panel’s div its own `#fig-` id and a short caption, which Quarto labels (a), (b) and so on. Put the controls in a plain div between the panels’ divs. A panel that another page links to by id keeps that id as a subfigure.
+
+## 5 Let the reader turn a 3D figure by dragging
+
+A 3D figure on a flat screen hides part of its shape from any one viewpoint. Let the reader turn it by clicking and dragging on the figure itself, not with a slider for the view angle. Dragging turns the figure the way the reader’s hand moves, and leaves the sliders for the quantities the figure is about.
+
+When a slider redraws a 3D figure, keep the view the reader has turned it to. A redraw that resets the view undoes the reader’s turn at every step of the slider.
+
+In plotly, a `surface` or `scatter3d` trace turns by dragging by default. Set `scrollZoom: false` in the config, so that scrolling the page past the figure does not zoom it. Redraw with `Plotly.react`, set a constant `uirevision` in the layout, and pass the camera that the reader has turned the figure to as `scene.camera`. plotly restores the layout’s camera when it resizes a figure, so read the camera from the drawn figure on each redraw, rather than fixing it once in the layout.
+
+> **NOTE:**
+>
+> **Example 3 (A saddle that keeps its view under a slider)** A slider sets the curvature $a$ of a saddle, $z = a (x^2 - y^2)$. Drag the surface to turn it, then move the slider: the surface bends, and the view and the axes stay where they were.
+>
+> Show JavaScript code
+>
+> ``` js
+> viewof dtA = Inputs.range([-1, 1], {value: 0.5, step: 0.05, label: "curvature a"})
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> dtDiv = html`<div style="width:400px;height:340px"></div>`
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> dtPlotly = require("plotly.js-dist-min@2.35.2")
+> dtRedraw = {
+>   const xs = d3.range(-2, 2.001, 0.1);
+>   const z = xs.map((y) => xs.map((x) => dtA * (x * x - y * y)));
+>   // Read the camera the reader has turned the figure to; plotly internals, so re-check when bumping plotly.
+>   const camera = dtDiv._fullLayout?.scene?._scene?.getCamera?.() ?? {eye: {x: 1.6, y: -1.6, z: 0.9}};
+>   // Fixed axes and color range: |z| is at most 4 at every slider setting.
+>   dtPlotly.react(dtDiv, [
+>     {type: "surface", x: xs, y: xs, z: z, colorscale: "Viridis", cmin: -4, cmax: 4, showscale: false}
+>   ], {
+>     uirevision: "keep", margin: {l: 0, r: 0, t: 0, b: 0},
+>     scene: {
+>       xaxis: {range: [-2, 2], autorange: false},
+>       yaxis: {range: [-2, 2], autorange: false},
+>       zaxis: {range: [-4, 4], autorange: false},
+>       aspectmode: "cube", camera: camera
+>     }
+>   }, {displaylogo: false, scrollZoom: false});
+> }
+> ```
+>
+> At $a = 0$ the saddle flattens to a plane, and at a negative $a$ it turns over, seen from the same viewpoint.
+
+## 6 Let the reader hide layers and groups
 
 Where a library allows it, give the reader a control that shows or hides each layer of an interactive figure, such as the data points or a fitted curve or surface, and each group, such as one class or one dataset. A layer that covers another can hide what the reader wants to see: a dense cloud of points can hide a fitted surface, and a surface can hide the points behind it. Hiding a group lets the reader compare the remaining groups without clutter. Show every layer and group by default.
 
@@ -111,7 +167,7 @@ In plotly, give each trace a `name` and set `showlegend: true` in the layout: cl
 
 > **NOTE:**
 >
-> **Example 3 (Checkboxes for the points, the lines, and the groups)** The figure draws two groups of points, each with its least-squares line. The first checkbox shows or hides the points and the lines, and the second shows or hides each group.
+> **Example 4 (Checkboxes for the points, the lines, and the groups)** The figure draws two groups of points, each with its least-squares line. The first checkbox shows or hides the points and the lines, and the second shows or hides each group.
 >
 > Show JavaScript code
 >
