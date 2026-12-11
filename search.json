@@ -440,11 +440,18 @@
     "text": "0.5 Themes from other packages"
   },
   {
+    "objectID": "chapters/themes-slides.html#learn-from-a-house-style-bbplot",
+    "href": "chapters/themes-slides.html#learn-from-a-house-style-bbplot",
+    "title": "Choosing a ggplot2 Theme",
+    "section": "\n0.6 Learn from a house style: bbplot\n",
+    "text": "0.6 Learn from a house style: bbplot"
+  },
+  {
     "objectID": "chapters/themes-slides.html#references",
     "href": "chapters/themes-slides.html#references",
     "title": "Choosing a ggplot2 Theme",
     "section": "",
-    "text": "Arnold, Jeffrey B. 2026. Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’. https://doi.org/10.32614/CRAN.package.ggthemes.\n\n\nGorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus Pygoscelis).” PLoS ONE 9 (3): e90081. https://doi.org/10.1371/journal.pone.0090081.\n\n\nWickham, Hadley. 2016. Ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag New York. https://doi.org/10.1007/978-3-319-24277-4."
+    "text": "Arnold, Jeffrey B. 2026. Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’. https://doi.org/10.32614/CRAN.package.ggthemes.\n\n\nGorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus Pygoscelis).” PLoS ONE 9 (3): e90081. https://doi.org/10.1371/journal.pone.0090081.\n\n\nStylianou, Nassos, Clara Guibourg, Will Dahlgreen, Robert Cuffe, Tom Calver, and Ransome Mpini. 2019. Bbplot: Making Ggplot Graphics in BBC News Style. https://github.com/bbc/bbplot.\n\n\nWickham, Hadley. 2016. Ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag New York. https://doi.org/10.1007/978-3-319-24277-4."
   },
   {
     "objectID": "chapters/themes.html",
@@ -512,6 +519,18 @@
     "title": "Choosing a ggplot2 Theme",
     "section": "\n0.5 Themes from other packages",
     "text": "0.5 Themes from other packages\nPackages extend ggplot2 with more themes. The ggthemes package (Arnold 2026) adds themes and color scales that copy the look of plots in The Economist, The Wall Street Journal, Stata and Excel, among others. The gallery All Your Figure Are Belong To Us collects the example figures from the help pages of many ggplot2 extension packages, ggthemes among them. Before you adopt a theme from a package, check that its colors pass the tests on the Choosing Colors page.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Choosing a ggplot2 Theme"
+    ]
+  },
+  {
+    "objectID": "chapters/themes.html#learn-from-a-house-style-bbplot",
+    "href": "chapters/themes.html#learn-from-a-house-style-bbplot",
+    "title": "Choosing a ggplot2 Theme",
+    "section": "\n0.6 Learn from a house style: bbplot\n",
+    "text": "0.6 Learn from a house style: bbplot\n\nThe BBC News data team publishes its ggplot2 house style as the R package bbplot (Stylianou et al. 2019), which is on GitHub, not CRAN. It has two functions:\n\n\nbbc_style() is one theme() call wrapped in a function, so adding it to any plot applies the whole style.\n\nfinalise_plot() adds a source line and a logo below the plot, and saves it as a PNG, 640 by 450 pixels unless you set another size.\n\nTwo of its choices carry over to notes, slides and reports:\n\n\nKeep a style in one function. A function that returns your theme() settings, set once with theme_set(), keeps every figure in a project alike, and a change to the style is one edit.\n\nDraw few grid lines. bbc_style() drops the minor grid lines and the vertical major ones, and keeps light horizontal lines to read values against.\n\nTwo choices fit a news graphic but not a figure in notes or a paper:\n\n\nIt removes the axis titles and the legend title. A news graphic states what it shows in its headline and subtitle. A figure in notes or a paper is read with only its caption, so keep the titles that name each variable.\n\nIt fixes the font and the text sizes. Helvetica at 18 to 28 points suits a 640-pixel web graphic; base_size sizes the text for where your figure goes instead (see Size the text for where the figure goes).",
     "crumbs": [
       "Home",
       "Chapters",

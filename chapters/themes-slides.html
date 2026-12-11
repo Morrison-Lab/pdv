@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-11 12:22:13 (PST)</p>
+  <p class="date">Last modified: 2026-12-11 12:49:16 (PST)</p>
 </section><section id="what-a-theme-controls" class="slide level2" data-number="0.1"><h2>
 <span class="header-section-number">0.1</span> What a theme controls</h2>
 </section><section class="slide level2"><p>A ggplot2 theme sets every part of a figure that does not show data: the background, the grid lines, the axis lines and ticks, the fonts and their sizes, and where the legend goes <span class="citation" data-cites="wickham2016ggplot2">(<a href="#/references" role="doc-biblioref" onclick="">Wickham 2016</a>)</span>. Changing the theme changes none of the data, the scales or the geoms.</p>
@@ -448,7 +448,30 @@ Figure&nbsp;2: Body mass against flipper length by species, in <code>theme_bw()<
 </section><section id="themes-from-other-packages" class="slide level2" data-number="0.5"><h2>
 <span class="header-section-number">0.5</span> Themes from other packages</h2>
 </section><section class="slide level2"><p>Packages extend ggplot2 with more themes. The <code>ggthemes</code> package <span class="citation" data-cites="ggthemes">(<a href="#/references" role="doc-biblioref" onclick="">Arnold 2026</a>)</span> adds themes and color scales that copy the look of plots in <em>The Economist</em>, <em>The Wall Street Journal</em>, Stata and Excel, among others. The gallery <a href="https://yutannihilation.github.io/allYourFigureAreBelongToUs/">All Your Figure Are Belong To Us</a> collects the example figures from the help pages of many ggplot2 extension packages, <code>ggthemes</code> among them. Before you adopt a theme from a package, check that its colors pass the tests on the <a href="../chapters/colors.html">Choosing Colors</a> page.</p>
-</section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+</section><section id="learn-from-a-house-style-bbplot" class="slide level2" data-number="0.6"><h2>
+<span class="header-section-number">0.6</span> Learn from a house style: <code>bbplot</code>
+</h2>
+</section><section class="slide level2"><p>The BBC News data team publishes its ggplot2 house style as the R package <a href="https://github.com/bbc/bbplot"><code>bbplot</code></a> <span class="citation" data-cites="bbplot">(<a href="#/references" role="doc-biblioref" onclick="">Stylianou et al. 2019</a>)</span>, which is on GitHub, not CRAN. It has two functions:</p>
+<ul>
+<li>
+<code>bbc_style()</code> is one <code>theme()</code> call wrapped in a function, so adding it to any plot applies the whole style.</li>
+<li>
+<code>finalise_plot()</code> adds a source line and a logo below the plot, and saves it as a PNG, 640 by 450 pixels unless you set another size.</li>
+</ul>
+<p>Two of its choices carry over to notes, slides and reports:</p>
+<ul>
+<li>
+<strong>Keep a style in one function.</strong> A function that returns your <code>theme()</code> settings, set once with <code>theme_set()</code>, keeps every figure in a project alike, and a change to the style is one edit.</li>
+<li>
+<strong>Draw few grid lines.</strong> <code>bbc_style()</code> drops the minor grid lines and the vertical major ones, and keeps light horizontal lines to read values against.</li>
+</ul>
+<p>Two choices fit a news graphic but not a figure in notes or a paper:</p>
+<ul>
+<li>
+<strong>It removes the axis titles and the legend title.</strong> A news graphic states what it shows in its headline and subtitle. A figure in notes or a paper is read with only its caption, so keep the titles that name each variable.</li>
+<li>
+<strong>It fixes the font and the text sizes.</strong> Helvetica at 18 to 28 points suits a 640-pixel web graphic; <code>base_size</code> sizes the text for where your figure goes instead (see <a href="#/size-the-text-for-where-the-figure-goes">Size the text for where the figure goes</a>).</li>
+</ul></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-ggthemes" class="csl-entry" role="listitem">
@@ -456,6 +479,9 @@ Arnold, Jeffrey B. 2026. <em>Ggthemes: Extra Themes, Scales and Geoms for ’Ggp
 </div>
 <div id="ref-penguins" class="csl-entry" role="listitem">
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. <span>“Ecological Sexual Dimorphism and Environmental Variability Within a Community of <span>Antarctic</span> Penguins (Genus <em>Pygoscelis</em>).”</span> <em>PLoS ONE</em> 9 (3): e90081. <a href="https://doi.org/10.1371/journal.pone.0090081">https://doi.org/10.1371/journal.pone.0090081</a>.
+</div>
+<div id="ref-bbplot" class="csl-entry" role="listitem">
+Stylianou, Nassos, Clara Guibourg, Will Dahlgreen, Robert Cuffe, Tom Calver, and Ransome Mpini. 2019. <em>Bbplot: Making Ggplot Graphics in BBC News Style</em>. <a href="https://github.com/bbc/bbplot">https://github.com/bbc/bbplot</a>.
 </div>
 <div id="ref-wickham2016ggplot2" class="csl-entry" role="listitem">
 Wickham, Hadley. 2016. <em>Ggplot2: Elegant Graphics for Data Analysis</em>. Springer-Verlag New York. <a href="https://doi.org/10.1007/978-3-319-24277-4">https://doi.org/10.1007/978-3-319-24277-4</a>.

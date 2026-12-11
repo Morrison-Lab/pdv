@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-11 12:22:13 (PST)
+Last modified: 2026-12-11 12:49:16 (PST)
 
 ## 0.1 What a theme controls
 
@@ -107,11 +107,30 @@ Each complete theme takes a `base_size` argument, the font size in points that i
 
 Packages extend ggplot2 with more themes. The `ggthemes` package ([Arnold 2026](#ref-ggthemes)) adds themes and color scales that copy the look of plots in *The Economist*, *The Wall Street Journal*, Stata and Excel, among others. The gallery [All Your Figure Are Belong To Us](https://yutannihilation.github.io/allYourFigureAreBelongToUs/) collects the example figures from the help pages of many ggplot2 extension packages, `ggthemes` among them. Before you adopt a theme from a package, check that its colors pass the tests on the [Choosing Colors](../chapters/colors.llms.md) page.
 
+## 0.6 Learn from a house style: `bbplot`
+
+The BBC News data team publishes its ggplot2 house style as the R package [`bbplot`](https://github.com/bbc/bbplot) ([Stylianou et al. 2019](#ref-bbplot)), which is on GitHub, not CRAN. It has two functions:
+
+- `bbc_style()` is one [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) call wrapped in a function, so adding it to any plot applies the whole style.
+- `finalise_plot()` adds a source line and a logo below the plot, and saves it as a PNG, 640 by 450 pixels unless you set another size.
+
+Two of its choices carry over to notes, slides and reports:
+
+- **Keep a style in one function.** A function that returns your [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) settings, set once with [`theme_set()`](https://ggplot2.tidyverse.org/reference/get_theme.html), keeps every figure in a project alike, and a change to the style is one edit.
+- **Draw few grid lines.** `bbc_style()` drops the minor grid lines and the vertical major ones, and keeps light horizontal lines to read values against.
+
+Two choices fit a news graphic but not a figure in notes or a paper:
+
+- **It removes the axis titles and the legend title.** A news graphic states what it shows in its headline and subtitle. A figure in notes or a paper is read with only its caption, so keep the titles that name each variable.
+- **It fixes the font and the text sizes.** Helvetica at 18 to 28 points suits a 640-pixel web graphic; `base_size` sizes the text for where your figure goes instead (see [Size the text for where the figure goes](#size-the-text-for-where-the-figure-goes)).
+
 # References
 
 Arnold, Jeffrey B. 2026. *Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’*. <https://doi.org/10.32614/CRAN.package.ggthemes>.
 
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus *Pygoscelis*).” *PLoS ONE* 9 (3): e90081. <https://doi.org/10.1371/journal.pone.0090081>.
+
+Stylianou, Nassos, Clara Guibourg, Will Dahlgreen, Robert Cuffe, Tom Calver, and Ransome Mpini. 2019. *Bbplot: Making Ggplot Graphics in BBC News Style*. <https://github.com/bbc/bbplot>.
 
 Wickham, Hadley. 2016. *Ggplot2: Elegant Graphics for Data Analysis*. Springer-Verlag New York. <https://doi.org/10.1007/978-3-319-24277-4>.
 
