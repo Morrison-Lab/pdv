@@ -184,6 +184,276 @@
     "text": "Arnold, Jeffrey B. 2026. Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’. https://doi.org/10.32614/CRAN.package.ggthemes.\n\n\nGorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus Pygoscelis).” PLoS ONE 9 (3): e90081. https://doi.org/10.1371/journal.pone.0090081.\n\n\nStylianou, Nassos, Clara Guibourg, Will Dahlgreen, Robert Cuffe, Tom Calver, and Ransome Mpini. 2019. Bbplot: Making Ggplot Graphics in BBC News Style. https://github.com/bbc/bbplot.\n\n\nWickham, Hadley. 2016. Ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag New York. https://doi.org/10.1007/978-3-319-24277-4."
   },
   {
+    "objectID": "chapters/legends.html",
+    "href": "chapters/legends.html",
+    "title": "Placing Legends",
+    "section": "",
+    "text": "Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.\nLay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.\n\n\n\n\n\n\n\nExample 1 (The same scatterplot with its legend beside and below it) Each panel plots the body mass of the penguins in R’s penguins data (Gorman et al. 2014) against their flipper length, colored by species. The two panels are drawn at the same size, about the width of a phone screen.\nShow R codelibrary(ggplot2)\n\n# Okabe-Ito blue, vermillion and bluish green (see the colors chapter)\nspecies_colors &lt;- c(\"#0072B2\", \"#D55E00\", \"#009E73\")\n\npenguin_plot &lt;- penguins |&gt;\n  ggplot(aes(x = flipper_len, y = body_mass, color = species)) +\n  geom_point(size = 1) +\n  scale_color_manual(values = species_colors) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\", color = \"Species\")\n\npenguin_plot\n\npenguin_plot +\n  theme(legend.position = \"bottom\", legend.title.position = \"top\")\n\n\nFigure 1: Body mass against flipper length, by species.\n\n\n\n\n\n(a) Legend beside the plotting area\n\n\n\n\n\n\n\n\n\n(b) Legend below the plotting area\n\n\n\n\n\n\n\n\n\n\nIn Figure 1 (a), the legend takes a wide strip at the right, and the points crowd into the space left over. In Figure 1 (b), the points spread across the full width, and the legend adds a short strip at the bottom.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Placing Legends"
+    ]
+  },
+  {
+    "objectID": "chapters/legends.html#put-the-legend-below-the-figure",
+    "href": "chapters/legends.html#put-the-legend-below-the-figure",
+    "title": "Placing Legends",
+    "section": "",
+    "text": "Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.\nLay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.\n\n\n\n\n\n\n\nExample 1 (The same scatterplot with its legend beside and below it) Each panel plots the body mass of the penguins in R’s penguins data (Gorman et al. 2014) against their flipper length, colored by species. The two panels are drawn at the same size, about the width of a phone screen.\nShow R codelibrary(ggplot2)\n\n# Okabe-Ito blue, vermillion and bluish green (see the colors chapter)\nspecies_colors &lt;- c(\"#0072B2\", \"#D55E00\", \"#009E73\")\n\npenguin_plot &lt;- penguins |&gt;\n  ggplot(aes(x = flipper_len, y = body_mass, color = species)) +\n  geom_point(size = 1) +\n  scale_color_manual(values = species_colors) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\", color = \"Species\")\n\npenguin_plot\n\npenguin_plot +\n  theme(legend.position = \"bottom\", legend.title.position = \"top\")\n\n\nFigure 1: Body mass against flipper length, by species.\n\n\n\n\n\n(a) Legend beside the plotting area\n\n\n\n\n\n\n\n\n\n(b) Legend below the plotting area\n\n\n\n\n\n\n\n\n\n\nIn Figure 1 (a), the legend takes a wide strip at the right, and the points crowd into the space left over. In Figure 1 (b), the points spread across the full width, and the legend adds a short strip at the bottom.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Placing Legends"
+    ]
+  },
+  {
+    "objectID": "chapters/legends.html#set-the-position-in-each-library",
+    "href": "chapters/legends.html#set-the-position-in-each-library",
+    "title": "Placing Legends",
+    "section": "\n0.2 Set the position in each library",
+    "text": "0.2 Set the position in each library\n\nIn ggplot2, add theme(legend.position = \"bottom\"). Add legend.title.position = \"top\" to the same theme() call to put the title above the entries, or guides(color = guide_legend(nrow = 2)) to break the entries into two rows.\nIn plotly, set orientation: \"h\" on the layout’s legend, which places the legend below the plot (plotly reference).\nIn Observable Plot, legend: true on a scale draws the legend above the plot. Instead, draw the plot without it, and put plot.legend(\"color\") after the plot (Plot legends).\nIn matplotlib, use fig.legend(loc=\"outside lower center\", ncols=...) on a figure made with layout=\"constrained\" (matplotlib legend guide).",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Placing Legends"
+    ]
+  },
+  {
+    "objectID": "chapters/legends.html#exceptions",
+    "href": "chapters/legends.html#exceptions",
+    "title": "Placing Legends",
+    "section": "\n0.3 Exceptions",
+    "text": "0.3 Exceptions\nA legend can go somewhere else in these cases:\n\n\nDirect labels. When a label can sit next to each line or group, such as at the end of each line, label the groups on the figure and drop the legend. Readers then do not look back and forth between the data and a key.\n\nNo groups to name. A figure with one group, or whose groups its axis or its panel titles already name, needs no legend.\n\nAn inset legend that covers no data. A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.\n\nFor any other exception, say why in a comment next to the code that places the legend.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Placing Legends"
+    ]
+  },
+  {
+    "objectID": "chapters/legends.html#differences-by-format",
+    "href": "chapters/legends.html#differences-by-format",
+    "title": "Placing Legends",
+    "section": "\n0.4 Differences by format",
+    "text": "0.4 Differences by format\n\n\nWeb pages and ebooks. The rule applies as stated. Check the figure at the width of a phone screen.\n\nSlides. A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.\n\nPrint and PDF. A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Placing Legends"
+    ]
+  },
+  {
+    "objectID": "chapters/legends-slides.html#put-the-legend-below-the-figure",
+    "href": "chapters/legends-slides.html#put-the-legend-below-the-figure",
+    "title": "Placing Legends",
+    "section": "\n0.1 Put the legend below the figure",
+    "text": "0.1 Put the legend below the figure"
+  },
+  {
+    "objectID": "chapters/legends-slides.html#set-the-position-in-each-library",
+    "href": "chapters/legends-slides.html#set-the-position-in-each-library",
+    "title": "Placing Legends",
+    "section": "\n0.2 Set the position in each library",
+    "text": "0.2 Set the position in each library"
+  },
+  {
+    "objectID": "chapters/legends-slides.html#exceptions",
+    "href": "chapters/legends-slides.html#exceptions",
+    "title": "Placing Legends",
+    "section": "\n0.3 Exceptions",
+    "text": "0.3 Exceptions"
+  },
+  {
+    "objectID": "chapters/legends-slides.html#differences-by-format",
+    "href": "chapters/legends-slides.html#differences-by-format",
+    "title": "Placing Legends",
+    "section": "\n0.4 Differences by format",
+    "text": "0.4 Differences by format"
+  },
+  {
+    "objectID": "chapters/legends-slides.html#references",
+    "href": "chapters/legends-slides.html#references",
+    "title": "Placing Legends",
+    "section": "",
+    "text": "Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus Pygoscelis).” PLoS ONE 9 (3): e90081. https://doi.org/10.1371/journal.pone.0090081."
+  },
+  {
+    "objectID": "chapters/colors.html",
+    "href": "chapters/colors.html",
+    "title": "Choosing Colors",
+    "section": "",
+    "text": "A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.\nThe colorblindcheck package (Nowosad 2025) does this. Its palette_check() function returns the smallest distance between two colors of a palette, under normal vision and under each simulated deficiency. As a rule of thumb, a smallest distance of about 10 or more means every pair is easy to tell apart. This chapter uses that rule of thumb as its cutoff; the package does not define one. Below the cutoff, some pair is hard to tell apart for some readers.\n\n\n\n\n\n\n\nExample 1 (Comparing qualitative palettes) This example computes, for each palette and number of groups, the smallest distance between two colors under the worst of the three simulated deficiencies (deuteranopia, protanopia and tritanopia). A dash marks a palette that has fewer colors than groups.\n\nShow R codeoptions(knitr.kable.NA = \"-\")\n\n# order puts blue and vermillion first and leaves out black and grey\nokabe_ito_order &lt;- c(5, 6, 3, 7, 2, 1, 4)\nbrewer &lt;- function(name) {\n  function(n) RColorBrewer::brewer.pal(max(n, 3), name)[seq_len(n)]\n}\npalettes &lt;- list(\n  \"Okabe-Ito (ggokabeito)\" = function(n) {\n    ggokabeito::palette_okabe_ito(order = okabe_ito_order)[seq_len(n)]\n  },\n  \"RColorBrewer Dark2\" = brewer(\"Dark2\"),\n  \"RColorBrewer Set2\" = brewer(\"Set2\"),\n  \"RColorBrewer Paired\" = brewer(\"Paired\"),\n  \"khroma muted\" = function(n) unname(khroma::color(\"muted\")(n)),\n  \"viridis\" = function(n) viridisLite::viridis(n),\n  \"rcartocolor Safe\" = function(n) rcartocolor::carto_pal(n, \"Safe\")\n)\n\nworst_case_distance &lt;- function(make_palette, n) {\n  colors &lt;- tryCatch(\n    make_palette(n),\n    error = function(e) NULL,\n    warning = function(w) NULL\n  )\n  if (is.null(colors) || length(colors) &lt; n || anyNA(colors)) {\n    return(NA_real_)\n  }\n  # viridis adds an alpha channel; palette_check() wants plain \"#rrggbb\"\n  colors &lt;- substr(as.character(colors), 1, 7)\n  # the first row is normal vision; the rest are the simulated deficiencies\n  min(colorblindcheck::palette_check(colors)$min_dist[-1])\n}\n\nexpand.grid(palette = names(palettes), groups = c(3, 5, 7, 10)) |&gt;\n  tibble::as_tibble() |&gt;\n  dplyr::rowwise() |&gt;\n  dplyr::mutate(\n    distance = worst_case_distance(palettes[[as.character(palette)]], groups)\n  ) |&gt;\n  dplyr::ungroup() |&gt;\n  tidyr::pivot_wider(\n    names_from = groups,\n    values_from = distance,\n    names_prefix = \"n = \"\n  ) |&gt;\n  knitr::kable(digits = 1)\n\n\nTable 1: Smallest distance between two colors under simulated color vision deficiency, by palette and number of groups. Higher is better; about 10 or more is easy to tell apart.\n\n\n\n\npalette\nn = 3\nn = 5\nn = 7\nn = 10\n\n\n\nOkabe-Ito (ggokabeito)\n12.1\n12.1\n11.1\n-\n\n\nRColorBrewer Dark2\n18.8\n3.4\n2.3\n-\n\n\nRColorBrewer Set2\n12.9\n1.6\n1.6\n-\n\n\nRColorBrewer Paired\n8.2\n8.2\n4.7\n1.3\n\n\nkhroma muted\n22.6\n17.7\n11.8\n-\n\n\nviridis\n31.6\n13.7\n6.8\n3.9\n\n\nrcartocolor Safe\n5.8\n5.8\n5.8\n5.3\n\n\n\n\n\n\n\n\n\n\n\n\nExample 1 shows the results. The Okabe-Ito palette (Okabe and Ito 2008) stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The khroma package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its muted scheme has at most 9 colors.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Choosing Colors"
+    ]
+  },
+  {
+    "objectID": "chapters/colors.html#why-test-a-palette",
+    "href": "chapters/colors.html#why-test-a-palette",
+    "title": "Choosing Colors",
+    "section": "",
+    "text": "A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.\nThe colorblindcheck package (Nowosad 2025) does this. Its palette_check() function returns the smallest distance between two colors of a palette, under normal vision and under each simulated deficiency. As a rule of thumb, a smallest distance of about 10 or more means every pair is easy to tell apart. This chapter uses that rule of thumb as its cutoff; the package does not define one. Below the cutoff, some pair is hard to tell apart for some readers.\n\n\n\n\n\n\n\nExample 1 (Comparing qualitative palettes) This example computes, for each palette and number of groups, the smallest distance between two colors under the worst of the three simulated deficiencies (deuteranopia, protanopia and tritanopia). A dash marks a palette that has fewer colors than groups.\n\nShow R codeoptions(knitr.kable.NA = \"-\")\n\n# order puts blue and vermillion first and leaves out black and grey\nokabe_ito_order &lt;- c(5, 6, 3, 7, 2, 1, 4)\nbrewer &lt;- function(name) {\n  function(n) RColorBrewer::brewer.pal(max(n, 3), name)[seq_len(n)]\n}\npalettes &lt;- list(\n  \"Okabe-Ito (ggokabeito)\" = function(n) {\n    ggokabeito::palette_okabe_ito(order = okabe_ito_order)[seq_len(n)]\n  },\n  \"RColorBrewer Dark2\" = brewer(\"Dark2\"),\n  \"RColorBrewer Set2\" = brewer(\"Set2\"),\n  \"RColorBrewer Paired\" = brewer(\"Paired\"),\n  \"khroma muted\" = function(n) unname(khroma::color(\"muted\")(n)),\n  \"viridis\" = function(n) viridisLite::viridis(n),\n  \"rcartocolor Safe\" = function(n) rcartocolor::carto_pal(n, \"Safe\")\n)\n\nworst_case_distance &lt;- function(make_palette, n) {\n  colors &lt;- tryCatch(\n    make_palette(n),\n    error = function(e) NULL,\n    warning = function(w) NULL\n  )\n  if (is.null(colors) || length(colors) &lt; n || anyNA(colors)) {\n    return(NA_real_)\n  }\n  # viridis adds an alpha channel; palette_check() wants plain \"#rrggbb\"\n  colors &lt;- substr(as.character(colors), 1, 7)\n  # the first row is normal vision; the rest are the simulated deficiencies\n  min(colorblindcheck::palette_check(colors)$min_dist[-1])\n}\n\nexpand.grid(palette = names(palettes), groups = c(3, 5, 7, 10)) |&gt;\n  tibble::as_tibble() |&gt;\n  dplyr::rowwise() |&gt;\n  dplyr::mutate(\n    distance = worst_case_distance(palettes[[as.character(palette)]], groups)\n  ) |&gt;\n  dplyr::ungroup() |&gt;\n  tidyr::pivot_wider(\n    names_from = groups,\n    values_from = distance,\n    names_prefix = \"n = \"\n  ) |&gt;\n  knitr::kable(digits = 1)\n\n\nTable 1: Smallest distance between two colors under simulated color vision deficiency, by palette and number of groups. Higher is better; about 10 or more is easy to tell apart.\n\n\n\n\npalette\nn = 3\nn = 5\nn = 7\nn = 10\n\n\n\nOkabe-Ito (ggokabeito)\n12.1\n12.1\n11.1\n-\n\n\nRColorBrewer Dark2\n18.8\n3.4\n2.3\n-\n\n\nRColorBrewer Set2\n12.9\n1.6\n1.6\n-\n\n\nRColorBrewer Paired\n8.2\n8.2\n4.7\n1.3\n\n\nkhroma muted\n22.6\n17.7\n11.8\n-\n\n\nviridis\n31.6\n13.7\n6.8\n3.9\n\n\nrcartocolor Safe\n5.8\n5.8\n5.8\n5.3\n\n\n\n\n\n\n\n\n\n\n\n\nExample 1 shows the results. The Okabe-Ito palette (Okabe and Ito 2008) stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The khroma package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its muted scheme has at most 9 colors.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Choosing Colors"
+    ]
+  },
+  {
+    "objectID": "chapters/colors.html#what-to-do-with-many-groups",
+    "href": "chapters/colors.html#what-to-do-with-many-groups",
+    "title": "Choosing Colors",
+    "section": "\n0.2 What to do with many groups",
+    "text": "0.2 What to do with many groups\nWith 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.\nThe rcartocolor package’s Safe palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The fxtas package uses it for its biomarker groups.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Choosing Colors"
+    ]
+  },
+  {
+    "objectID": "chapters/colors-slides.html#why-test-a-palette",
+    "href": "chapters/colors-slides.html#why-test-a-palette",
+    "title": "Choosing Colors",
+    "section": "\n0.1 Why test a palette",
+    "text": "0.1 Why test a palette"
+  },
+  {
+    "objectID": "chapters/colors-slides.html#what-to-do-with-many-groups",
+    "href": "chapters/colors-slides.html#what-to-do-with-many-groups",
+    "title": "Choosing Colors",
+    "section": "\n0.2 What to do with many groups",
+    "text": "0.2 What to do with many groups"
+  },
+  {
+    "objectID": "chapters/colors-slides.html#references",
+    "href": "chapters/colors-slides.html#references",
+    "title": "Choosing Colors",
+    "section": "",
+    "text": "Nowosad, Jakub. 2025. Colorblindcheck: Check Color Palettes for Problems with Color Vision Deficiency. https://CRAN.R-project.org/package=colorblindcheck.\n\n\nOkabe, Masataka, and Kei Ito. 2008. Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People. https://jfly.uni-koeln.de/color/."
+  },
+  {
+    "objectID": "chapters/binary-outcomes-slides.html#why-a-scatterplot-fails",
+    "href": "chapters/binary-outcomes-slides.html#why-a-scatterplot-fails",
+    "title": "Plotting a Binary Outcome",
+    "section": "\n0.1 Why a scatterplot fails",
+    "text": "0.1 Why a scatterplot fails"
+  },
+  {
+    "objectID": "chapters/binary-outcomes-slides.html#a-rug",
+    "href": "chapters/binary-outcomes-slides.html#a-rug",
+    "title": "Plotting a Binary Outcome",
+    "section": "\n0.2 A rug",
+    "text": "0.2 A rug"
+  },
+  {
+    "objectID": "chapters/binary-outcomes-slides.html#two-histograms",
+    "href": "chapters/binary-outcomes-slides.html#two-histograms",
+    "title": "Plotting a Binary Outcome",
+    "section": "\n0.3 Two histograms",
+    "text": "0.3 Two histograms"
+  },
+  {
+    "objectID": "chapters/binary-outcomes-slides.html#references",
+    "href": "chapters/binary-outcomes-slides.html#references",
+    "title": "Plotting a Binary Outcome",
+    "section": "",
+    "text": "Rosenman, Ray H, Richard J Brand, C David Jenkins, Meyer Friedman, Reuben Straus, and Moses Wurm. 1975. “Coronary Heart Disease in the Western Collaborative Group Study: Final Follow-up Experience of 8 1/2 Years.” JAMA 233 (8): 872–77. https://doi.org/10.1001/jama.1975.03260080034016."
+  },
+  {
+    "objectID": "chapters/binary-outcomes.html",
+    "href": "chapters/binary-outcomes.html",
+    "title": "Plotting a Binary Outcome",
+    "section": "",
+    "text": "An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.\nThe examples use the Western Collaborative Group Study, which followed 3154 middle-aged men for coronary heart disease (Rosenman et al. 1975). In data/wcgs.csv, the outcome chd is 1 for a man with an incident case and 0 for a man without one. The feature is his body mass index, bmi. Each plot also shows the line fitted to chd by least squares on bmi.\n\n\nR\nPython\n\n\n\n\nwcgs &lt;- readr::read_csv(\"data/wcgs.csv\", show_col_types = FALSE)\nfit_bmi &lt;- lm(chd ~ bmi, data = wcgs)\n\n\n\n\nimport numpy as np\nimport pandas as pd\n\nwcgs = pd.read_csv(\"data/wcgs.csv\")\nslope, intercept = np.polyfit(wcgs[\"bmi\"], wcgs[\"chd\"], 1)\nfitted_bmi = intercept + slope * wcgs[\"bmi\"]",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Plotting a Binary Outcome"
+    ]
+  },
+  {
+    "objectID": "chapters/binary-outcomes.html#why-a-scatterplot-fails",
+    "href": "chapters/binary-outcomes.html#why-a-scatterplot-fails",
+    "title": "Plotting a Binary Outcome",
+    "section": "",
+    "text": "An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.\nThe examples use the Western Collaborative Group Study, which followed 3154 middle-aged men for coronary heart disease (Rosenman et al. 1975). In data/wcgs.csv, the outcome chd is 1 for a man with an incident case and 0 for a man without one. The feature is his body mass index, bmi. Each plot also shows the line fitted to chd by least squares on bmi.\n\n\nR\nPython\n\n\n\n\nwcgs &lt;- readr::read_csv(\"data/wcgs.csv\", show_col_types = FALSE)\nfit_bmi &lt;- lm(chd ~ bmi, data = wcgs)\n\n\n\n\nimport numpy as np\nimport pandas as pd\n\nwcgs = pd.read_csv(\"data/wcgs.csv\")\nslope, intercept = np.polyfit(wcgs[\"bmi\"], wcgs[\"chd\"], 1)\nfitted_bmi = intercept + slope * wcgs[\"bmi\"]",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Plotting a Binary Outcome"
+    ]
+  },
+  {
+    "objectID": "chapters/binary-outcomes.html#a-rug",
+    "href": "chapters/binary-outcomes.html#a-rug",
+    "title": "Plotting a Binary Outcome",
+    "section": "\n0.2 A rug",
+    "text": "0.2 A rug\n\n\n\n\n\n\n\nExample 1 (A rug of the WCGS outcome) A rug draws one tick per observation along an axis. Draw the men with chd \\(= 0\\) along the bottom edge and the men with chd \\(= 1\\) along the top edge. Transparent ticks darken where many observations share nearly the same bmi.\n\n\nR\nPython\n\n\n\n\nlibrary(ggplot2)\nggplot(wcgs, aes(bmi, chd)) +\n  geom_rug(data = subset(wcgs, chd == 0), sides = \"b\", alpha = 0.3) +\n  geom_rug(data = subset(wcgs, chd == 1), sides = \"t\", alpha = 0.3) +\n  geom_hline(yintercept = c(0, 1), linetype = \"dashed\") +\n  geom_line(aes(y = fitted(fit_bmi))) +\n  labs(x = \"Body mass index (bmi)\", y = \"Fitted chd\")\n\n\nFitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom.\n\n\n\n\n\n\n\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nfor chd, side in [(0, 0.0), (1, 1.0)]:\n    bmi_chd = wcgs.loc[wcgs[\"chd\"] == chd, \"bmi\"]\n    ax.plot(bmi_chd, [side] * len(bmi_chd), \"|\", color=\"gray\", alpha=0.3)\nax.axhline(0, linestyle=\"--\", color=\"black\")\nax.axhline(1, linestyle=\"--\", color=\"black\")\nax.plot(wcgs[\"bmi\"], fitted_bmi)\nax.set_xlabel(\"Body mass index (bmi)\")\nax.set_ylabel(\"Fitted chd\")\nplt.show()\n\n\nFitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Plotting a Binary Outcome"
+    ]
+  },
+  {
+    "objectID": "chapters/binary-outcomes.html#two-histograms",
+    "href": "chapters/binary-outcomes.html#two-histograms",
+    "title": "Plotting a Binary Outcome",
+    "section": "\n0.3 Two histograms",
+    "text": "0.3 Two histograms\n\n\n\n\n\n\n\nExample 2 (Two histograms of the WCGS feature) A histogram of bmi for the men with chd \\(= 0\\) stands on the line \\(y = 0\\). A histogram for the men with chd \\(= 1\\) hangs down from the line \\(y = 1\\). Each histogram is scaled so its tallest bar is \\(0.3\\) high, because there are far fewer cases than non-cases and the raw counts would hide the smaller group. The heights then show each group’s shape, not how many men it holds.\n\n\nR\nPython\n\n\n\n\nbreaks &lt;- seq(floor(min(wcgs$bmi)), ceiling(max(wcgs$bmi)), by = 1)\nbars &lt;- function(data, chd_value) {\n  counts &lt;- hist(data$bmi[data$chd == chd_value], breaks = breaks,\n                 plot = FALSE)$counts\n  tibble::tibble(xmin = head(breaks, -1), xmax = tail(breaks, -1),\n                 height = 0.3 * counts / max(counts))\n}\nbars0 &lt;- bars(wcgs, 0)\nbars1 &lt;- bars(wcgs, 1)\nggplot(wcgs, aes(bmi, chd)) +\n  geom_rect(data = bars0,\n            aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = height),\n            inherit.aes = FALSE, alpha = 0.4) +\n  geom_rect(data = bars1,\n            aes(xmin = xmin, xmax = xmax, ymin = 1 - height, ymax = 1),\n            inherit.aes = FALSE, alpha = 0.4) +\n  geom_line(aes(y = fitted(fit_bmi))) +\n  labs(x = \"Body mass index (bmi)\", y = \"Fitted chd\")\n\n\nThe same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.\n\n\n\n\n\n\n\nbreaks = np.arange(np.floor(wcgs[\"bmi\"].min()), np.ceil(wcgs[\"bmi\"].max()) + 1)\n\nfig, ax = plt.subplots()\nfor chd, base, sign in [(0, 0.0, 1), (1, 1.0, -1)]:\n    counts, _ = np.histogram(wcgs.loc[wcgs[\"chd\"] == chd, \"bmi\"], bins=breaks)\n    ax.bar(breaks[:-1], sign * 0.3 * counts / counts.max(), width=1,\n           bottom=base, align=\"edge\", alpha=0.4)\n#&gt; &lt;BarContainer object of 28 artists&gt;\n#&gt; &lt;BarContainer object of 28 artists&gt;\nax.plot(wcgs[\"bmi\"], fitted_bmi)\n#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f77f809e210&gt;]\nax.set_xlabel(\"Body mass index (bmi)\")\n#&gt; Text(0.5, 0, 'Body mass index (bmi)')\nax.set_ylabel(\"Fitted chd\")\n#&gt; Text(0, 0.5, 'Fitted chd')\nplt.show()\n\n\nThe same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.",
+    "crumbs": [
+      "Home",
+      "Chapters",
+      "Plotting a Binary Outcome"
+    ]
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#keep-the-axes-fixed-under-a-slider",
+    "href": "chapters/interactive-figures-slides.html#keep-the-axes-fixed-under-a-slider",
+    "title": "Interactive Figures",
+    "section": "1 Keep the axes fixed under a slider",
+    "text": "1 Keep the axes fixed under a slider"
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#choose-the-fixed-ranges",
+    "href": "chapters/interactive-figures-slides.html#choose-the-fixed-ranges",
+    "title": "Interactive Figures",
+    "section": "2 Choose the fixed ranges",
+    "text": "2 Choose the fixed ranges"
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
+    "href": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
+    "title": "Interactive Figures",
+    "section": "3 Put the controls between the rows",
+    "text": "3 Put the controls between the rows"
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#show-linked-views-as-subfigures-of-one-figure",
+    "href": "chapters/interactive-figures-slides.html#show-linked-views-as-subfigures-of-one-figure",
+    "title": "Interactive Figures",
+    "section": "4 Show linked views as subfigures of one figure",
+    "text": "4 Show linked views as subfigures of one figure"
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#let-the-reader-turn-a-3d-figure-by-dragging",
+    "href": "chapters/interactive-figures-slides.html#let-the-reader-turn-a-3d-figure-by-dragging",
+    "title": "Interactive Figures",
+    "section": "5 Let the reader turn a 3D figure by dragging",
+    "text": "5 Let the reader turn a 3D figure by dragging"
+  },
+  {
+    "objectID": "chapters/interactive-figures-slides.html#let-the-reader-hide-layers-and-groups",
+    "href": "chapters/interactive-figures-slides.html#let-the-reader-hide-layers-and-groups",
+    "title": "Interactive Figures",
+    "section": "6 Let the reader hide layers and groups",
+    "text": "6 Let the reader hide layers and groups"
+  },
+  {
     "objectID": "chapters/interactive-figures.html",
     "href": "chapters/interactive-figures.html",
     "title": "Interactive Figures",
@@ -268,273 +538,91 @@
     ]
   },
   {
-    "objectID": "chapters/interactive-figures-slides.html#keep-the-axes-fixed-under-a-slider",
-    "href": "chapters/interactive-figures-slides.html#keep-the-axes-fixed-under-a-slider",
-    "title": "Interactive Figures",
-    "section": "1 Keep the axes fixed under a slider",
-    "text": "1 Keep the axes fixed under a slider"
+    "objectID": "chapters/set-diagrams-slides.html#give-each-panel-its-own-subfigure",
+    "href": "chapters/set-diagrams-slides.html#give-each-panel-its-own-subfigure",
+    "title": "Drawing Set Operations",
+    "section": "\n1 Give each panel its own subfigure",
+    "text": "1 Give each panel its own subfigure"
   },
   {
-    "objectID": "chapters/interactive-figures-slides.html#choose-the-fixed-ranges",
-    "href": "chapters/interactive-figures-slides.html#choose-the-fixed-ranges",
-    "title": "Interactive Figures",
-    "section": "2 Choose the fixed ranges",
-    "text": "2 Choose the fixed ranges"
+    "objectID": "chapters/set-diagrams-slides.html#draw-each-operand-before-the-result",
+    "href": "chapters/set-diagrams-slides.html#draw-each-operand-before-the-result",
+    "title": "Drawing Set Operations",
+    "section": "\n2 Draw each operand before the result",
+    "text": "2 Draw each operand before the result"
   },
   {
-    "objectID": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
-    "href": "chapters/interactive-figures-slides.html#put-the-controls-between-the-rows",
-    "title": "Interactive Figures",
-    "section": "3 Put the controls between the rows",
-    "text": "3 Put the controls between the rows"
+    "objectID": "chapters/set-diagrams-slides.html#show-overlap-in-separate-panels-or-hatch-it",
+    "href": "chapters/set-diagrams-slides.html#show-overlap-in-separate-panels-or-hatch-it",
+    "title": "Drawing Set Operations",
+    "section": "\n3 Show overlap in separate panels, or hatch it",
+    "text": "3 Show overlap in separate panels, or hatch it"
   },
   {
-    "objectID": "chapters/interactive-figures-slides.html#show-linked-views-as-subfigures-of-one-figure",
-    "href": "chapters/interactive-figures-slides.html#show-linked-views-as-subfigures-of-one-figure",
-    "title": "Interactive Figures",
-    "section": "4 Show linked views as subfigures of one figure",
-    "text": "4 Show linked views as subfigures of one figure"
+    "objectID": "chapters/set-diagrams-slides.html#differences-by-format",
+    "href": "chapters/set-diagrams-slides.html#differences-by-format",
+    "title": "Drawing Set Operations",
+    "section": "\n4 Differences by format",
+    "text": "4 Differences by format"
   },
   {
-    "objectID": "chapters/interactive-figures-slides.html#let-the-reader-turn-a-3d-figure-by-dragging",
-    "href": "chapters/interactive-figures-slides.html#let-the-reader-turn-a-3d-figure-by-dragging",
-    "title": "Interactive Figures",
-    "section": "5 Let the reader turn a 3D figure by dragging",
-    "text": "5 Let the reader turn a 3D figure by dragging"
-  },
-  {
-    "objectID": "chapters/interactive-figures-slides.html#let-the-reader-hide-layers-and-groups",
-    "href": "chapters/interactive-figures-slides.html#let-the-reader-hide-layers-and-groups",
-    "title": "Interactive Figures",
-    "section": "6 Let the reader hide layers and groups",
-    "text": "6 Let the reader hide layers and groups"
-  },
-  {
-    "objectID": "chapters/binary-outcomes.html",
-    "href": "chapters/binary-outcomes.html",
-    "title": "Plotting a Binary Outcome",
+    "objectID": "chapters/set-diagrams.html",
+    "href": "chapters/set-diagrams.html",
+    "title": "Drawing Set Operations",
     "section": "",
-    "text": "An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.\nThe examples use the Western Collaborative Group Study, which followed 3154 middle-aged men for coronary heart disease (Rosenman et al. 1975). In data/wcgs.csv, the outcome chd is 1 for a man with an incident case and 0 for a man without one. The feature is his body mass index, bmi. Each plot also shows the line fitted to chd by least squares on bmi.\n\n\nR\nPython\n\n\n\n\nwcgs &lt;- readr::read_csv(\"data/wcgs.csv\", show_col_types = FALSE)\nfit_bmi &lt;- lm(chd ~ bmi, data = wcgs)\n\n\n\n\nimport numpy as np\nimport pandas as pd\n\nwcgs = pd.read_csv(\"data/wcgs.csv\")\nslope, intercept = np.polyfit(wcgs[\"bmi\"], wcgs[\"chd\"], 1)\nfitted_bmi = intercept + slope * wcgs[\"bmi\"]",
+    "text": "When a figure has several panels, draw each panel as a Quarto subfigure of one figure, not as facets of one plot or as one image. Each subfigure then gets its own subcaption, its own alt text, and its own cross-reference, such as @fig-x-2, which Quarto prints as “Figure 1 (b)”. Refer to a panel by that cross-reference, not by “left” or “right”: a phone screen stacks the panels in one column, so the panel on the left on a wide screen is the one on top on a phone.\nIn a code chunk, give the chunk a fig- label, a fig-cap for the whole figure, a fig-subcap list with one entry per panel, and a fig-alt list with one entry per panel, and print one plot per panel. Set layout-ncol to the number of panels in a row.",
     "crumbs": [
       "Home",
       "Chapters",
-      "Plotting a Binary Outcome"
+      "Drawing Set Operations"
     ]
   },
   {
-    "objectID": "chapters/binary-outcomes.html#why-a-scatterplot-fails",
-    "href": "chapters/binary-outcomes.html#why-a-scatterplot-fails",
-    "title": "Plotting a Binary Outcome",
+    "objectID": "chapters/set-diagrams.html#give-each-panel-its-own-subfigure",
+    "href": "chapters/set-diagrams.html#give-each-panel-its-own-subfigure",
+    "title": "Drawing Set Operations",
     "section": "",
-    "text": "An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.\nThe examples use the Western Collaborative Group Study, which followed 3154 middle-aged men for coronary heart disease (Rosenman et al. 1975). In data/wcgs.csv, the outcome chd is 1 for a man with an incident case and 0 for a man without one. The feature is his body mass index, bmi. Each plot also shows the line fitted to chd by least squares on bmi.\n\n\nR\nPython\n\n\n\n\nwcgs &lt;- readr::read_csv(\"data/wcgs.csv\", show_col_types = FALSE)\nfit_bmi &lt;- lm(chd ~ bmi, data = wcgs)\n\n\n\n\nimport numpy as np\nimport pandas as pd\n\nwcgs = pd.read_csv(\"data/wcgs.csv\")\nslope, intercept = np.polyfit(wcgs[\"bmi\"], wcgs[\"chd\"], 1)\nfitted_bmi = intercept + slope * wcgs[\"bmi\"]",
+    "text": "When a figure has several panels, draw each panel as a Quarto subfigure of one figure, not as facets of one plot or as one image. Each subfigure then gets its own subcaption, its own alt text, and its own cross-reference, such as @fig-x-2, which Quarto prints as “Figure 1 (b)”. Refer to a panel by that cross-reference, not by “left” or “right”: a phone screen stacks the panels in one column, so the panel on the left on a wide screen is the one on top on a phone.\nIn a code chunk, give the chunk a fig- label, a fig-cap for the whole figure, a fig-subcap list with one entry per panel, and a fig-alt list with one entry per panel, and print one plot per panel. Set layout-ncol to the number of panels in a row.",
     "crumbs": [
       "Home",
       "Chapters",
-      "Plotting a Binary Outcome"
+      "Drawing Set Operations"
     ]
   },
   {
-    "objectID": "chapters/binary-outcomes.html#a-rug",
-    "href": "chapters/binary-outcomes.html#a-rug",
-    "title": "Plotting a Binary Outcome",
-    "section": "\n0.2 A rug",
-    "text": "0.2 A rug\n\n\n\n\n\n\n\nExample 1 (A rug of the WCGS outcome) A rug draws one tick per observation along an axis. Draw the men with chd \\(= 0\\) along the bottom edge and the men with chd \\(= 1\\) along the top edge. Transparent ticks darken where many observations share nearly the same bmi.\n\n\nR\nPython\n\n\n\n\nlibrary(ggplot2)\nggplot(wcgs, aes(bmi, chd)) +\n  geom_rug(data = subset(wcgs, chd == 0), sides = \"b\", alpha = 0.3) +\n  geom_rug(data = subset(wcgs, chd == 1), sides = \"t\", alpha = 0.3) +\n  geom_hline(yintercept = c(0, 1), linetype = \"dashed\") +\n  geom_line(aes(y = fitted(fit_bmi))) +\n  labs(x = \"Body mass index (bmi)\", y = \"Fitted chd\")\n\n\nFitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom.\n\n\n\n\n\n\n\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nfor chd, side in [(0, 0.0), (1, 1.0)]:\n    bmi_chd = wcgs.loc[wcgs[\"chd\"] == chd, \"bmi\"]\n    ax.plot(bmi_chd, [side] * len(bmi_chd), \"|\", color=\"gray\", alpha=0.3)\nax.axhline(0, linestyle=\"--\", color=\"black\")\nax.axhline(1, linestyle=\"--\", color=\"black\")\nax.plot(wcgs[\"bmi\"], fitted_bmi)\nax.set_xlabel(\"Body mass index (bmi)\")\nax.set_ylabel(\"Fitted chd\")\nplt.show()\n\n\nFitted line of chd on bmi in the WCGS data, with a rug of the men with chd = 1 along the top and chd = 0 along the bottom.",
+    "objectID": "chapters/set-diagrams.html#draw-each-operand-before-the-result",
+    "href": "chapters/set-diagrams.html#draw-each-operand-before-the-result",
+    "title": "Drawing Set Operations",
+    "section": "\n2 Draw each operand before the result",
+    "text": "2 Draw each operand before the result\nA figure of an operation on sets, such as a union, an intersection or a complement, shows each set the operation takes before the set it makes. A reader who sees only the result has to work out the operands in their head, which is the step the figure is meant to show. So a figure of \\(A^c \\cap B^c\\) has a panel for \\(A^c\\), a panel for \\(B^c\\), and a panel for their intersection. An operand that the diagram already draws, such as the circle for \\(A\\) itself, needs no panel of its own. A figure that shows two sides of an identity can start with the left side, then show the operands of the right side, then the right side, so the reader compares the first and last panels.\n\n\n\n\n\n\n\nExample 1 (De Morgan’s law for a union, one operand per panel) The first panel of Figure 1 shades the complement of the union of two sets. The next two shade the complement of each set, and the last shades the intersection of those complements, which is the same region as the first.\nShow R codecircles &lt;- data.frame(\n  set = c(\"A\", \"B\"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)\n)\ngrid &lt;- expand.grid(\n  x = seq(0.01, 5.99, length.out = 300),\n  y = seq(0.01, 3.99, length.out = 200)\n)\nin_circle &lt;- function(set) {\n  circle &lt;- circles[circles$set == set, ]\n  (grid$x - circle$x)^2 + (grid$y - circle$y)^2 &lt;= circle$r^2\n}\nin_a &lt;- in_circle(\"A\")\nin_b &lt;- in_circle(\"B\")\nangles &lt;- seq(0, 2 * pi, length.out = 200)\noutlines &lt;- do.call(rbind, lapply(seq_len(nrow(circles)), function(i) {\n  data.frame(\n    set = circles$set[i],\n    x = circles$x[i] + circles$r[i] * cos(angles),\n    y = circles$y[i] + circles$r[i] * sin(angles)\n  )\n}))\n\n# lint jobs run without ggplot2 installed, so the calls name the package\n# (library() makes lintr warn that it cannot load it), and object_usage_linter\n# cannot tell that x, y and set are aes() columns\n# nolint start: object_usage_linter.\ndraw_shaded &lt;- function(shaded) {\n  ggplot2::ggplot() +\n    ggplot2::geom_raster(\n      data = grid[shaded, ], ggplot2::aes(x = x, y = y),\n      fill = \"#56B4E9\", alpha = 0.6\n    ) +\n    ggplot2::annotate(\n      \"rect\", xmin = 0, xmax = 6, ymin = 0, ymax = 4,\n      fill = NA, color = \"black\"\n    ) +\n    ggplot2::geom_path(\n      data = outlines, ggplot2::aes(x = x, y = y, group = set)\n    ) +\n    ggplot2::annotate(\n      \"text\", x = circles$x, y = circles$y + circles$r + 0.3,\n      label = circles$set, fontface = \"italic\", size = 6\n    ) +\n    ggplot2::coord_equal(xlim = c(0, 6), ylim = c(0, 4), expand = FALSE) +\n    ggplot2::theme_void()\n}\n# nolint end\n\ndraw_shaded(!(in_a | in_b))\ndraw_shaded(!in_a)\ndraw_shaded(!in_b)\ndraw_shaded(!in_a & !in_b)\n\n\nFigure 1: \\((A \\cup B)^c\\) and \\(A^c \\cap B^c\\) shaded, with the two complements in between.\n\n\n\n\n\n(a) \\((A \\cup B)^c\\)\n\n\n\n\n\n\n\n\n\n(b) \\(A^c\\)\n\n\n\n\n\n\n\n\n\n(c) \\(B^c\\)\n\n\n\n\n\n\n\n\n\n(d) \\(A^c \\cap B^c\\)\n\n\n\n\n\n\n\n\n\n\nFigure 1 (b) and Figure 1 (c) show the operands of the intersection in Figure 1 (d), so a reader can check each point of the last panel against both of them.",
     "crumbs": [
       "Home",
       "Chapters",
-      "Plotting a Binary Outcome"
+      "Drawing Set Operations"
     ]
   },
   {
-    "objectID": "chapters/binary-outcomes.html#two-histograms",
-    "href": "chapters/binary-outcomes.html#two-histograms",
-    "title": "Plotting a Binary Outcome",
-    "section": "\n0.3 Two histograms",
-    "text": "0.3 Two histograms\n\n\n\n\n\n\n\nExample 2 (Two histograms of the WCGS feature) A histogram of bmi for the men with chd \\(= 0\\) stands on the line \\(y = 0\\). A histogram for the men with chd \\(= 1\\) hangs down from the line \\(y = 1\\). Each histogram is scaled so its tallest bar is \\(0.3\\) high, because there are far fewer cases than non-cases and the raw counts would hide the smaller group. The heights then show each group’s shape, not how many men it holds.\n\n\nR\nPython\n\n\n\n\nbreaks &lt;- seq(floor(min(wcgs$bmi)), ceiling(max(wcgs$bmi)), by = 1)\nbars &lt;- function(data, chd_value) {\n  counts &lt;- hist(data$bmi[data$chd == chd_value], breaks = breaks,\n                 plot = FALSE)$counts\n  tibble::tibble(xmin = head(breaks, -1), xmax = tail(breaks, -1),\n                 height = 0.3 * counts / max(counts))\n}\nbars0 &lt;- bars(wcgs, 0)\nbars1 &lt;- bars(wcgs, 1)\nggplot(wcgs, aes(bmi, chd)) +\n  geom_rect(data = bars0,\n            aes(xmin = xmin, xmax = xmax, ymin = 0, ymax = height),\n            inherit.aes = FALSE, alpha = 0.4) +\n  geom_rect(data = bars1,\n            aes(xmin = xmin, xmax = xmax, ymin = 1 - height, ymax = 1),\n            inherit.aes = FALSE, alpha = 0.4) +\n  geom_line(aes(y = fitted(fit_bmi))) +\n  labs(x = \"Body mass index (bmi)\", y = \"Fitted chd\")\n\n\nThe same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.\n\n\n\n\n\n\n\nbreaks = np.arange(np.floor(wcgs[\"bmi\"].min()), np.ceil(wcgs[\"bmi\"].max()) + 1)\n\nfig, ax = plt.subplots()\nfor chd, base, sign in [(0, 0.0, 1), (1, 1.0, -1)]:\n    counts, _ = np.histogram(wcgs.loc[wcgs[\"chd\"] == chd, \"bmi\"], bins=breaks)\n    ax.bar(breaks[:-1], sign * 0.3 * counts / counts.max(), width=1,\n           bottom=base, align=\"edge\", alpha=0.4)\n#&gt; &lt;BarContainer object of 28 artists&gt;\n#&gt; &lt;BarContainer object of 28 artists&gt;\nax.plot(wcgs[\"bmi\"], fitted_bmi)\n#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f77f809e210&gt;]\nax.set_xlabel(\"Body mass index (bmi)\")\n#&gt; Text(0.5, 0, 'Body mass index (bmi)')\nax.set_ylabel(\"Fitted chd\")\n#&gt; Text(0, 0.5, 'Fitted chd')\nplt.show()\n\n\nThe same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.",
+    "objectID": "chapters/set-diagrams.html#show-overlap-in-separate-panels-or-hatch-it",
+    "href": "chapters/set-diagrams.html#show-overlap-in-separate-panels-or-hatch-it",
+    "title": "Drawing Set Operations",
+    "section": "\n3 Show overlap in separate panels, or hatch it",
+    "text": "3 Show overlap in separate panels, or hatch it\nTwo sets that overlap are easiest to read in separate panels, one set shaded in each, as in Figure 1. Each panel then has one shaded region, and the overlap is where the same points are shaded in both.\nWhen one panel must show two shaded sets, hatch each set with lines in its own direction, such as lines rising to the right for one set and lines falling to the right for the other. Where the sets overlap, the two directions cross, so the overlap reads as both sets at once. Hatching also survives printing in grayscale and needs no color to tell the sets apart. In ggplot2, the ggpattern package draws hatched regions. Figure 1 needs no hatching, because each of its panels shades one set.\nAvoid these two ways of showing overlap:\n\n\nTranslucent fills that blend. Two translucent colors blend into a third color in the overlap, which a reader can mistake for a third set, and which does not show which two colors it came from.\n\nInterleaved stripes of two colors. Stripes alternate between the sets’ colors, so each set covers only half of the overlap, and thin stripes can blur into false patterns when the figure is scaled.",
     "crumbs": [
       "Home",
       "Chapters",
-      "Plotting a Binary Outcome"
+      "Drawing Set Operations"
     ]
   },
   {
-    "objectID": "chapters/binary-outcomes-slides.html#why-a-scatterplot-fails",
-    "href": "chapters/binary-outcomes-slides.html#why-a-scatterplot-fails",
-    "title": "Plotting a Binary Outcome",
-    "section": "\n0.1 Why a scatterplot fails",
-    "text": "0.1 Why a scatterplot fails"
-  },
-  {
-    "objectID": "chapters/binary-outcomes-slides.html#a-rug",
-    "href": "chapters/binary-outcomes-slides.html#a-rug",
-    "title": "Plotting a Binary Outcome",
-    "section": "\n0.2 A rug",
-    "text": "0.2 A rug"
-  },
-  {
-    "objectID": "chapters/binary-outcomes-slides.html#two-histograms",
-    "href": "chapters/binary-outcomes-slides.html#two-histograms",
-    "title": "Plotting a Binary Outcome",
-    "section": "\n0.3 Two histograms",
-    "text": "0.3 Two histograms"
-  },
-  {
-    "objectID": "chapters/binary-outcomes-slides.html#references",
-    "href": "chapters/binary-outcomes-slides.html#references",
-    "title": "Plotting a Binary Outcome",
-    "section": "",
-    "text": "Rosenman, Ray H, Richard J Brand, C David Jenkins, Meyer Friedman, Reuben Straus, and Moses Wurm. 1975. “Coronary Heart Disease in the Western Collaborative Group Study: Final Follow-up Experience of 8 1/2 Years.” JAMA 233 (8): 872–77. https://doi.org/10.1001/jama.1975.03260080034016."
-  },
-  {
-    "objectID": "chapters/colors-slides.html#why-test-a-palette",
-    "href": "chapters/colors-slides.html#why-test-a-palette",
-    "title": "Choosing Colors",
-    "section": "\n0.1 Why test a palette",
-    "text": "0.1 Why test a palette"
-  },
-  {
-    "objectID": "chapters/colors-slides.html#what-to-do-with-many-groups",
-    "href": "chapters/colors-slides.html#what-to-do-with-many-groups",
-    "title": "Choosing Colors",
-    "section": "\n0.2 What to do with many groups",
-    "text": "0.2 What to do with many groups"
-  },
-  {
-    "objectID": "chapters/colors-slides.html#references",
-    "href": "chapters/colors-slides.html#references",
-    "title": "Choosing Colors",
-    "section": "",
-    "text": "Nowosad, Jakub. 2025. Colorblindcheck: Check Color Palettes for Problems with Color Vision Deficiency. https://CRAN.R-project.org/package=colorblindcheck.\n\n\nOkabe, Masataka, and Kei Ito. 2008. Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People. https://jfly.uni-koeln.de/color/."
-  },
-  {
-    "objectID": "chapters/colors.html",
-    "href": "chapters/colors.html",
-    "title": "Choosing Colors",
-    "section": "",
-    "text": "A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.\nThe colorblindcheck package (Nowosad 2025) does this. Its palette_check() function returns the smallest distance between two colors of a palette, under normal vision and under each simulated deficiency. As a rule of thumb, a smallest distance of about 10 or more means every pair is easy to tell apart. This chapter uses that rule of thumb as its cutoff; the package does not define one. Below the cutoff, some pair is hard to tell apart for some readers.\n\n\n\n\n\n\n\nExample 1 (Comparing qualitative palettes) This example computes, for each palette and number of groups, the smallest distance between two colors under the worst of the three simulated deficiencies (deuteranopia, protanopia and tritanopia). A dash marks a palette that has fewer colors than groups.\n\nShow R codeoptions(knitr.kable.NA = \"-\")\n\n# order puts blue and vermillion first and leaves out black and grey\nokabe_ito_order &lt;- c(5, 6, 3, 7, 2, 1, 4)\nbrewer &lt;- function(name) {\n  function(n) RColorBrewer::brewer.pal(max(n, 3), name)[seq_len(n)]\n}\npalettes &lt;- list(\n  \"Okabe-Ito (ggokabeito)\" = function(n) {\n    ggokabeito::palette_okabe_ito(order = okabe_ito_order)[seq_len(n)]\n  },\n  \"RColorBrewer Dark2\" = brewer(\"Dark2\"),\n  \"RColorBrewer Set2\" = brewer(\"Set2\"),\n  \"RColorBrewer Paired\" = brewer(\"Paired\"),\n  \"khroma muted\" = function(n) unname(khroma::color(\"muted\")(n)),\n  \"viridis\" = function(n) viridisLite::viridis(n),\n  \"rcartocolor Safe\" = function(n) rcartocolor::carto_pal(n, \"Safe\")\n)\n\nworst_case_distance &lt;- function(make_palette, n) {\n  colors &lt;- tryCatch(\n    make_palette(n),\n    error = function(e) NULL,\n    warning = function(w) NULL\n  )\n  if (is.null(colors) || length(colors) &lt; n || anyNA(colors)) {\n    return(NA_real_)\n  }\n  # viridis adds an alpha channel; palette_check() wants plain \"#rrggbb\"\n  colors &lt;- substr(as.character(colors), 1, 7)\n  # the first row is normal vision; the rest are the simulated deficiencies\n  min(colorblindcheck::palette_check(colors)$min_dist[-1])\n}\n\nexpand.grid(palette = names(palettes), groups = c(3, 5, 7, 10)) |&gt;\n  tibble::as_tibble() |&gt;\n  dplyr::rowwise() |&gt;\n  dplyr::mutate(\n    distance = worst_case_distance(palettes[[as.character(palette)]], groups)\n  ) |&gt;\n  dplyr::ungroup() |&gt;\n  tidyr::pivot_wider(\n    names_from = groups,\n    values_from = distance,\n    names_prefix = \"n = \"\n  ) |&gt;\n  knitr::kable(digits = 1)\n\n\nTable 1: Smallest distance between two colors under simulated color vision deficiency, by palette and number of groups. Higher is better; about 10 or more is easy to tell apart.\n\n\n\n\npalette\nn = 3\nn = 5\nn = 7\nn = 10\n\n\n\nOkabe-Ito (ggokabeito)\n12.1\n12.1\n11.1\n-\n\n\nRColorBrewer Dark2\n18.8\n3.4\n2.3\n-\n\n\nRColorBrewer Set2\n12.9\n1.6\n1.6\n-\n\n\nRColorBrewer Paired\n8.2\n8.2\n4.7\n1.3\n\n\nkhroma muted\n22.6\n17.7\n11.8\n-\n\n\nviridis\n31.6\n13.7\n6.8\n3.9\n\n\nrcartocolor Safe\n5.8\n5.8\n5.8\n5.3\n\n\n\n\n\n\n\n\n\n\n\n\nExample 1 shows the results. The Okabe-Ito palette (Okabe and Ito 2008) stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The khroma package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its muted scheme has at most 9 colors.",
+    "objectID": "chapters/set-diagrams.html#differences-by-format",
+    "href": "chapters/set-diagrams.html#differences-by-format",
+    "title": "Drawing Set Operations",
+    "section": "\n4 Differences by format",
+    "text": "4 Differences by format\n\n\nWeb pages and ebooks. The rules apply as stated. On a phone, Quarto stacks the subfigures, so each panel keeps its full width.\n\nSlides. Draw the panels in one row when they fit on the slide, and lower the figure height before you drop an operand panel.\n\nPrint and PDF. The rules apply as stated. Hatching keeps the sets apart in a grayscale printout, where two shaded colors can look the same.",
     "crumbs": [
       "Home",
       "Chapters",
-      "Choosing Colors"
-    ]
-  },
-  {
-    "objectID": "chapters/colors.html#why-test-a-palette",
-    "href": "chapters/colors.html#why-test-a-palette",
-    "title": "Choosing Colors",
-    "section": "",
-    "text": "A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.\nThe colorblindcheck package (Nowosad 2025) does this. Its palette_check() function returns the smallest distance between two colors of a palette, under normal vision and under each simulated deficiency. As a rule of thumb, a smallest distance of about 10 or more means every pair is easy to tell apart. This chapter uses that rule of thumb as its cutoff; the package does not define one. Below the cutoff, some pair is hard to tell apart for some readers.\n\n\n\n\n\n\n\nExample 1 (Comparing qualitative palettes) This example computes, for each palette and number of groups, the smallest distance between two colors under the worst of the three simulated deficiencies (deuteranopia, protanopia and tritanopia). A dash marks a palette that has fewer colors than groups.\n\nShow R codeoptions(knitr.kable.NA = \"-\")\n\n# order puts blue and vermillion first and leaves out black and grey\nokabe_ito_order &lt;- c(5, 6, 3, 7, 2, 1, 4)\nbrewer &lt;- function(name) {\n  function(n) RColorBrewer::brewer.pal(max(n, 3), name)[seq_len(n)]\n}\npalettes &lt;- list(\n  \"Okabe-Ito (ggokabeito)\" = function(n) {\n    ggokabeito::palette_okabe_ito(order = okabe_ito_order)[seq_len(n)]\n  },\n  \"RColorBrewer Dark2\" = brewer(\"Dark2\"),\n  \"RColorBrewer Set2\" = brewer(\"Set2\"),\n  \"RColorBrewer Paired\" = brewer(\"Paired\"),\n  \"khroma muted\" = function(n) unname(khroma::color(\"muted\")(n)),\n  \"viridis\" = function(n) viridisLite::viridis(n),\n  \"rcartocolor Safe\" = function(n) rcartocolor::carto_pal(n, \"Safe\")\n)\n\nworst_case_distance &lt;- function(make_palette, n) {\n  colors &lt;- tryCatch(\n    make_palette(n),\n    error = function(e) NULL,\n    warning = function(w) NULL\n  )\n  if (is.null(colors) || length(colors) &lt; n || anyNA(colors)) {\n    return(NA_real_)\n  }\n  # viridis adds an alpha channel; palette_check() wants plain \"#rrggbb\"\n  colors &lt;- substr(as.character(colors), 1, 7)\n  # the first row is normal vision; the rest are the simulated deficiencies\n  min(colorblindcheck::palette_check(colors)$min_dist[-1])\n}\n\nexpand.grid(palette = names(palettes), groups = c(3, 5, 7, 10)) |&gt;\n  tibble::as_tibble() |&gt;\n  dplyr::rowwise() |&gt;\n  dplyr::mutate(\n    distance = worst_case_distance(palettes[[as.character(palette)]], groups)\n  ) |&gt;\n  dplyr::ungroup() |&gt;\n  tidyr::pivot_wider(\n    names_from = groups,\n    values_from = distance,\n    names_prefix = \"n = \"\n  ) |&gt;\n  knitr::kable(digits = 1)\n\n\nTable 1: Smallest distance between two colors under simulated color vision deficiency, by palette and number of groups. Higher is better; about 10 or more is easy to tell apart.\n\n\n\n\npalette\nn = 3\nn = 5\nn = 7\nn = 10\n\n\n\nOkabe-Ito (ggokabeito)\n12.1\n12.1\n11.1\n-\n\n\nRColorBrewer Dark2\n18.8\n3.4\n2.3\n-\n\n\nRColorBrewer Set2\n12.9\n1.6\n1.6\n-\n\n\nRColorBrewer Paired\n8.2\n8.2\n4.7\n1.3\n\n\nkhroma muted\n22.6\n17.7\n11.8\n-\n\n\nviridis\n31.6\n13.7\n6.8\n3.9\n\n\nrcartocolor Safe\n5.8\n5.8\n5.8\n5.3\n\n\n\n\n\n\n\n\n\n\n\n\nExample 1 shows the results. The Okabe-Ito palette (Okabe and Ito 2008) stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The khroma package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its muted scheme has at most 9 colors.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Choosing Colors"
-    ]
-  },
-  {
-    "objectID": "chapters/colors.html#what-to-do-with-many-groups",
-    "href": "chapters/colors.html#what-to-do-with-many-groups",
-    "title": "Choosing Colors",
-    "section": "\n0.2 What to do with many groups",
-    "text": "0.2 What to do with many groups\nWith 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.\nThe rcartocolor package’s Safe palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The fxtas package uses it for its biomarker groups.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Choosing Colors"
-    ]
-  },
-  {
-    "objectID": "chapters/legends-slides.html#put-the-legend-below-the-figure",
-    "href": "chapters/legends-slides.html#put-the-legend-below-the-figure",
-    "title": "Placing Legends",
-    "section": "\n0.1 Put the legend below the figure",
-    "text": "0.1 Put the legend below the figure"
-  },
-  {
-    "objectID": "chapters/legends-slides.html#set-the-position-in-each-library",
-    "href": "chapters/legends-slides.html#set-the-position-in-each-library",
-    "title": "Placing Legends",
-    "section": "\n0.2 Set the position in each library",
-    "text": "0.2 Set the position in each library"
-  },
-  {
-    "objectID": "chapters/legends-slides.html#exceptions",
-    "href": "chapters/legends-slides.html#exceptions",
-    "title": "Placing Legends",
-    "section": "\n0.3 Exceptions",
-    "text": "0.3 Exceptions"
-  },
-  {
-    "objectID": "chapters/legends-slides.html#differences-by-format",
-    "href": "chapters/legends-slides.html#differences-by-format",
-    "title": "Placing Legends",
-    "section": "\n0.4 Differences by format",
-    "text": "0.4 Differences by format"
-  },
-  {
-    "objectID": "chapters/legends-slides.html#references",
-    "href": "chapters/legends-slides.html#references",
-    "title": "Placing Legends",
-    "section": "",
-    "text": "Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus Pygoscelis).” PLoS ONE 9 (3): e90081. https://doi.org/10.1371/journal.pone.0090081."
-  },
-  {
-    "objectID": "chapters/legends.html",
-    "href": "chapters/legends.html",
-    "title": "Placing Legends",
-    "section": "",
-    "text": "Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.\nLay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.\n\n\n\n\n\n\n\nExample 1 (The same scatterplot with its legend beside and below it) Each panel plots the body mass of the penguins in R’s penguins data (Gorman et al. 2014) against their flipper length, colored by species. The two panels are drawn at the same size, about the width of a phone screen.\nShow R codelibrary(ggplot2)\n\n# Okabe-Ito blue, vermillion and bluish green (see the colors chapter)\nspecies_colors &lt;- c(\"#0072B2\", \"#D55E00\", \"#009E73\")\n\npenguin_plot &lt;- penguins |&gt;\n  ggplot(aes(x = flipper_len, y = body_mass, color = species)) +\n  geom_point(size = 1) +\n  scale_color_manual(values = species_colors) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\", color = \"Species\")\n\npenguin_plot\n\npenguin_plot +\n  theme(legend.position = \"bottom\", legend.title.position = \"top\")\n\n\nFigure 1: Body mass against flipper length, by species.\n\n\n\n\n\n(a) Legend beside the plotting area\n\n\n\n\n\n\n\n\n\n(b) Legend below the plotting area\n\n\n\n\n\n\n\n\n\n\nIn Figure 1 (a), the legend takes a wide strip at the right, and the points crowd into the space left over. In Figure 1 (b), the points spread across the full width, and the legend adds a short strip at the bottom.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Placing Legends"
-    ]
-  },
-  {
-    "objectID": "chapters/legends.html#put-the-legend-below-the-figure",
-    "href": "chapters/legends.html#put-the-legend-below-the-figure",
-    "title": "Placing Legends",
-    "section": "",
-    "text": "Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.\nLay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.\n\n\n\n\n\n\n\nExample 1 (The same scatterplot with its legend beside and below it) Each panel plots the body mass of the penguins in R’s penguins data (Gorman et al. 2014) against their flipper length, colored by species. The two panels are drawn at the same size, about the width of a phone screen.\nShow R codelibrary(ggplot2)\n\n# Okabe-Ito blue, vermillion and bluish green (see the colors chapter)\nspecies_colors &lt;- c(\"#0072B2\", \"#D55E00\", \"#009E73\")\n\npenguin_plot &lt;- penguins |&gt;\n  ggplot(aes(x = flipper_len, y = body_mass, color = species)) +\n  geom_point(size = 1) +\n  scale_color_manual(values = species_colors) +\n  labs(x = \"Flipper length (mm)\", y = \"Body mass (g)\", color = \"Species\")\n\npenguin_plot\n\npenguin_plot +\n  theme(legend.position = \"bottom\", legend.title.position = \"top\")\n\n\nFigure 1: Body mass against flipper length, by species.\n\n\n\n\n\n(a) Legend beside the plotting area\n\n\n\n\n\n\n\n\n\n(b) Legend below the plotting area\n\n\n\n\n\n\n\n\n\n\nIn Figure 1 (a), the legend takes a wide strip at the right, and the points crowd into the space left over. In Figure 1 (b), the points spread across the full width, and the legend adds a short strip at the bottom.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Placing Legends"
-    ]
-  },
-  {
-    "objectID": "chapters/legends.html#set-the-position-in-each-library",
-    "href": "chapters/legends.html#set-the-position-in-each-library",
-    "title": "Placing Legends",
-    "section": "\n0.2 Set the position in each library",
-    "text": "0.2 Set the position in each library\n\nIn ggplot2, add theme(legend.position = \"bottom\"). Add legend.title.position = \"top\" to the same theme() call to put the title above the entries, or guides(color = guide_legend(nrow = 2)) to break the entries into two rows.\nIn plotly, set orientation: \"h\" on the layout’s legend, which places the legend below the plot (plotly reference).\nIn Observable Plot, legend: true on a scale draws the legend above the plot. Instead, draw the plot without it, and put plot.legend(\"color\") after the plot (Plot legends).\nIn matplotlib, use fig.legend(loc=\"outside lower center\", ncols=...) on a figure made with layout=\"constrained\" (matplotlib legend guide).",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Placing Legends"
-    ]
-  },
-  {
-    "objectID": "chapters/legends.html#exceptions",
-    "href": "chapters/legends.html#exceptions",
-    "title": "Placing Legends",
-    "section": "\n0.3 Exceptions",
-    "text": "0.3 Exceptions\nA legend can go somewhere else in these cases:\n\n\nDirect labels. When a label can sit next to each line or group, such as at the end of each line, label the groups on the figure and drop the legend. Readers then do not look back and forth between the data and a key.\n\nNo groups to name. A figure with one group, or whose groups its axis or its panel titles already name, needs no legend.\n\nAn inset legend that covers no data. A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.\n\nFor any other exception, say why in a comment next to the code that places the legend.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Placing Legends"
-    ]
-  },
-  {
-    "objectID": "chapters/legends.html#differences-by-format",
-    "href": "chapters/legends.html#differences-by-format",
-    "title": "Placing Legends",
-    "section": "\n0.4 Differences by format",
-    "text": "0.4 Differences by format\n\n\nWeb pages and ebooks. The rule applies as stated. Check the figure at the width of a phone screen.\n\nSlides. A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.\n\nPrint and PDF. A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.",
-    "crumbs": [
-      "Home",
-      "Chapters",
-      "Placing Legends"
+      "Drawing Set Operations"
     ]
   },
   {
