@@ -1,0 +1,180 @@
+---
+title: "Drawing Set Operations"
+format:
+  html: default
+  revealjs:
+    output-file: set-diagrams-slides.html
+  pdf:
+    output-file: set-diagrams-handout.pdf
+  docx:
+    output-file: set-diagrams.docx
+---
+
+## Give each panel its own subfigure
+
+When a figure has several panels,
+draw each panel as a Quarto subfigure of one figure,
+not as facets of one plot or as one image.
+Each subfigure then gets its own subcaption,
+its own alt text,
+and its own cross-reference,
+such as `@fig-x-2`,
+which Quarto prints as "Figure 1 (b)".
+Refer to a panel by that cross-reference,
+not by "left" or "right":
+a phone screen stacks the panels in one column,
+so the panel on the left on a wide screen is the one on top on a phone.
+
+In a code chunk,
+give the chunk a `fig-` label,
+a `fig-cap` for the whole figure,
+a `fig-subcap` list with one entry per panel,
+and a `fig-alt` list with one entry per panel,
+and print one plot per panel.
+Set `layout-ncol` to the number of panels in a row.
+
+## Draw each operand before the result
+
+A figure of an operation on sets,
+such as a union, an intersection or a complement,
+shows each set the operation takes before the set it makes.
+A reader who sees only the result has to work out the operands in their head,
+which is the step the figure is meant to show.
+So a figure of $A^c \cap B^c$ has a panel for $A^c$,
+a panel for $B^c$,
+and a panel for their intersection.
+An operand that the diagram already draws,
+such as the circle for $A$ itself,
+needs no panel of its own.
+
+::: {#exm-de-morgan-panels}
+
+## De Morgan's law for a union, one operand per panel
+
+The first panel of @fig-de-morgan-panels shades the complement of the union of two sets.
+The next two shade the complement of each set,
+and the last shades the intersection of those complements,
+which is the same region as the first.
+
+```{r}
+#| label: fig-de-morgan-panels
+#| fig-cap: >-
+#|   $(A \cup B)^c$ and $A^c \cap B^c$ shaded,
+#|   with the two complements in between.
+#| fig-subcap:
+#|   - '$(A \cup B)^c$'
+#|   - '$A^c$'
+#|   - '$B^c$'
+#|   - '$A^c \cap B^c$'
+#| fig-alt:
+#|   - >-
+#|     A Venn diagram: a rectangle holding overlapping circles A and B.
+#|     Only the part of the rectangle outside both circles is shaded.
+#|   - >-
+#|     The same Venn diagram with everything outside circle A shaded.
+#|   - >-
+#|     The same Venn diagram with everything outside circle B shaded.
+#|   - >-
+#|     The same Venn diagram with only the part outside both circles shaded.
+#| layout-ncol: 4
+#| fig-width: 3
+#| fig-height: 2
+
+library(ggplot2)
+
+circles <- data.frame(
+  set = c("A", "B"), x = c(2.3, 3.7), y = c(2, 2), r = c(1.3, 1.3)
+)
+grid <- expand.grid(
+  x = seq(0.01, 5.99, length.out = 300),
+  y = seq(0.01, 3.99, length.out = 200)
+)
+in_circle <- function(set) {
+  circle <- circles[circles$set == set, ]
+  (grid$x - circle$x)^2 + (grid$y - circle$y)^2 <= circle$r^2
+}
+in_a <- in_circle("A")
+in_b <- in_circle("B")
+angles <- seq(0, 2 * pi, length.out = 200)
+outlines <- do.call(rbind, lapply(seq_len(nrow(circles)), function(i) {
+  data.frame(
+    set = circles$set[i],
+    x = circles$x[i] + circles$r[i] * cos(angles),
+    y = circles$y[i] + circles$r[i] * sin(angles)
+  )
+}))
+
+draw_shaded <- function(shaded) {
+  ggplot() +
+    geom_raster(
+      data = grid[shaded, ], aes(x = x, y = y),
+      fill = "#56B4E9", alpha = 0.6
+    ) +
+    annotate(
+      "rect", xmin = 0, xmax = 6, ymin = 0, ymax = 4,
+      fill = NA, color = "black"
+    ) +
+    geom_path(data = outlines, aes(x = x, y = y, group = set)) +
+    annotate(
+      "text", x = circles$x, y = circles$y + circles$r + 0.3,
+      label = circles$set, fontface = "italic", size = 6
+    ) +
+    coord_equal(xlim = c(0, 6), ylim = c(0, 4), expand = FALSE) +
+    theme_void()
+}
+
+draw_shaded(!(in_a | in_b))
+draw_shaded(!in_a)
+draw_shaded(!in_b)
+draw_shaded(!in_a & !in_b)
+```
+
+@fig-de-morgan-panels-2 and @fig-de-morgan-panels-3 show the operands
+of the intersection in @fig-de-morgan-panels-4,
+so a reader can check each point of the last panel against both of them.
+
+:::
+
+## Show overlap in separate panels, or hatch it
+
+Two sets that overlap are easiest to read in separate panels,
+one set shaded in each,
+as in @fig-de-morgan-panels.
+Each panel then has one shaded region,
+and the overlap is where the same points are shaded in both.
+
+When one panel must show two shaded sets,
+hatch each set with lines in its own direction,
+such as lines rising to the right for one set
+and lines falling to the right for the other.
+Where the sets overlap,
+the two directions cross,
+so the overlap reads as both sets at once.
+Hatching also survives printing in grayscale
+and needs no color to tell the sets apart.
+In ggplot2, the [ggpattern](https://github.com/trevorld/ggpattern) package draws hatched regions.
+
+Avoid these two ways of showing overlap:
+
+- **Translucent fills that blend.**
+  Two translucent colors blend into a third color in the overlap,
+  which a reader can mistake for a third set,
+  and which few readers can split back into the two colors they came from.
+- **Interleaved stripes of two colors.**
+  Stripes alternate between the sets' colors,
+  so each set covers only half of the overlap,
+  and the stripes flicker on a screen at some sizes.
+
+## Differences by format
+
+- **Web pages and ebooks.**
+  The rules apply as stated.
+  On a phone, Quarto stacks the subfigures,
+  so each panel keeps its full width.
+- **Slides.**
+  Draw the panels in one row when they fit on the slide,
+  and lower the figure height before you drop an operand panel.
+- **Print and PDF.**
+  The rules apply as stated.
+  Hatching keeps the sets apart in a grayscale printout,
+  where two shaded colors can look the same.
