@@ -2,6 +2,7 @@ Arnold
 CLI
 DOCX
 Dark2
+Morgan
 Okabe
 RColorBrewer
 RevealJS
@@ -16,9 +17,11 @@ deuteranopia
 dropdown
 ebook
 ebooks
+ggpattern
 ggplot
 ggthemes
 glitchy
+grayscale
 linedraw
 lintr
 navbar
@@ -26,13 +29,10 @@ penguins
 plotly
 protanopia
 rulesets
+subcaption
+subfigure
+subfigures
 submodule
 tinyplot
 tritanopia
 viridis
-ggpattern
-grayscale
-Morgan
-subcaption
-subfigure
-subfigures

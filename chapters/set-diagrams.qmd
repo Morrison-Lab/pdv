@@ -46,6 +46,10 @@ and a panel for their intersection.
 An operand that the diagram already draws,
 such as the circle for $A$ itself,
 needs no panel of its own.
+A figure that shows two sides of an identity can start with the left side,
+then show the operands of the right side,
+then the right side,
+so the reader compares the first and last panels.
 
 ::: {#exm-de-morgan-panels}
 
@@ -157,17 +161,19 @@ so the overlap reads as both sets at once.
 Hatching also survives printing in grayscale
 and needs no color to tell the sets apart.
 In ggplot2, the [ggpattern](https://github.com/trevorld/ggpattern) package draws hatched regions.
+@fig-de-morgan-panels needs no hatching,
+because each of its panels shades one set.
 
 Avoid these two ways of showing overlap:
 
 - **Translucent fills that blend.**
   Two translucent colors blend into a third color in the overlap,
   which a reader can mistake for a third set,
-  and which few readers can split back into the two colors they came from.
+  and which does not show which two colors it came from.
 - **Interleaved stripes of two colors.**
   Stripes alternate between the sets' colors,
   so each set covers only half of the overlap,
-  and the stripes flicker on a screen at some sizes.
+  and thin stripes can blur into false patterns when the figure is scaled.
 
 ## Differences by format
 
