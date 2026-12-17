@@ -104,6 +104,9 @@ outlines <- do.call(rbind, lapply(seq_len(nrow(circles)), function(i) {
   )
 }))
 
+# lint jobs run without ggplot2 installed, and object_usage_linter checks
+# function bodies, so it cannot see ggplot2's functions or aes() columns here
+# nolint start: object_usage_linter.
 draw_shaded <- function(shaded) {
   ggplot() +
     geom_raster(
@@ -122,6 +125,7 @@ draw_shaded <- function(shaded) {
     coord_equal(xlim = c(0, 6), ylim = c(0, 4), expand = FALSE) +
     theme_void()
 }
+# nolint end
 
 draw_shaded(!(in_a | in_b))
 draw_shaded(!in_a)
