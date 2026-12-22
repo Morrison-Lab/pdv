@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-17 01:46:46 (PST)
+Last modified: 2026-12-22 06:52:48 (PST)
 
 ## 0.1 Why test a palette
 
@@ -96,7 +96,7 @@ The `colorblindcheck` package ([Nowosad 2025](#ref-colorblindcheck)) does this. 
 
 With 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.
 
-The `rcartocolor` package’s `Safe` palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The [`fxtas` package](https://github.com/ucdavis/fxtas) uses it for its biomarker groups.
+The `rcartocolor` package’s `Safe` palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The [`fxtas` package](https://ucdavis.github.io/fxtas/) uses it for its biomarker groups.
 
 # References
 
