@@ -350,14 +350,14 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 10:40:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-27 10:56:11 (PST)</p>
 </section><section><section id="include-0-for-every-ratio-variable" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Include 0 for every ratio variable</h1>
 
-</section><section class="slide level2"><p>A <a href="https://morrison-lab.github.io/sds/data.html#def-ratio-var">ratio variable</a> is a numerical variable whose zero means none of the quantity, such as a length, a price, a count, or a rate. Include 0 on every axis that shows a ratio variable, whatever the mark: bars, points, or lines.</p>
+</section><section class="slide level2"><p>Include 0 on every axis that shows a <a href="https://morrison-lab.github.io/sds/data.html#def-ratio-var">ratio variable</a>, such as a length, a price, a count, or a rate. The rule holds for bars, points, and lines.</p>
 <p>Plotting libraries fit each axis to the range of the data, so an axis that starts at 0 is a choice that you write in the code. Readers compare positions along the axis, and the ratio of two positions matches the ratio of the two values only on an axis that starts at 0.</p>
-<p>Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical <span class="citation" data-cites="wilke2019">(<a href="#/references" role="doc-biblioref" onclick="">Wilke 2019, <span>“Visualizing amounts”</span> and <span>“The principle of proportional ink”</span></a>)</span>. This site asks for more: dots and lines include 0 too. <a href="https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales"><em>Principles of Scientific Writing</em> shows the same rule on a bar chart</a>.</p>
-<div id="exm-axis-from-zero" class="theorem example">
+</section><section class="slide level2"><p>Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical <span class="citation" data-cites="wilke2019">(<a href="#/references" role="doc-biblioref" onclick="">Wilke 2019, <span>“Visualizing amounts”</span> and <span>“The principle of proportional ink”</span></a>)</span>. This site asks for more: dots and lines include 0 too. <a href="https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales"><em>Principles of Scientific Writing</em> shows the same rule on a bar chart</a>.</p>
+</section><section class="slide level2"><div id="exm-axis-from-zero" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The same scatterplot with fitted axes and with axes from 0)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
 <p>Each panel of <a href="#/fig-axis-from-zero" class="quarto-xref">Figure&nbsp;1</a> plots miles per gallon against horsepower for the 32 cars in R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html"><code>mtcars</code> data</a>. Both variables are <a href="https://morrison-lab.github.io/sds/data.html#def-ratio-var">ratio variables</a>: 0 horsepower is no power, and 0 miles per gallon is no distance.</p>
@@ -425,11 +425,11 @@ Figure&nbsp;1: Miles per gallon against horsepower for 32 cars.
 <span class="header-section-number">4</span> Let an unbounded curve leave the panel</h1>
 
 </section><section class="slide level2"><p>A function that grows without bound looks bounded when its curve stops inside the panel. Draw the curve past the axis limits, so it crosses the edge of the panel. Mark a vertical or horizontal asymptote with a dashed line, and say in the caption that the curve grows without bound.</p>
-<p>Leave arrowheads off the curve. An arrowhead in a figure of data usually shows a direction or a flow, so a reader cannot tell whether it means that the curve continues.</p>
-<div id="exm-unbounded-curve" class="theorem example">
+</section><section class="slide level2"><p>Leave arrowheads off the curve. An arrowhead in a figure of data usually shows a direction or a flow, so a reader cannot tell whether it means that the curve continues.</p>
+</section><section class="slide level2"><div id="exm-unbounded-curve" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The negative logarithm of a probability)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
-<p>The log loss of an event is the negative logarithm of the probability that a model gave it. It grows without bound as the probability falls to 0. <a href="#/fig-unbounded-curve" class="quarto-xref">Figure&nbsp;2</a> draws it twice.</p>
+<p>The <a href="https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss">log loss</a> of an event is the negative logarithm of the probability that a model gave it. It grows without bound as the probability falls to 0. <a href="#/fig-unbounded-curve" class="quarto-xref">Figure&nbsp;2</a> draws it twice.</p>
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>loss_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>() <span class="sc">+</span></span>
 <span id="cb2-2"><a aria-label="2"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Predicted probability of the event"</span>, <span class="at">y =</span> <span class="st">"Log loss"</span>)</span>
 <span id="cb2-3"><a aria-label="3"></a></span>
@@ -472,7 +472,7 @@ Figure&nbsp;2: Log loss of an event against its predicted probability. The loss 
 </div>
 <p>Both panels draw the same function. In <a href="#/fig-unbounded-curve-1" class="quarto-xref">Figure&nbsp;2 (a)</a>, the curve starts at a probability of 0.01, and its end at 4.6 comes only from that choice. In <a href="#/fig-unbounded-curve-2" class="quarto-xref">Figure&nbsp;2 (b)</a>, the curve crosses the top edge, which shows that it goes on.</p>
 </div>
-<p>In ggplot2, set the limits with <code>coord_cartesian()</code>, which cuts the drawing at the edge of the panel. Limits set on the scale, as <code>ylim()</code> does, drop the values outside them, and the curve then stops at the last value it kept (<a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">ggplot2 reference</a>). In matplotlib, <code>ax.set_ylim()</code> cuts the drawing at the edge.</p>
+</section><section class="slide level2"><p>In ggplot2, set the limits with <code>coord_cartesian()</code>, which cuts the drawing at the edge of the panel. Limits set on the scale, as <code>ylim()</code> does, drop the values outside them, and the curve then stops at the last value it kept (<a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html">ggplot2 reference</a>). In matplotlib, <code>ax.set_ylim()</code> cuts the drawing at the edge.</p>
 </section></section><section><section id="differences-by-format" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Differences by format</h1>
 
@@ -481,7 +481,7 @@ Figure&nbsp;2: Log loss of an event against its predicted probability. The loss 
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-wilke2019" class="csl-entry" role="listitem">
-Wilke, Claus O. 2019. <em>Fundamentals of Data Visualization</em>. O’Reilly Media. <a href="https://clauswilke.com/dataviz/">https://clauswilke.com/dataviz/</a>.
+Wilke, Claus O. 2019. <em>Fundamentals of Data Visualization</em>. Online edition of the book published by O’Reilly Media. <a href="https://clauswilke.com/dataviz/">https://clauswilke.com/dataviz/</a>.
 </div>
 </div>
 

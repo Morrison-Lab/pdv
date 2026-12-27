@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:40:03 (PST)
+Last modified: 2026-12-27 10:56:11 (PST)
 
 # 1 Include 0 for every ratio variable
 
-A [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var) is a numerical variable whose zero means none of the quantity, such as a length, a price, a count, or a rate. Include 0 on every axis that shows a ratio variable, whatever the mark: bars, points, or lines.
+Include 0 on every axis that shows a [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), such as a length, a price, a count, or a rate. The rule holds for bars, points, and lines.
 
 Plotting libraries fit each axis to the range of the data, so an axis that starts at 0 is a choice that you write in the code. Readers compare positions along the axis, and the ratio of two positions matches the ratio of the two values only on an axis that starts at 0.
 
@@ -71,7 +71,7 @@ Leave arrowheads off the curve. An arrowhead in a figure of data usually shows a
 >
 > **Example 2 (The negative logarithm of a probability)**  
 >
-> The log loss of an event is the negative logarithm of the probability that a model gave it. It grows without bound as the probability falls to 0. [Figure 2](#fig-unbounded-curve) draws it twice.
+> The [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of an event is the negative logarithm of the probability that a model gave it. It grows without bound as the probability falls to 0. [Figure 2](#fig-unbounded-curve) draws it twice.
 >
 > Show R code
 >
@@ -109,6 +109,6 @@ Both rules hold in every format. A slide or a phone screen leaves less room, so 
 
 # References
 
-Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. O’Reilly Media. <https://clauswilke.com/dataviz/>.
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top
