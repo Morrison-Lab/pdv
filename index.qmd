@@ -33,7 +33,7 @@ The code runs when the site is built, so every figure comes from the data shown.
 - [Plotting a Binary Outcome](chapters/binary-outcomes.qmd): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.qmd): how far apart a palette's closest two colors are under simulated color vision deficiency.
 - [Placing Legends](chapters/legends.qmd): put a figure's legend below it, so the figure keeps its width on a phone.
-- The [Setting Axis Limits](chapters/axes.qmd) page: include 0 for every [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), and let an unbounded curve leave the panel.
+- [Setting Axis Limits](chapters/axes.qmd): <!-- check-title-references: allow --> include 0 for every [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), and let an unbounded curve leave the panel.
 
 ## Formats
 

@@ -12,11 +12,9 @@ format:
 
 # Include 0 for every ratio variable
 
-A [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var)
-is a numerical variable whose zero means none of the quantity,
+Include 0 on every axis that shows a [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var),
 such as a length, a price, a count, or a rate.
-Include 0 on every axis that shows a ratio variable,
-whatever the mark: bars, points, or lines.
+The rule holds for bars, points, and lines.
 
 Plotting libraries fit each axis to the range of the data,
 so an axis that starts at 0 is a choice that you write in the code.
@@ -28,7 +26,8 @@ Wilke makes 0 a requirement for bars,
 because a bar's length must be proportional to its value,
 and suggests dots for data where an axis from 0 is impractical
 [@wilke2019, {chapters "Visualizing amounts" and "The principle of proportional ink"}].
-This site asks for more: dots and lines include 0 too.
+This site asks for more:
+dots and lines include 0 too.
 [*Principles of Scientific Writing* shows the same rule on a bar chart](https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales).
 
 ::: {#exm-axis-from-zero}
