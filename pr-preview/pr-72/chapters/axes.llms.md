@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:56:11 (PST)
+Last modified: 2026-12-27 11:05:22 (PST)
 
 # 1 Include 0 for every ratio variable
 
@@ -12,7 +12,7 @@ Include 0 on every axis that shows a [ratio variable](https://morrison-lab.githu
 
 Plotting libraries fit each axis to the range of the data, so an axis that starts at 0 is a choice that you write in the code. Readers compare positions along the axis, and the ratio of two positions matches the ratio of the two values only on an axis that starts at 0.
 
-Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical ([Wilke 2019, “Visualizing amounts” and “The principle of proportional ink”](#ref-wilke2019)). This site asks for more: dots and lines include 0 too. [*Principles of Scientific Writing* shows the same rule on a bar chart](https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales).
+In the chapters “Visualizing amounts” and “The principle of proportional ink”, Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical ([Wilke 2019](#ref-wilke2019)). This site asks for more: dots and lines include 0 too. [*Principles of Scientific Writing* shows the same rule on a bar chart](https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales).
 
 > **NOTE:**
 >

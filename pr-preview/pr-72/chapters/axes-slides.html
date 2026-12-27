@@ -350,13 +350,15 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 10:56:11 (PST)</p>
-</section><section><section id="include-0-for-every-ratio-variable" class="title-slide slide level1 center" data-number="1"><h1>
+  <p class="date">Last modified: 2026-12-27 11:05:22 (PST)</p>
+</section><section class="slide level2"><!-- The sections start at level 1, as in set-diagrams.qmd:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="include-0-for-every-ratio-variable" class="title-slide slide level1 center" data-number="1"><h1>
 <span class="header-section-number">1</span> Include 0 for every ratio variable</h1>
 
 </section><section class="slide level2"><p>Include 0 on every axis that shows a <a href="https://morrison-lab.github.io/sds/data.html#def-ratio-var">ratio variable</a>, such as a length, a price, a count, or a rate. The rule holds for bars, points, and lines.</p>
 <p>Plotting libraries fit each axis to the range of the data, so an axis that starts at 0 is a choice that you write in the code. Readers compare positions along the axis, and the ratio of two positions matches the ratio of the two values only on an axis that starts at 0.</p>
-</section><section class="slide level2"><p>Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical <span class="citation" data-cites="wilke2019">(<a href="#/references" role="doc-biblioref" onclick="">Wilke 2019, <span>“Visualizing amounts”</span> and <span>“The principle of proportional ink”</span></a>)</span>. This site asks for more: dots and lines include 0 too. <a href="https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales"><em>Principles of Scientific Writing</em> shows the same rule on a bar chart</a>.</p>
+</section><section class="slide level2"><p>In the chapters “Visualizing amounts” and “The principle of proportional ink”, Wilke makes 0 a requirement for bars, because a bar’s length must be proportional to its value, and suggests dots for data where an axis from 0 is impractical <span class="citation" data-cites="wilke2019">(<a href="#/references" role="doc-biblioref" onclick="">Wilke 2019</a>)</span>. This site asks for more: dots and lines include 0 too. <a href="https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales"><em>Principles of Scientific Writing</em> shows the same rule on a bar chart</a>.</p>
 </section><section class="slide level2"><div id="exm-axis-from-zero" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (The same scatterplot with fitted axes and with axes from 0)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
