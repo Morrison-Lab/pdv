@@ -12,6 +12,8 @@ Stata
 Tableau
 TinyTeX
 UCD
+Wilke
+asymptote
 biomarker
 deuteranopia
 dropdown
@@ -24,6 +26,7 @@ glitchy
 grayscale
 linedraw
 lintr
+matplotlib
 navbar
 penguins
 plotly
