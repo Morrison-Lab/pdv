@@ -129,7 +129,7 @@ whether it means that the curve continues.
 
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
 
-The log loss of an event is the negative logarithm of the probability that a model gave it.
+The [log loss](https://morrison-lab.github.io/lds/chapters/logistic-regression-fitting.html#def-log-loss) of an event is the negative logarithm of the probability that a model gave it.
 It grows without bound as the probability falls to 0.
 @fig-unbounded-curve draws it twice.
 
