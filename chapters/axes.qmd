@@ -22,6 +22,8 @@ Readers compare positions along the axis,
 and the ratio of two positions matches the ratio of the two values
 only on an axis that starts at 0.
 
+{{< slidebreak >}}
+
 Wilke makes 0 a requirement for bars,
 because a bar's length must be proportional to its value,
 and suggests dots for data where an axis from 0 is impractical
@@ -29,6 +31,8 @@ and suggests dots for data where an axis from 0 is impractical
 This site asks for more:
 dots and lines include 0 too.
 [*Principles of Scientific Writing* shows the same rule on a bar chart](https://morrison-lab.github.io/psw/chapters/slides-posters-figures.html#exm-misleading-scales).
+
+{{< slidebreak >}}
 
 ::: {#exm-axis-from-zero}
 
@@ -117,10 +121,14 @@ so it crosses the edge of the panel.
 Mark a vertical or horizontal asymptote with a dashed line,
 and say in the caption that the curve grows without bound.
 
+{{< slidebreak >}}
+
 Leave arrowheads off the curve.
 An arrowhead in a figure of data usually shows a direction or a flow,
 so a reader cannot tell
 whether it means that the curve continues.
+
+{{< slidebreak >}}
 
 ::: {#exm-unbounded-curve}
 
@@ -174,6 +182,8 @@ the curve crosses the top edge,
 which shows that it goes on.
 
 :::
+
+{{< slidebreak >}}
 
 In ggplot2, set the limits with `coord_cartesian()`,
 which cuts the drawing at the edge of the panel.
