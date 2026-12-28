@@ -47,6 +47,8 @@ website:
             href: chapters/interactive-figures.qmd
           - text: "Placing Legends"
             href: chapters/legends.qmd
+          - text: "Setting Axis Limits"
+            href: chapters/axes.qmd
           - text: "Drawing Set Operations"
             href: chapters/set-diagrams.qmd
           - text: "Choosing a ggplot2 Theme"
@@ -77,6 +79,7 @@ website:
           - chapters/colors.qmd
           - chapters/interactive-figures.qmd
           - chapters/legends.qmd
+          - chapters/axes.qmd
           - chapters/set-diagrams.qmd
           - chapters/themes.qmd
           - chapters/tinyplot.qmd
