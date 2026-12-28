@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-27 17:22:32 (PST)
+Last modified: 2026-12-28 07:20:29 (PST)
 
-## 0.1 Why test a palette
+# 1 Test a palette by simulation
 
 A palette that looks distinct to you can merge for readers with a color vision deficiency. Instead of judging by eye, simulate the common kinds of color vision deficiency and measure how far apart the closest two colors get.
 
@@ -92,11 +92,59 @@ The `colorblindcheck` package ([Nowosad 2025](#ref-colorblindcheck)) does this. 
 
 [Example 1](#exm-palette-comparison) shows the results. The Okabe-Ito palette ([Okabe and Ito 2008](#ref-okabe2008)) stays above 10 for all 7 of its colors, and with 10 groups no palette tested reaches 10. The RColorBrewer qualitative palettes Dark2 and Set2 are fine for 3 groups and then lose distinctness quickly. The viridis palette scores well for 3 and 5 groups, but it is a sequential palette, so its neighboring colors look alike when the groups have no order. The `khroma` package’s Okabe-Ito scheme starts with black, so it is not comparable here. Its `muted` scheme has at most 9 colors.
 
-## 0.2 What to do with many groups
+# 2 Add shape or line type for many groups
 
 With 10 groups, no tested palette keeps every pair easy to tell apart, and the table does not test 8 or 9 groups. Pair color with shape or line type, so that color is never the only way to tell groups apart. Better still, show fewer groups: combine small groups, or split the figure into panels.
 
 The `rcartocolor` package’s `Safe` palette gives up to 12 colors, so it is the fallback when a figure needs more than 7 groups. Its smallest distance is about 5 to 6 at every size in the table, which is below the cutoff, so it is a fallback and not a recommendation. The [`fxtas` package](https://ucdavis.github.io/fxtas/) uses it for its biomarker groups.
+
+# 3 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Redraw a line chart for readers with a color vision deficiency)** R’s [`Orange` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Orange.html) give the trunk circumferences of five orange trees at seven ages. [Figure 1](#fig-orange-dark2) colors the trees with the first five colors of the RColorBrewer palette Dark2.
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+>
+> orange_trees <- Orange |>
+>   dplyr::mutate(tree = factor(as.character(Tree)))
+>
+> orange_plot <- orange_trees |>
+>   ggplot(aes(x = age, y = circumference, color = tree)) +
+>   geom_line(linewidth = 0.8) +
+>   expand_limits(x = 0, y = 0) +
+>   labs(x = "Age (days)", y = "Trunk circumference (mm)", color = "Tree") +
+>   theme(legend.position = "bottom")
+>
+> orange_plot + scale_color_brewer(palette = "Dark2")
+> ```
+>
+> [![Line chart of trunk circumference in millimeters against age in days for five orange trees. All five lines are solid, and only their colors tell the trees apart.](colors_files/figure-html/fig-orange-dark2-1.png)](colors_files/figure-html/fig-orange-dark2-1.png "Figure 1: Trunk circumference by age for five orange trees, in Dark2 colors.")
+>
+> Figure 1: Trunk circumference by age for five orange trees, in Dark2 colors.
+>
+> Draw the five lines again, so that a reader with a color vision deficiency can tell the trees apart.
+
+> **NOTE:**
+>
+> *Solution*. In [Table 1](#tbl-palette-comparison), the closest two of the five Dark2 colors are 3.4 apart under the worst simulated deficiency, which is below the cutoff of 10. The closest two of the first five Okabe-Ito colors are 12.1 apart. [Figure 2](#fig-orange-okabe-ito) uses the Okabe-Ito colors and gives each tree its own line type, so color is not the only way to tell the trees apart.
+>
+> Show R code
+>
+> ``` downlit
+> orange_plot +
+>   aes(linetype = tree) +
+>   scale_color_manual(values = palettes[["Okabe-Ito (ggokabeito)"]](5)) +
+>   labs(linetype = "Tree") +
+>   theme(legend.key.width = grid::unit(2.5, "lines"))
+> ```
+>
+> [![The same line chart with five Okabe-Ito colors. Each tree also has its own line type, such as solid, dashed or dotted, and the legend shows both.](colors_files/figure-html/fig-orange-okabe-ito-1.png)](colors_files/figure-html/fig-orange-okabe-ito-1.png "Figure 2: Trunk circumference by age for five orange trees, in Okabe-Ito colors with a line type for each tree.")
+>
+> Figure 2: Trunk circumference by age for five orange trees, in Okabe-Ito colors with a line type for each tree.
 
 # References
 

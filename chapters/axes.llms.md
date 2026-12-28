@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-27 17:22:32 (PST)
+Last modified: 2026-12-28 07:20:29 (PST)
 
 # 1 Include 0 for every ratio variable
 
@@ -106,6 +116,49 @@ In ggplot2, set the limits with [`coord_cartesian()`](https://ggplot2.tidyverse.
 # 5 Differences by format
 
 Both rules hold in every format. A slide or a phone screen leaves less room, so points on an axis from 0 can crowd together there. Make the figure larger, or give it a slide of its own, rather than cutting the axis.
+
+# 6 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Redraw a dot plot for comparing ratios)** R’s [`chickwts` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html) give the weights of 71 chicks, each raised on one of six feeds. [Figure 3](#fig-chick-weights-fitted) shows the mean weight for each feed, on an axis that ggplot2 fitted to the data.
+>
+> Show R code
+>
+> ``` downlit
+> feed_means <- chickwts |>
+>   dplyr::summarize(mean_weight = mean(weight), .by = feed) |>
+>   dplyr::mutate(feed = reorder(feed, mean_weight))
+>
+> feed_plot <- feed_means |>
+>   ggplot(aes(x = mean_weight, y = feed)) +
+>   geom_point(size = 2) +
+>   labs(x = "Mean weight (g)", y = "Feed")
+>
+> feed_plot
+> ```
+>
+> [![Dot plot of the mean weight in grams of chicks on six feeds, from sunflower at the top to horsebean at the bottom. The weight axis starts near 150 grams, so the horsebean point sits at the left edge.](axes_files/figure-html/fig-chick-weights-fitted-1.png)](axes_files/figure-html/fig-chick-weights-fitted-1.png "Figure 3: Mean chick weight by feed, on an axis fitted to the data.")
+>
+> Figure 3: Mean chick weight by feed, on an axis fitted to the data.
+>
+> Draw the six means again, so that a reader can see the ratio of any two of them.
+
+> **NOTE:**
+>
+> *Solution*. Weight is a [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), so its axis includes 0, as in [Figure 4](#fig-chick-weights-zero).
+>
+> Show R code
+>
+> ``` downlit
+> feed_plot + expand_limits(x = 0)
+> ```
+>
+> [![The same dot plot with the weight axis starting at 0. The sunflower point is about twice as far from 0 as the horsebean point.](axes_files/figure-html/fig-chick-weights-zero-1.png)](axes_files/figure-html/fig-chick-weights-zero-1.png "Figure 4: Mean chick weight by feed, on an axis from 0.")
+>
+> Figure 4: Mean chick weight by feed, on an axis from 0.
+>
+> The mean weight is 329 g on sunflower and 160 g on horsebean, so the ratio is 2.1. In [Figure 4](#fig-chick-weights-zero), the sunflower point is about twice as far from 0 as the horsebean point, which shows that ratio. In [Figure 3](#fig-chick-weights-fitted), the horsebean point sits at the left edge, and the picture suggests a much larger ratio.
 
 # References
 

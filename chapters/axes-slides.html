@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 17:22:32 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 07:20:29 (PST)</p>
 </section><section class="slide level2"><!-- The sections start at level 1:
 gha's check-heading-levels requires it on a changed page,
 and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="include-0-for-every-ratio-variable" class="title-slide slide level1 center" data-number="1"><h1>
@@ -460,6 +460,52 @@ Figure&nbsp;2: Log loss of an event against its predicted probability. The loss 
 <span class="header-section-number">5</span> Differences by format</h1>
 
 </section><section class="slide level2"><p>Both rules hold in every format. A slide or a phone screen leaves less room, so points on an axis from 0 can crowd together there. Make the figure larger, or give it a slide of its own, rather than cutting the axis.</p>
+</section></section><section><section id="exercise" class="title-slide slide level1 center" data-number="6"><h1>
+<span class="header-section-number">6</span> Exercise</h1>
+
+</section><section class="slide level2"><div id="exr-chick-weights" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Redraw a dot plot for comparing ratios)</strong></span> R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html"><code>chickwts</code> data</a> give the weights of 71 chicks, each raised on one of six feeds. <a href="#/fig-chick-weights-fitted" class="quarto-xref">Figure&nbsp;3</a> shows the mean weight for each feed, on an axis that ggplot2 fitted to the data.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>feed_means <span class="ot">&lt;-</span> chickwts <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">mean_weight =</span> <span class="fu">mean</span>(weight), <span class="at">.by =</span> feed) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">feed =</span> <span class="fu">reorder</span>(feed, mean_weight))</span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a>feed_plot <span class="ot">&lt;-</span> feed_means <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> mean_weight, <span class="at">y =</span> feed)) <span class="sc">+</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean weight (g)"</span>, <span class="at">y =</span> <span class="st">"Feed"</span>)</span>
+<span id="cb3-9"><a aria-label="9"></a></span>
+<span id="cb3-10"><a aria-label="10"></a>feed_plot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-chick-weights-fitted" class="quarto-float quarto-figure quarto-figure-center" alt="Dot plot of the mean weight in grams of chicks on six feeds, from sunflower at the top to horsebean at the bottom. The weight axis starts near 150 grams, so the horsebean point sits at the left edge.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chick-weights-fitted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Mean chick weight by feed, on an axis fitted to the data.
+</figcaption><div aria-describedby="fig-chick-weights-fitted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="axes_files/figure-html/fig-chick-weights-fitted-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: Mean chick weight by feed, on an axis fitted to the data."><img data-src="axes_files/figure-html/fig-chick-weights-fitted-1.png" alt="Dot plot of the mean weight in grams of chicks on six feeds, from sunflower at the top to horsebean at the bottom. The weight axis starts near 150 grams, so the horsebean point sits at the left edge." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Draw the six means again, so that a reader can see the ratio of any two of them.</p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>Weight is a <a href="https://morrison-lab.github.io/sds/data.html#def-ratio-var">ratio variable</a>, so its axis includes 0, as in <a href="#/fig-chick-weights-zero" class="quarto-xref">Figure&nbsp;4</a>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>feed_plot <span class="sc">+</span> <span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-chick-weights-zero" class="quarto-float quarto-figure quarto-figure-center" alt="The same dot plot with the weight axis starting at 0. The sunflower point is about twice as far from 0 as the horsebean point.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chick-weights-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Mean chick weight by feed, on an axis from 0.
+</figcaption><div aria-describedby="fig-chick-weights-zero-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="axes_files/figure-html/fig-chick-weights-zero-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;4: Mean chick weight by feed, on an axis from 0."><img data-src="axes_files/figure-html/fig-chick-weights-zero-1.png" alt="The same dot plot with the weight axis starting at 0. The sunflower point is about twice as far from 0 as the horsebean point." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The mean weight is 329 g on sunflower and 160 g on horsebean, so the ratio is 2.1. In <a href="#/fig-chick-weights-zero" class="quarto-xref">Figure&nbsp;4</a>, the sunflower point is about twice as far from 0 as the horsebean point, which shows that ratio. In <a href="#/fig-chick-weights-fitted" class="quarto-xref">Figure&nbsp;3</a>, the horsebean point sits at the left edge, and the picture suggests a much larger ratio.</p>
+</div>
 </section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
