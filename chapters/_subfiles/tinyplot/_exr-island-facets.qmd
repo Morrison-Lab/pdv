@@ -1,0 +1,12 @@
+::: {#exr-island-facets}
+
+## Split a scatterplot by island
+
+@fig-tinyplot-clean puts the penguins of all three islands in one plotting area.
+
+<!-- no-figure: the figure to change is in the example that the exercise names -->
+
+Draw the scatterplot with `tinyplot()` again,
+with one panel for each island.
+
+:::

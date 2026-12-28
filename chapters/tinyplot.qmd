@@ -10,7 +10,11 @@ format:
     output-file: tinyplot.docx
 ---
 
-## What tinyplot adds to base R graphics
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+# Extend base R graphics with tinyplot {#what-tinyplot-adds-to-base-r-graphics}
 
 `tinyplot` [@tinyplot] is an R package that extends R's built-in `graphics` package.
 As of version 0.8.1, it depends only on packages that ship with R,
@@ -29,7 +33,7 @@ The package's website,
 [grantmcdermott.com/tinyplot](https://grantmcdermott.com/tinyplot/),
 has a tutorial and a gallery of plot types.
 
-## Draw a grouped scatterplot
+# Draw a grouped scatterplot
 
 `tinyplot()` takes a formula and a data frame.
 The variable after `|` colors the points
@@ -77,7 +81,7 @@ tinyplot(
 
 :::
 
-## Set a theme once with `tinytheme()`
+# Set a theme once with `tinytheme()`
 
 The default theme keeps base R's wide margins
 and its y-axis numbers rotated to read upward.
@@ -127,7 +131,7 @@ tinytheme()
 
 :::
 
-## When to use tinyplot
+# Choose between tinyplot and ggplot2 {#when-to-use-tinyplot}
 
 Use `tinyplot` where a script should not depend on ggplot2,
 or where it already draws with base graphics:
@@ -137,6 +141,14 @@ Use ggplot2 where you need its extension packages,
 or a plot built up from many layers.
 Either way, choose colors that pass the tests on the
 [Choosing Colors](colors.qmd) page.
+
+# Exercise
+
+{{< include _subfiles/tinyplot/_exr-island-facets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/tinyplot/_sol-island-facets.qmd >}}
 
 # References {.unnumbered}
 
