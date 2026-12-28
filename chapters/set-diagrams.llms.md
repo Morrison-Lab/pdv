@@ -2,17 +2,27 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-28 07:20:29 (PST)
+Last modified: 2026-12-28 08:30:08 (PST)
 
-## 1 Give each panel its own subfigure
+# 1 Give each panel its own subfigure
 
 When a figure has several panels, draw each panel as a Quarto subfigure of one figure, not as facets of one plot or as one image. Each subfigure then gets its own subcaption, its own alt text, and its own cross-reference, such as `@fig-x-2`, which Quarto prints as “Figure 1 (b)”. Refer to a panel by that cross-reference, not by “left” or “right”: a phone screen stacks the panels in one column, so the panel on the left on a wide screen is the one on top on a phone.
 
 In a code chunk, give the chunk a `fig-` label, a `fig-cap` for the whole figure, a `fig-subcap` list with one entry per panel, and a `fig-alt` list with one entry per panel, and print one plot per panel. Set `layout-ncol` to the number of panels in a row.
 
-## 2 Draw each operand before the result
+# 2 Draw each operand before the result
 
 A figure of an operation on sets, such as a union, an intersection or a complement, shows each set the operation takes before the set it makes. A reader who sees only the result has to work out the operands in their head, which is the step the figure is meant to show. So a figure of $A^c \cap B^c$ has a panel for $A^c$, a panel for $B^c$, and a panel for their intersection. An operand that the diagram already draws, such as the circle for $A$ itself, needs no panel of its own. A figure that shows two sides of an identity can start with the left side, then show the operands of the right side, then the right side, so the reader compares the first and last panels.
 
@@ -97,7 +107,7 @@ A figure of an operation on sets, such as a union, an intersection or a compleme
 >
 > [Figure 1 (b)](#fig-de-morgan-panels-2) and [Figure 1 (c)](#fig-de-morgan-panels-3) show the operands of the intersection in [Figure 1 (d)](#fig-de-morgan-panels-4), so a reader can check each point of the last panel against both of them.
 
-## 3 Show overlap in separate panels, or hatch it
+# 3 Show overlap in separate panels, or hatch it
 
 Two sets that overlap are easiest to read in separate panels, one set shaded in each, as in [Figure 1](#fig-de-morgan-panels). Each panel then has one shaded region, and the overlap is where the same points are shaded in both.
 
@@ -108,10 +118,51 @@ Avoid these two ways of showing overlap:
 - **Translucent fills that blend.** Two translucent colors blend into a third color in the overlap, which a reader can mistake for a third set, and which does not show which two colors it came from.
 - **Interleaved stripes of two colors.** Stripes alternate between the sets’ colors, so each set covers only half of the overlap, and thin stripes can blur into false patterns when the figure is scaled.
 
-## 4 Differences by format
+# 4 Differences by format
 
 - **Web pages and ebooks.** The rules apply as stated. On a phone, Quarto stacks the subfigures, so each panel keeps its full width.
 - **Slides.** Draw the panels in one row when they fit on the slide, and lower the figure height before you drop an operand panel.
 - **Print and PDF.** The rules apply as stated. Hatching keeps the sets apart in a grayscale printout, where two shaded colors can look the same.
+
+# 5 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Add the missing operand to a figure)** [Figure 2](#fig-difference-result) shades $A \cap B^c$, the points of $A$ that are not in $B$.
+>
+> Show R code
+>
+> ``` downlit
+> draw_shaded(in_a & !in_b)
+> ```
+>
+> [![A Venn diagram: a rectangle holding overlapping circles A and B. Only the part of circle A outside circle B is shaded.](set-diagrams_files/figure-html/fig-difference-result-1.png)](set-diagrams_files/figure-html/fig-difference-result-1.png "Figure 2: The intersection of A and the complement of B.")
+>
+> Figure 2: The intersection of $A$ and the complement of $B$.
+>
+> Draw a figure that shows each operand of $A \cap B^c$ before the result.
+
+> **NOTE:**
+>
+> *Solution*. [Figure 3](#fig-difference-operand) shows the operand $B^c$ and then the result. The other operand, $A$, needs no panel, because the diagram already draws it as a circle.
+>
+> Show R code
+>
+> ``` downlit
+> draw_shaded(!in_b)
+> draw_shaded(in_a & !in_b)
+> ```
+>
+> [![A Venn diagram: a rectangle holding overlapping circles A and B. Everything outside circle B is shaded.](set-diagrams_files/figure-html/fig-difference-operand-1.png)](set-diagrams_files/figure-html/fig-difference-operand-1.png "Figure 3 (a): B^c")
+>
+> \(a\) $B^c$
+>
+> [![The same Venn diagram with only the part of circle A outside circle B shaded.](set-diagrams_files/figure-html/fig-difference-operand-2.png)](set-diagrams_files/figure-html/fig-difference-operand-2.png "Figure 3 (b): A \cap B^c")
+>
+> \(b\) $A \cap B^c$
+>
+> Figure 3: The complement of $B$, then its intersection with $A$.
+>
+> The shaded region in [Figure 3 (b)](#fig-difference-operand-2) is the part of the shaded region in [Figure 3 (a)](#fig-difference-operand-1) that lies inside circle $A$.
 
 Back to top

@@ -312,13 +312,17 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:29 (PST)</p>
-</section><section id="give-each-panel-its-own-subfigure" class="slide level2" data-number="1"><h2>
-<span class="header-section-number">1</span> Give each panel its own subfigure</h2>
+  <p class="date">Last modified: 2026-12-28 08:30:08 (PST)</p>
+</section><section class="slide level2"><!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="give-each-panel-its-own-subfigure" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Give each panel its own subfigure</h1>
+
 </section><section class="slide level2"><p>When a figure has several panels, draw each panel as a Quarto subfigure of one figure, not as facets of one plot or as one image. Each subfigure then gets its own subcaption, its own alt text, and its own cross-reference, such as <code>@fig-x-2</code>, which Quarto prints as “Figure 1 (b)”. Refer to a panel by that cross-reference, not by “left” or “right”: a phone screen stacks the panels in one column, so the panel on the left on a wide screen is the one on top on a phone.</p>
 <p>In a code chunk, give the chunk a <code>fig-</code> label, a <code>fig-cap</code> for the whole figure, a <code>fig-subcap</code> list with one entry per panel, and a <code>fig-alt</code> list with one entry per panel, and print one plot per panel. Set <code>layout-ncol</code> to the number of panels in a row.</p>
-</section><section id="draw-each-operand-before-the-result" class="slide level2" data-number="2"><h2>
-<span class="header-section-number">2</span> Draw each operand before the result</h2>
+</section></section><section><section id="draw-each-operand-before-the-result" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Draw each operand before the result</h1>
+
 </section><section class="slide level2"><p>A figure of an operation on sets, such as a union, an intersection or a complement, shows each set the operation takes before the set it makes. A reader who sees only the result has to work out the operands in their head, which is the step the figure is meant to show. So a figure of <span class="math inline">\(A^c \cap B^c\)</span> has a panel for <span class="math inline">\(A^c\)</span>, a panel for <span class="math inline">\(B^c\)</span>, and a panel for their intersection. An operand that the diagram already draws, such as the circle for <span class="math inline">\(A\)</span> itself, needs no panel of its own. A figure that shows two sides of an identity can start with the left side, then show the operands of the right side, then the right side, so the reader compares the first and last panels.</p>
 <div id="exm-de-morgan-panels" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (De Morgan’s law for a union, one operand per panel)</strong></span> The first panel of <a href="#/fig-de-morgan-panels" class="quarto-xref">Figure&nbsp;1</a> shades the complement of the union of two sets. The next two shade the complement of each set, and the last shades the intersection of those complements, which is the same region as the first.</p>
@@ -425,8 +429,9 @@ Figure&nbsp;1: <span class="math inline">\((A \cup B)^c\)</span> and <span class
 </div>
 <p><a href="#/fig-de-morgan-panels-2" class="quarto-xref">Figure&nbsp;1 (b)</a> and <a href="#/fig-de-morgan-panels-3" class="quarto-xref">Figure&nbsp;1 (c)</a> show the operands of the intersection in <a href="#/fig-de-morgan-panels-4" class="quarto-xref">Figure&nbsp;1 (d)</a>, so a reader can check each point of the last panel against both of them.</p>
 </div>
-</section><section id="show-overlap-in-separate-panels-or-hatch-it" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Show overlap in separate panels, or hatch it</h2>
+</section></section><section><section id="show-overlap-in-separate-panels-or-hatch-it" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Show overlap in separate panels, or hatch it</h1>
+
 </section><section class="slide level2"><p>Two sets that overlap are easiest to read in separate panels, one set shaded in each, as in <a href="#/fig-de-morgan-panels" class="quarto-xref">Figure&nbsp;1</a>. Each panel then has one shaded region, and the overlap is where the same points are shaded in both.</p>
 <p>When one panel must show two shaded sets, hatch each set with lines in its own direction, such as lines rising to the right for one set and lines falling to the right for the other. Where the sets overlap, the two directions cross, so the overlap reads as both sets at once. Hatching also survives printing in grayscale and needs no color to tell the sets apart. In ggplot2, the <a href="https://github.com/trevorld/ggpattern">ggpattern</a> package draws hatched regions. <a href="#/fig-de-morgan-panels" class="quarto-xref">Figure&nbsp;1</a> needs no hatching, because each of its panels shades one set.</p>
 <p>Avoid these two ways of showing overlap:</p>
@@ -435,8 +440,9 @@ Figure&nbsp;1: <span class="math inline">\((A \cup B)^c\)</span> and <span class
 <strong>Translucent fills that blend.</strong> Two translucent colors blend into a third color in the overlap, which a reader can mistake for a third set, and which does not show which two colors it came from.</li>
 <li>
 <strong>Interleaved stripes of two colors.</strong> Stripes alternate between the sets’ colors, so each set covers only half of the overlap, and thin stripes can blur into false patterns when the figure is scaled.</li>
-</ul></section><section id="differences-by-format" class="slide level2" data-number="4"><h2>
-<span class="header-section-number">4</span> Differences by format</h2>
+</ul></section></section><section><section id="differences-by-format" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Differences by format</h1>
+
 </section><section class="slide level2"><ul>
 <li>
 <strong>Web pages and ebooks.</strong> The rules apply as stated. On a phone, Quarto stacks the subfigures, so each panel keeps its full width.</li>
@@ -444,7 +450,63 @@ Figure&nbsp;1: <span class="math inline">\((A \cup B)^c\)</span> and <span class
 <strong>Slides.</strong> Draw the panels in one row when they fit on the slide, and lower the figure height before you drop an operand panel.</li>
 <li>
 <strong>Print and PDF.</strong> The rules apply as stated. Hatching keeps the sets apart in a grayscale printout, where two shaded colors can look the same.</li>
-</ul>
+</ul></section></section><section><section id="exercise" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Exercise</h1>
+
+</section><section class="slide level2"><div id="exr-difference-panels" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Add the missing operand to a figure)</strong></span> <a href="#/fig-difference-result" class="quarto-xref">Figure&nbsp;2</a> shades <span class="math inline">\(A \cap B^c\)</span>, the points of <span class="math inline">\(A\)</span> that are not in <span class="math inline">\(B\)</span>.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">draw_shaded</span>(in_a <span class="sc">&amp;</span> <span class="sc">!</span>in_b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-difference-result" class="quarto-float quarto-figure quarto-figure-center" alt="A Venn diagram: a rectangle holding overlapping circles A and B. Only the part of circle A outside circle B is shaded.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-difference-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The intersection of <span class="math inline">\(A\)</span> and the complement of <span class="math inline">\(B\)</span>.
+</figcaption><div aria-describedby="fig-difference-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-diagrams_files/figure-html/fig-difference-result-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;2: The intersection of A and the complement of B."><img data-src="set-diagrams_files/figure-html/fig-difference-result-1.png" alt="A Venn diagram: a rectangle holding overlapping circles A and B. Only the part of circle A outside circle B is shaded." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Draw a figure that shows each operand of <span class="math inline">\(A \cap B^c\)</span> before the result.</p>
+<!-- check-literal-math-letters: ignore-file: A and B are the names on the circles of the diagram, not course notation -->
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><a href="#/fig-difference-operand" class="quarto-xref">Figure&nbsp;3</a> shows the operand <span class="math inline">\(B^c\)</span> and then the result. The other operand, <span class="math inline">\(A\)</span>, needs no panel, because the diagram already draws it as a circle.</p>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">draw_shaded</span>(<span class="sc">!</span>in_b)</span>
+<span id="cb3-2"><a aria-label="2"></a><span class="fu">draw_shaded</span>(in_a <span class="sc">&amp;</span> <span class="sc">!</span>in_b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-difference-operand" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-difference-operand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The complement of <span class="math inline">\(B\)</span>, then its intersection with <span class="math inline">\(A\)</span>.
+</figcaption><div aria-describedby="fig-difference-operand-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-difference-operand" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-difference-operand-1" class="quarto-float quarto-figure quarto-figure-center" alt="A Venn diagram: a rectangle holding overlapping circles A and B. Everything outside circle B is shaded.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-difference-operand-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) <span class="math inline">\(B^c\)</span>
+</figcaption><div aria-describedby="fig-difference-operand-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-diagrams_files/figure-html/fig-difference-operand-1.png" class="lightbox" data-gallery="fig-difference-operand" title="Figure&nbsp;3&nbsp;(a): B^c"><img data-src="set-diagrams_files/figure-html/fig-difference-operand-1.png" data-ref-parent="fig-difference-operand" alt="A Venn diagram: a rectangle holding overlapping circles A and B. Everything outside circle B is shaded." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-difference-operand" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-difference-operand-2" class="quarto-float quarto-figure quarto-figure-center" alt="The same Venn diagram with only the part of circle A outside circle B shaded.">
+<figure class="quarto-float quarto-subfloat-fig"><figcaption class="quarto-float-caption-top quarto-subfloat-caption quarto-subfloat-fig" id="fig-difference-operand-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) <span class="math inline">\(A \cap B^c\)</span>
+</figcaption><div aria-describedby="fig-difference-operand-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="set-diagrams_files/figure-html/fig-difference-operand-2.png" class="lightbox" data-gallery="fig-difference-operand" title="Figure&nbsp;3&nbsp;(b): A \cap B^c"><img data-src="set-diagrams_files/figure-html/fig-difference-operand-2.png" data-ref-parent="fig-difference-operand" alt="The same Venn diagram with only the part of circle A outside circle B shaded." width="288"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<p>The shaded region in <a href="#/fig-difference-operand-2" class="quarto-xref">Figure&nbsp;3 (b)</a> is the part of the shaded region in <a href="#/fig-difference-operand-1" class="quarto-xref">Figure&nbsp;3 (a)</a> that lies inside circle <span class="math inline">\(A\)</span>.</p>
+<!-- check-literal-math-letters: ignore-file: A and B are the names on the circles of the diagram, not course notation -->
+</div>
 
 
 <script>
@@ -834,7 +896,7 @@ window.addEventListener("hashchange", revealEquationHashTarget);
     initRevealJsHtmlLink();
   }
 })();
-</script></section>
+</script></section></section>
 </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

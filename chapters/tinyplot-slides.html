@@ -331,9 +331,12 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:29 (PST)</p>
-</section><section id="what-tinyplot-adds-to-base-r-graphics" class="slide level2" data-number="0.1"><h2>
-<span class="header-section-number">0.1</span> What tinyplot adds to base R graphics</h2>
+  <p class="date">Last modified: 2026-12-28 08:30:08 (PST)</p>
+</section><section class="slide level2"><!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="what-tinyplot-adds-to-base-r-graphics" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Extend base R graphics with tinyplot</h1>
+
 </section><section class="slide level2"><p><code>tinyplot</code> <span class="citation" data-cites="tinyplot">(<a href="#/references" role="doc-biblioref" onclick="">McDermott et al. 2026</a>)</span> is an R package that extends R’s built-in <code>graphics</code> package. As of version 0.8.1, it depends only on packages that ship with R, so a script that uses it installs one package and nothing else. It adds what base graphics leaves to the user:</p>
 <ul>
 <li>a formula interface that splits the data into groups, with <code>y ~ x | group</code>;</li>
@@ -342,8 +345,9 @@
 <li>themes, set once with <code>tinytheme()</code>, that apply to every plot after them.</li>
 </ul>
 <p>The package’s website, <a href="https://grantmcdermott.com/tinyplot/">grantmcdermott.com/tinyplot</a>, has a tutorial and a gallery of plot types.</p>
-</section><section id="draw-a-grouped-scatterplot" class="slide level2" data-number="0.2"><h2>
-<span class="header-section-number">0.2</span> Draw a grouped scatterplot</h2>
+</section></section><section><section id="draw-a-grouped-scatterplot" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Draw a grouped scatterplot</h1>
+
 </section><section class="slide level2"><p><code>tinyplot()</code> takes a formula and a data frame. The variable after <code>|</code> colors the points and builds the legend. <code>legend = "bottom!"</code> puts the legend below the plotting area; the trailing <code>!</code> places it outside the plotting area, as the <a href="../chapters/legends.html">Placing Legends</a> page recommends.</p>
 <div id="exm-tinyplot-default" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (A grouped scatterplot in the default theme)</strong></span> Each point is one penguin in R’s <code>penguins</code> data <span class="citation" data-cites="penguins">(<a href="#/references" role="doc-biblioref" onclick="">Gorman et al. 2014</a>)</span>, placed by flipper length and body mass, and colored by species with three Okabe-Ito colors <span class="citation" data-cites="okabe2008">(<a href="#/references" role="doc-biblioref" onclick="">Okabe and Ito 2008</a>)</span>.</p>
@@ -373,9 +377,10 @@ Figure&nbsp;1: Body mass against flipper length by species, in tinyplot’s defa
 </div>
 </div>
 </div>
-</section><section id="set-a-theme-once-with-tinytheme" class="slide level2" data-number="0.3"><h2>
-<span class="header-section-number">0.3</span> Set a theme once with <code>tinytheme()</code>
-</h2>
+</section></section><section><section id="set-a-theme-once-with-tinytheme" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Set a theme once with <code>tinytheme()</code>
+</h1>
+
 </section><section class="slide level2"><p>The default theme keeps base R’s wide margins and its y-axis numbers rotated to read upward. <code>tinytheme()</code> sets a theme for every plot that follows, as <code>theme_set()</code> does in ggplot2; <code>tinytheme()</code> with no argument restores the default. The <code>tinytheme()</code> help page lists the themes and what each changes. Some themes also change the default colors: <code>"clean"</code> uses the Tableau 10 palette, and <code>"classic"</code> uses Okabe-Ito, so pass <code>palette</code> yourself when the colors matter.</p>
 <div id="exm-tinyplot-clean" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (The grouped scatterplot in the clean theme)</strong></span> The same call as in <a href="#/exm-tinyplot-default" class="quarto-xref">Example&nbsp;1</a>, after <code>tinytheme("clean")</code>.</p>
@@ -404,10 +409,48 @@ Figure&nbsp;2: Body mass against flipper length by species, in tinyplot’s clea
 </div>
 </div>
 </div>
-</section><section id="when-to-use-tinyplot" class="slide level2" data-number="0.4"><h2>
-<span class="header-section-number">0.4</span> When to use tinyplot</h2>
+</section></section><section><section id="when-to-use-tinyplot" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Choose between tinyplot and ggplot2</h1>
+
 </section><section class="slide level2"><p>Use <code>tinyplot</code> where a script should not depend on ggplot2, or where it already draws with base graphics: <code>tinyplot()</code> draws on the current base graphics device, so base functions such as <code><a href="https://rdrr.io/r/graphics/abline.html">abline()</a></code> and <code><a href="https://rdrr.io/r/graphics/text.html">text()</a></code> can add to its plots. Use ggplot2 where you need its extension packages, or a plot built up from many layers. Either way, choose colors that pass the tests on the <a href="../chapters/colors.html">Choosing Colors</a> page.</p>
-</section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+</section></section><section><section id="exercise" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Exercise</h1>
+
+</section><section class="slide level2"><div id="exr-island-facets" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Split a scatterplot by island)</strong></span> <a href="#/fig-tinyplot-clean" class="quarto-xref">Figure&nbsp;2</a> puts the penguins of all three islands in one plotting area.</p>
+<!-- no-figure: the figure to change is in the example that the exercise names -->
+<p>Draw the scatterplot with <code>tinyplot()</code> again, with one panel for each island.</p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><a href="#/fig-tinyplot-islands" class="quarto-xref">Figure&nbsp;3</a> adds <code>facet = ~ island</code> to the call.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">tinytheme</span>(<span class="st">"clean"</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="fu">tinyplot</span>(</span>
+<span id="cb3-4"><a aria-label="4"></a>  body_mass <span class="sc">~</span> flipper_len <span class="sc">|</span> species,</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="at">facet =</span> <span class="sc">~</span> island,</span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="at">data =</span> penguins,</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="at">palette =</span> species_colors,</span>
+<span id="cb3-8"><a aria-label="8"></a>  <span class="at">legend =</span> <span class="fu">legend</span>(<span class="st">"bottom!"</span>, <span class="at">title =</span> <span class="st">"Species"</span>),</span>
+<span id="cb3-9"><a aria-label="9"></a>  <span class="at">xlab =</span> <span class="st">"Flipper length (mm)"</span>,</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="at">ylab =</span> <span class="st">"Body mass (g)"</span></span>
+<span id="cb3-11"><a aria-label="11"></a>)</span>
+<span id="cb3-12"><a aria-label="12"></a></span>
+<span id="cb3-13"><a aria-label="13"></a><span class="fu">tinytheme</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-tinyplot-islands" class="quarto-float quarto-figure quarto-figure-center" alt="Three scatterplots of penguin body mass in grams against flipper length in millimeters, one for each island, on the same axes. Biscoe has Adelie and Gentoo penguins, Dream has Adelie and Chinstrap penguins, and Torgersen has only Adelie penguins. One legend sits below the panels.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-tinyplot-islands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Body mass against flipper length by species, for each island.
+</figcaption><div aria-describedby="fig-tinyplot-islands-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="tinyplot_files/figure-html/fig-tinyplot-islands-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Body mass against flipper length by species, for each island."><img data-src="tinyplot_files/figure-html/fig-tinyplot-islands-1.png" alt="Three scatterplots of penguin body mass in grams against flipper length in millimeters, one for each island, on the same axes. Biscoe has Adelie and Gentoo penguins, Dream has Adelie and Chinstrap penguins, and Torgersen has only Adelie penguins. One legend sits below the panels." width="672"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>The panels show what the single plotting area hides: Adelie penguins live on all three islands, and each of the other two species lives on one.</p>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-penguins" class="csl-entry" role="listitem">

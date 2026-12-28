@@ -14,9 +14,9 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:20:29 (PST)
+Last modified: 2026-12-28 08:30:08 (PST)
 
-## 0.1 What a theme controls
+# 1 Separate the theme from the data
 
 A ggplot2 theme sets every part of a figure that does not show data: the background, the grid lines, the axis lines and ticks, the fonts and their sizes, and where the legend goes ([Wickham 2016](#ref-wickham2016ggplot2)). Changing the theme changes none of the data, the scales or the geoms.
 
@@ -59,7 +59,7 @@ ggplot2 ships with several complete themes, each a function whose name starts wi
 >
 > Figure 1: Body mass against flipper length, in four complete themes.
 
-## 0.2 Pick one theme and set it once
+# 2 Pick one theme and set it once
 
 Use one theme for every figure in a document, so that figures differ only in what they show. Set it once, near the top of the document, with [`theme_set()`](https://ggplot2.tidyverse.org/reference/get_theme.html), rather than adding a theme to each plot:
 
@@ -69,7 +69,7 @@ ggplot2::theme_set(ggplot2::theme_bw())
 
 Every plot drawn after that call uses the theme, and a plot can still override it.
 
-## 0.3 Size the text for where the figure goes
+# 3 Size the text for where the figure goes
 
 Each complete theme takes a `base_size` argument, the font size in points that its text sizes are scaled from. The default is 11. Pick `base_size` for where the figure will be shown, since the same figure is read at different sizes:
 
@@ -77,7 +77,7 @@ Each complete theme takes a `base_size` argument, the font size in points that i
 - **Slides.** Readers sit far from the screen, so raise `base_size`, for example `theme_bw(base_size = 18)`, and check the smallest text from the back of the room.
 - **Print.** A figure shrunk to fit a column shrinks its text too, so check the text size at the printed size, not on the screen.
 
-## 0.4 Adjust parts of a theme with `theme()`
+# 4 Adjust parts of a theme with `theme()`
 
 [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) changes single elements of the current theme and leaves the rest alone. Add it after the complete theme, or the complete theme replaces its changes.
 
@@ -103,11 +103,11 @@ Each complete theme takes a `base_size` argument, the font size in points that i
 >
 > Figure 2: Body mass against flipper length by species, in [`theme_bw()`](https://ggplot2.tidyverse.org/reference/ggtheme.html) with the legend below.
 
-## 0.5 Themes from other packages
+# 5 Themes from other packages
 
 Packages extend ggplot2 with more themes. The `ggthemes` package ([Arnold 2026](#ref-ggthemes)) adds themes and color scales that copy the look of plots in *The Economist*, *The Wall Street Journal*, Stata and Excel, among others. The gallery [All Your Figure Are Belong To Us](https://yutannihilation.github.io/allYourFigureAreBelongToUs/) collects the example figures from the help pages of many ggplot2 extension packages, `ggthemes` among them. Before you adopt a theme from a package, check that its colors pass the tests on the [Choosing Colors](../chapters/colors.llms.md) page.
 
-## 0.6 Learn from a house style: `bbplot`
+# 6 Learn from a house style: `bbplot`
 
 The BBC News data team publishes its ggplot2 house style as the R package [`bbplot`](https://github.com/bbc/bbplot) ([Stylianou et al. 2019](#ref-bbplot)), which is on GitHub, not CRAN. It has two functions:
 
@@ -123,6 +123,47 @@ Two choices fit a news graphic but not a figure in notes or a paper:
 
 - **It removes the axis titles and the legend title.** A news graphic states what it shows in its headline and subtitle. A figure in notes or a paper is read with only its caption, so keep the titles that name each variable.
 - **It fixes the font and the text sizes.** Helvetica at 18 to 28 points suits a 640-pixel web graphic; `base_size` sizes the text for where your figure goes instead (see [Size the text for where the figure goes](#size-the-text-for-where-the-figure-goes)).
+
+# 7 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Find why a legend ignores [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html))** The code for [Figure 3](#fig-theme-order) asks for a legend below the plotting area, but the figure has its legend at the right.
+>
+> Show R code
+>
+> ``` downlit
+> species_plot <- base_plot +
+>   aes(color = species) +
+>   scale_color_manual(values = species_colors) +
+>   labs(color = "Species")
+>
+> species_plot +
+>   theme(legend.position = "bottom") +
+>   theme_bw()
+> ```
+>
+> [![Scatterplot of penguin body mass in grams against flipper length in millimeters, colored by species, on a white background with grey grid lines. The species legend sits to the right of the plotting area.](themes_files/figure-html/fig-theme-order-1.png)](themes_files/figure-html/fig-theme-order-1.png "Figure 3: Body mass against flipper length by species, with the legend at the right.")
+>
+> Figure 3: Body mass against flipper length by species, with the legend at the right.
+>
+> Explain why the legend is not below the plotting area.
+
+> **NOTE:**
+>
+> *Solution*. ggplot2 applies the two themes in the order the code adds them. [`theme_bw()`](https://ggplot2.tidyverse.org/reference/ggtheme.html) is a complete theme, which sets every element, the legend’s position included. It comes second, so it replaces the position that [`theme()`](https://ggplot2.tidyverse.org/reference/theme.html) set. [Figure 4](#fig-theme-order-fixed) adds the complete theme first.
+>
+> Show R code
+>
+> ``` downlit
+> species_plot +
+>   theme_bw() +
+>   theme(legend.position = "bottom")
+> ```
+>
+> [![The same scatterplot with the species legend below the plotting area.](themes_files/figure-html/fig-theme-order-fixed-1.png)](themes_files/figure-html/fig-theme-order-fixed-1.png "Figure 4: Body mass against flipper length by species, with the legend below.")
+>
+> Figure 4: Body mass against flipper length by species, with the legend below.
 
 # References
 

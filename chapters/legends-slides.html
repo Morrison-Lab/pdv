@@ -331,9 +331,12 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:20:29 (PST)</p>
-</section><section id="put-the-legend-below-the-figure" class="slide level2" data-number="0.1"><h2>
-<span class="header-section-number">0.1</span> Put the legend below the figure</h2>
+  <p class="date">Last modified: 2026-12-28 08:30:08 (PST)</p>
+</section><section class="slide level2"><!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="put-the-legend-below-the-figure" class="title-slide slide level1 center" data-number="1"><h1>
+<span class="header-section-number">1</span> Put the legend below the figure</h1>
+
 </section><section class="slide level2"><p>Put a figure’s legend below its plotting area by default, not beside it. Many readers open a web page on a phone, whose screen is narrow and tall. Lecture notes are often read on a phone, and so is the web version of a journal article or report. A figure shrinks to fit the width of the screen, so a legend beside the plotting area takes width from the plotting area, and everything in the figure gets smaller. A legend below the plotting area takes height instead, and readers on a phone already scroll down the page. On a wide screen, a legend below the plotting area costs little.</p>
 <p>Lay out the entries of a legend below the figure in a row. When they do not fit in one row, put the legend’s title above the entries, or break the entries into more rows. Check the narrowest version of the figure for entries cut off at its edge.</p>
 <div id="exm-legend-below" class="theorem example">
@@ -384,15 +387,17 @@ Figure&nbsp;1: Body mass against flipper length, by species.
 </div>
 <p>In <a href="#/fig-legend-placement-1" class="quarto-xref">Figure&nbsp;1 (a)</a>, the legend takes a wide strip at the right, and the points crowd into the space left over. In <a href="#/fig-legend-placement-2" class="quarto-xref">Figure&nbsp;1 (b)</a>, the points spread across the full width, and the legend adds a short strip at the bottom.</p>
 </div>
-</section><section id="set-the-position-in-each-library" class="slide level2" data-number="0.2"><h2>
-<span class="header-section-number">0.2</span> Set the position in each library</h2>
+</section></section><section><section id="set-the-position-in-each-library" class="title-slide slide level1 center" data-number="2"><h1>
+<span class="header-section-number">2</span> Set the position in each library</h1>
+
 </section><section class="slide level2"><ul>
 <li>In ggplot2, add <code>theme(legend.position = "bottom")</code>. Add <code>legend.title.position = "top"</code> to the same <code>theme()</code> call to put the title above the entries, or <code>guides(color = guide_legend(nrow = 2))</code> to break the entries into two rows.</li>
 <li>In plotly, set <code>orientation: "h"</code> on the layout’s <code>legend</code>, which places the legend below the plot (<a href="https://plotly.com/javascript/reference/layout/#layout-legend-orientation">plotly reference</a>).</li>
 <li>In Observable Plot, <code>legend: true</code> on a scale draws the legend above the plot. Instead, draw the plot without it, and put <code>plot.legend("color")</code> after the plot (<a href="https://observablehq.com/plot/features/legends">Plot legends</a>).</li>
 <li>In matplotlib, use <code>fig.legend(loc="outside lower center", ncols=...)</code> on a figure made with <code>layout="constrained"</code> (<a href="https://matplotlib.org/stable/users/explain/axes/legend_guide.html">matplotlib legend guide</a>).</li>
-</ul></section><section id="exceptions" class="slide level2" data-number="0.3"><h2>
-<span class="header-section-number">0.3</span> Exceptions</h2>
+</ul></section></section><section><section id="exceptions" class="title-slide slide level1 center" data-number="3"><h1>
+<span class="header-section-number">3</span> Exceptions</h1>
+
 </section><section class="slide level2"><p>A legend can go somewhere else in these cases:</p>
 <ul>
 <li>
@@ -403,8 +408,9 @@ Figure&nbsp;1: Body mass against flipper length, by species.
 <strong>An inset legend that covers no data.</strong> A legend inside the plotting area, in a corner with no data, takes neither width nor height. In an interactive figure, the corner must stay empty at every setting of the controls.</li>
 </ul>
 <p>For any other exception, say why in a comment next to the code that places the legend.</p>
-</section><section id="differences-by-format" class="slide level2" data-number="0.4"><h2>
-<span class="header-section-number">0.4</span> Differences by format</h2>
+</section></section><section><section id="differences-by-format" class="title-slide slide level1 center" data-number="4"><h1>
+<span class="header-section-number">4</span> Differences by format</h1>
+
 </section><section class="slide level2"><ul>
 <li>
 <strong>Web pages and ebooks.</strong> The rule applies as stated. Check the figure at the width of a phone screen.</li>
@@ -412,7 +418,67 @@ Figure&nbsp;1: Body mass against flipper length, by species.
 <strong>Slides.</strong> A slide is wide and short, so a legend below takes height that a slide lacks. A figure drawn only for slides may put its legend beside the plotting area. When one chunk draws the figure for both a web page and its slides, as on this site, keep the legend below.</li>
 <li>
 <strong>Print and PDF.</strong> A printed page has a fixed width and no phone layout, so the reason for the rule does not apply. A figure drawn only for print may put its legend beside the plotting area, when the plotting area stays wide enough. A book or article that also has a web or ebook edition usually draws each figure once for every edition, so keep the legend below.</li>
-</ul></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
+</ul></section></section><section><section id="exercise" class="title-slide slide level1 center" data-number="5"><h1>
+<span class="header-section-number">5</span> Exercise</h1>
+
+</section><section class="slide level2"><div id="exr-chick-diets" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Name the lines without a legend)</strong></span> R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html"><code>ChickWeight</code> data</a> follow the weights of chicks on four diets for 21 days. <a href="#/fig-chick-diets-legend" class="quarto-xref">Figure&nbsp;2</a> shows the mean weight on each diet, with a legend below the plotting area.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>diet_means <span class="ot">&lt;-</span> ChickWeight <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">mean_weight =</span> <span class="fu">mean</span>(weight), <span class="at">.by =</span> <span class="fu">c</span>(Diet, Time))</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co"># Okabe-Ito blue, vermillion, bluish green and reddish purple</span></span>
+<span id="cb2-5"><a aria-label="5"></a>diet_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#CC79A7"</span>)</span>
+<span id="cb2-6"><a aria-label="6"></a></span>
+<span id="cb2-7"><a aria-label="7"></a>diet_plot <span class="ot">&lt;-</span> diet_means <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Time, <span class="at">y =</span> mean_weight, <span class="at">color =</span> Diet)) <span class="sc">+</span></span>
+<span id="cb2-9"><a aria-label="9"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb2-10"><a aria-label="10"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb2-11"><a aria-label="11"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> diet_colors) <span class="sc">+</span></span>
+<span id="cb2-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (days)"</span>, <span class="at">y =</span> <span class="st">"Mean weight (g)"</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a></span>
+<span id="cb2-14"><a aria-label="14"></a>diet_plot <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-chick-diets-legend" class="quarto-float quarto-figure quarto-figure-center" alt="Line chart of mean chick weight in grams against age in days, with one colored line for each of four diets. A legend below the plotting area names the diets.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chick-diets-legend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Mean chick weight by age on four diets, with a legend.
+</figcaption><div aria-describedby="fig-chick-diets-legend-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="legends_files/figure-html/fig-chick-diets-legend-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Mean chick weight by age on four diets, with a legend."><img data-src="legends_files/figure-html/fig-chick-diets-legend-1.png" alt="Line chart of mean chick weight in grams against age in days, with one colored line for each of four diets. A legend below the plotting area names the diets." width="384"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Draw the four lines again, so that a reader can name each line without a legend.</p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span><a href="#/fig-chick-diets-labels" class="quarto-xref">Figure&nbsp;3</a> puts a label at the end of each line, because the four lines end far enough apart. The horizontal axis runs a few days past the data, which leaves room for the labels.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>last_means <span class="ot">&lt;-</span> diet_means <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(Time <span class="sc">==</span> <span class="fu">max</span>(Time))</span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a>diet_plot <span class="sc">+</span></span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="at">data =</span> last_means,</span>
+<span id="cb3-7"><a aria-label="7"></a>    <span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste</span>(<span class="st">"Diet"</span>, Diet)),</span>
+<span id="cb3-8"><a aria-label="8"></a>    <span class="at">hjust =</span> <span class="dv">0</span>,</span>
+<span id="cb3-9"><a aria-label="9"></a>    <span class="at">nudge_x =</span> <span class="fl">0.4</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  <span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-chick-diets-labels" class="quarto-float quarto-figure quarto-figure-center" alt="The same line chart with no legend. The name of each diet stands at the right end of its line, in the color of the line. From the top the lines are diets 3, 4, 2 and 1.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chick-diets-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Mean chick weight by age on four diets, with a label on each line.
+</figcaption><div aria-describedby="fig-chick-diets-labels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="legends_files/figure-html/fig-chick-diets-labels-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;3: Mean chick weight by age on four diets, with a label on each line."><img data-src="legends_files/figure-html/fig-chick-diets-labels-1.png" alt="The same line chart with no legend. The name of each diet stands at the right end of its line, in the color of the line. From the top the lines are diets 3, 4, 2 and 1." width="384"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section></section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-penguins" class="csl-entry" role="listitem">
