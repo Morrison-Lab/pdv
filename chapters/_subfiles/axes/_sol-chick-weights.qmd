@@ -1,0 +1,34 @@
+::: {.solution}
+
+Weight is a [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var),
+so its axis includes 0, as in @fig-chick-weights-zero.
+
+```{r}
+#| label: fig-chick-weights-zero
+#| fig-cap: "Mean chick weight by feed, on an axis from 0."
+#| fig-alt: >-
+#|   The same dot plot with the weight axis starting at 0. The sunflower point
+#|   is about twice as far from 0 as the horsebean point.
+#| fig-width: 5
+#| fig-height: 3
+
+feed_plot + expand_limits(x = 0)
+```
+
+```{r}
+#| include: false
+
+heaviest <- max(feed_means$mean_weight)
+lightest <- min(feed_means$mean_weight)
+```
+
+The mean weight is `r round(heaviest)` g on sunflower and `r round(lightest)` g on horsebean,
+so the ratio is `r round(heaviest / lightest, 1)`.
+In @fig-chick-weights-zero,
+the sunflower point is about twice as far from 0 as the horsebean point,
+which shows that ratio.
+In @fig-chick-weights-fitted,
+the horsebean point sits at the left edge,
+and the picture suggests a much larger ratio.
+
+:::

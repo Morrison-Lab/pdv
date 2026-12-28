@@ -207,6 +207,14 @@ Make the figure larger,
 or give it a slide of its own,
 rather than cutting the axis.
 
+# Exercise
+
+{{< include _subfiles/axes/_exr-chick-weights.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/axes/_sol-chick-weights.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}
