@@ -1,0 +1,37 @@
+::: {#exr-orange-trees}
+
+## Redraw a line chart for readers with a color vision deficiency
+
+R's [`Orange` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Orange.html)
+give the trunk circumferences of five orange trees at seven ages.
+@fig-orange-dark2 colors the trees with the first five colors of the RColorBrewer palette Dark2.
+
+```{r}
+#| label: fig-orange-dark2
+#| fig-cap: "Trunk circumference by age for five orange trees, in Dark2 colors."
+#| fig-alt: >-
+#|   Line chart of trunk circumference in millimeters against age in days for
+#|   five orange trees. All five lines are solid, and only their colors tell
+#|   the trees apart.
+#| fig-width: 5
+#| fig-height: 4
+
+library(ggplot2)
+
+orange_trees <- Orange |>
+  dplyr::mutate(tree = factor(as.character(Tree)))
+
+orange_plot <- orange_trees |>
+  ggplot(aes(x = age, y = circumference, color = tree)) +
+  geom_line(linewidth = 0.8) +
+  expand_limits(x = 0, y = 0) +
+  labs(x = "Age (days)", y = "Trunk circumference (mm)", color = "Tree") +
+  theme(legend.position = "bottom")
+
+orange_plot + scale_color_brewer(palette = "Dark2")
+```
+
+Draw the five lines again,
+so that a reader with a color vision deficiency can tell the trees apart.
+
+:::

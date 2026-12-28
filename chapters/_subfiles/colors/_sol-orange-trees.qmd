@@ -1,0 +1,40 @@
+::: {.solution}
+
+```{r}
+#| include: false
+
+dark2_distance <- worst_case_distance(palettes[["RColorBrewer Dark2"]], 5)
+okabe_ito_distance <- worst_case_distance(
+  palettes[["Okabe-Ito (ggokabeito)"]],
+  5
+)
+```
+
+In @tbl-palette-comparison,
+the closest two of the five Dark2 colors are `r round(dark2_distance, 1)` apart
+under the worst simulated deficiency,
+which is below the cutoff of 10.
+The closest two of the first five Okabe-Ito colors are `r round(okabe_ito_distance, 1)` apart.
+@fig-orange-okabe-ito uses the Okabe-Ito colors
+and gives each tree its own line type,
+so color is not the only way to tell the trees apart.
+
+```{r}
+#| label: fig-orange-okabe-ito
+#| fig-cap: >-
+#|   Trunk circumference by age for five orange trees, in Okabe-Ito colors with
+#|   a line type for each tree.
+#| fig-alt: >-
+#|   The same line chart with five Okabe-Ito colors. Each tree also has its own
+#|   line type, such as solid, dashed or dotted, and the legend shows both.
+#| fig-width: 5
+#| fig-height: 4
+
+orange_plot +
+  aes(linetype = tree) +
+  scale_color_manual(values = palettes[["Okabe-Ito (ggokabeito)"]](5)) +
+  labs(linetype = "Tree") +
+  theme(legend.key.width = grid::unit(2.5, "lines"))
+```
+
+:::

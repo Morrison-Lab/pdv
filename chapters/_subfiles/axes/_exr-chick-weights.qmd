@@ -1,0 +1,35 @@
+::: {#exr-chick-weights}
+
+## Redraw a dot plot for comparing ratios
+
+R's [`chickwts` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html)
+give the weights of 71 chicks, each raised on one of six feeds.
+@fig-chick-weights-fitted shows the mean weight for each feed,
+on an axis that ggplot2 fitted to the data.
+
+```{r}
+#| label: fig-chick-weights-fitted
+#| fig-cap: "Mean chick weight by feed, on an axis fitted to the data."
+#| fig-alt: >-
+#|   Dot plot of the mean weight in grams of chicks on six feeds, from
+#|   sunflower at the top to horsebean at the bottom. The weight axis starts
+#|   near 150 grams, so the horsebean point sits at the left edge.
+#| fig-width: 5
+#| fig-height: 3
+
+feed_means <- chickwts |>
+  dplyr::summarize(mean_weight = mean(weight), .by = feed) |>
+  dplyr::mutate(feed = reorder(feed, mean_weight))
+
+feed_plot <- feed_means |>
+  ggplot(aes(x = mean_weight, y = feed)) +
+  geom_point(size = 2) +
+  labs(x = "Mean weight (g)", y = "Feed")
+
+feed_plot
+```
+
+Draw the six means again,
+so that a reader can see the ratio of any two of them.
+
+:::
