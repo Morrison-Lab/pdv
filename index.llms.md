@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:38:23 (PST)
+Last modified: 2026-12-27 16:30:20 (PST)
 
 # Welcome
 
@@ -15,6 +15,7 @@ Last modified: 2026-12-27 10:38:23 (PST)
 - [Plotting a Binary Outcome](chapters/binary-outcomes.llms.md): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.llms.md): how far apart a palette’s closest two colors are under simulated color vision deficiency.
 - [Placing Legends](chapters/legends.llms.md): put a figure’s legend below it, so the figure keeps its width on a phone.
+- [Setting Axis Limits](chapters/axes.llms.md): include 0 for every [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), and let an unbounded curve leave the panel.
 
 ## 0.2 Formats
 

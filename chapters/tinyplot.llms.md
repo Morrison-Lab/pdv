@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 10:38:23 (PST)
+Last modified: 2026-12-27 16:30:20 (PST)
 
 ## 0.1 What tinyplot adds to base R graphics
 
