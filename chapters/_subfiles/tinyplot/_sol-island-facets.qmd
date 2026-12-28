@@ -1,0 +1,36 @@
+::: {.solution}
+
+@fig-tinyplot-islands adds `facet = ~ island` to the call.
+
+```{r}
+#| label: fig-tinyplot-islands
+#| fig-cap: "Body mass against flipper length by species, for each island."
+#| fig-alt: >-
+#|   Three scatterplots of penguin body mass in grams against flipper length in
+#|   millimeters, one for each island, on the same axes. Biscoe has Adelie and
+#|   Gentoo penguins, Dream has Adelie and Chinstrap penguins, and Torgersen
+#|   has only Adelie penguins. One legend sits below the panels.
+#| fig-width: 7
+#| fig-height: 3.5
+#| code-fold: show
+
+tinytheme("clean")
+
+tinyplot(
+  body_mass ~ flipper_len | species,
+  facet = ~ island,
+  data = penguins,
+  palette = species_colors,
+  legend = legend("bottom!", title = "Species"),
+  xlab = "Flipper length (mm)",
+  ylab = "Body mass (g)"
+)
+
+tinytheme()
+```
+
+The panels show what the single plotting area hides:
+Adelie penguins live on all three islands,
+and each of the other two species lives on one.
+
+:::

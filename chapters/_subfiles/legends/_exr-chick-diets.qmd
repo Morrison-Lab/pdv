@@ -1,0 +1,39 @@
+::: {#exr-chick-diets}
+
+## Name the lines without a legend
+
+R's [`ChickWeight` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/ChickWeight.html)
+follow the weights of chicks on four diets for 21 days.
+@fig-chick-diets-legend shows the mean weight on each diet,
+with a legend below the plotting area.
+
+```{r}
+#| label: fig-chick-diets-legend
+#| fig-cap: "Mean chick weight by age on four diets, with a legend."
+#| fig-alt: >-
+#|   Line chart of mean chick weight in grams against age in days, with one
+#|   colored line for each of four diets. A legend below the plotting area
+#|   names the diets.
+#| fig-width: 4
+#| fig-height: 4
+
+diet_means <- ChickWeight |>
+  dplyr::summarize(mean_weight = mean(weight), .by = c(Diet, Time))
+
+# Okabe-Ito blue, vermillion, bluish green and reddish purple
+diet_colors <- c("#0072B2", "#D55E00", "#009E73", "#CC79A7")
+
+diet_plot <- diet_means |>
+  ggplot(aes(x = Time, y = mean_weight, color = Diet)) +
+  geom_line(linewidth = 0.8) +
+  expand_limits(y = 0) +
+  scale_color_manual(values = diet_colors) +
+  labs(x = "Age (days)", y = "Mean weight (g)")
+
+diet_plot + theme(legend.position = "bottom")
+```
+
+Draw the four lines again,
+so that a reader can name each line without a legend.
+
+:::

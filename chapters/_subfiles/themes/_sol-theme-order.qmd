@@ -1,0 +1,26 @@
+::: {.solution}
+
+ggplot2 applies the two themes in the order the code adds them.
+`theme_bw()` is a complete theme,
+which sets every element,
+the legend's position included.
+It comes second,
+so it replaces the position that `theme()` set.
+@fig-theme-order-fixed adds the complete theme first.
+
+```{r}
+#| label: fig-theme-order-fixed
+#| fig-cap: >-
+#|   Body mass against flipper length by species, with the legend below.
+#| fig-alt: >-
+#|   The same scatterplot with the species legend below the plotting area.
+#| fig-width: 5
+#| fig-height: 3.5
+#| code-fold: show
+
+species_plot +
+  theme_bw() +
+  theme(legend.position = "bottom")
+```
+
+:::

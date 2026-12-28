@@ -1,0 +1,32 @@
+::: {.solution}
+
+@fig-chick-diets-labels puts a label at the end of each line,
+because the four lines end far enough apart.
+The horizontal axis runs a few days past the data,
+which leaves room for the labels.
+
+```{r}
+#| label: fig-chick-diets-labels
+#| fig-cap: "Mean chick weight by age on four diets, with a label on each line."
+#| fig-alt: >-
+#|   The same line chart with no legend. The name of each diet stands at the
+#|   right end of its line, in the color of the line. From the top the lines
+#|   are diets 3, 4, 2 and 1.
+#| fig-width: 4
+#| fig-height: 4
+
+last_means <- diet_means |>
+  dplyr::filter(Time == max(Time))
+
+diet_plot +
+  geom_text(
+    data = last_means,
+    aes(label = paste("Diet", Diet)),
+    hjust = 0,
+    nudge_x = 0.4
+  ) +
+  expand_limits(x = 25) +
+  theme(legend.position = "none")
+```
+
+:::

@@ -1,0 +1,24 @@
+::: {#exr-difference-panels}
+
+## Add the missing operand to a figure
+
+@fig-difference-result shades $A \cap B^c$,
+the points of $A$ that are not in $B$.
+
+```{r}
+#| label: fig-difference-result
+#| fig-cap: "The intersection of $A$ and the complement of $B$."
+#| fig-alt: >-
+#|   A Venn diagram: a rectangle holding overlapping circles A and B. Only the
+#|   part of circle A outside circle B is shaded.
+#| fig-width: 3
+#| fig-height: 2
+
+draw_shaded(in_a & !in_b)
+```
+
+Draw a figure that shows each operand of $A \cap B^c$ before the result.
+
+<!-- check-literal-math-letters: ignore-file: A and B are the names on the circles of the diagram, not course notation -->
+
+:::

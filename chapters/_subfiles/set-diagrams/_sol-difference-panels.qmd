@@ -1,0 +1,33 @@
+::: {.solution}
+
+@fig-difference-operand shows the operand $B^c$ and then the result.
+The other operand, $A$, needs no panel,
+because the diagram already draws it as a circle.
+
+```{r}
+#| label: fig-difference-operand
+#| fig-cap: "The complement of $B$, then its intersection with $A$."
+#| fig-subcap:
+#|   - '$B^c$'
+#|   - '$A \cap B^c$'
+#| fig-alt:
+#|   - >-
+#|     A Venn diagram: a rectangle holding overlapping circles A and B.
+#|     Everything outside circle B is shaded.
+#|   - >-
+#|     The same Venn diagram with only the part of circle A outside circle B
+#|     shaded.
+#| layout-ncol: 2
+#| fig-width: 3
+#| fig-height: 2
+
+draw_shaded(!in_b)
+draw_shaded(in_a & !in_b)
+```
+
+The shaded region in @fig-difference-operand-2 is
+the part of the shaded region in @fig-difference-operand-1 that lies inside circle $A$.
+
+<!-- check-literal-math-letters: ignore-file: A and B are the names on the circles of the diagram, not course notation -->
+
+:::

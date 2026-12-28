@@ -10,7 +10,11 @@ format:
     output-file: legends.docx
 ---
 
-## Put the legend below the figure
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+# Put the legend below the figure
 
 Put a figure's legend below its plotting area by default,
 not beside it.
@@ -87,7 +91,7 @@ and the legend adds a short strip at the bottom.
 
 :::
 
-## Set the position in each library
+# Set the position in each library
 
 - In ggplot2, add `theme(legend.position = "bottom")`.
   Add `legend.title.position = "top"` to the same `theme()` call to put the title above the entries,
@@ -103,7 +107,7 @@ and the legend adds a short strip at the bottom.
   on a figure made with `layout="constrained"`
   ([matplotlib legend guide](https://matplotlib.org/stable/users/explain/axes/legend_guide.html)).
 
-## Exceptions
+# Exceptions
 
 A legend can go somewhere else in these cases:
 
@@ -124,7 +128,7 @@ A legend can go somewhere else in these cases:
 For any other exception,
 say why in a comment next to the code that places the legend.
 
-## Differences by format
+# Differences by format
 
 - **Web pages and ebooks.**
   The rule applies as stated.
@@ -145,6 +149,14 @@ say why in a comment next to the code that places the legend.
   A book or article that also has a web or ebook edition
   usually draws each figure once for every edition,
   so keep the legend below.
+
+# Exercise
+
+{{< include _subfiles/legends/_exr-chick-diets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/legends/_sol-chick-diets.qmd >}}
 
 # References {.unnumbered}
 

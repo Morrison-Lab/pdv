@@ -10,7 +10,11 @@ format:
     output-file: themes.docx
 ---
 
-## What a theme controls
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+# Separate the theme from the data {#what-a-theme-controls}
 
 A ggplot2 theme sets every part of a figure that does not show data:
 the background, the grid lines, the axis lines and ticks,
@@ -71,7 +75,7 @@ base_plot + theme_classic()
 
 :::
 
-## Pick one theme and set it once
+# Pick one theme and set it once
 
 Use one theme for every figure in a document,
 so that figures differ only in what they show.
@@ -88,7 +92,7 @@ ggplot2::theme_set(ggplot2::theme_bw())
 Every plot drawn after that call uses the theme,
 and a plot can still override it.
 
-## Size the text for where the figure goes
+# Size the text for where the figure goes
 
 Each complete theme takes a `base_size` argument,
 the font size in points that its text sizes are scaled from.
@@ -107,7 +111,7 @@ since the same figure is read at different sizes:
   A figure shrunk to fit a column shrinks its text too,
   so check the text size at the printed size, not on the screen.
 
-## Adjust parts of a theme with `theme()`
+# Adjust parts of a theme with `theme()`
 
 `theme()` changes single elements of the current theme
 and leaves the rest alone.
@@ -151,7 +155,7 @@ ggplot(penguins, aes(x = flipper_len, y = body_mass, color = species)) +
 
 :::
 
-## Themes from other packages
+# Themes from other packages
 
 Packages extend ggplot2 with more themes.
 The `ggthemes` package [@ggthemes] adds themes and color scales
@@ -165,7 +169,7 @@ Before you adopt a theme from a package,
 check that its colors pass the tests on the
 [Choosing Colors](colors.qmd) page.
 
-## Learn from a house style: `bbplot`
+# Learn from a house style: `bbplot`
 
 The BBC News data team publishes its ggplot2 house style
 as the R package [`bbplot`](https://github.com/bbc/bbplot) [@bbplot],
@@ -198,6 +202,14 @@ Two choices fit a news graphic but not a figure in notes or a paper:
   Helvetica at 18 to 28 points suits a 640-pixel web graphic;
   `base_size` sizes the text for where your figure goes instead
   (see [Size the text for where the figure goes](#size-the-text-for-where-the-figure-goes)).
+
+# Exercise
+
+{{< include _subfiles/themes/_exr-theme-order.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/themes/_sol-theme-order.qmd >}}
 
 # References {.unnumbered}
 
