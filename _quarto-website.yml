@@ -39,6 +39,8 @@ website:
         href: index.qmd
       - text: "Chapters"
         menu:
+          - text: "Plotting One Variable"
+            href: chapters/one-variable.qmd
           - text: "Plotting a Binary Outcome"
             href: chapters/binary-outcomes.qmd
           - text: "Choosing Colors"
@@ -75,6 +77,7 @@ website:
         href: index.qmd
       - section: "Chapters"
         contents:
+          - chapters/one-variable.qmd
           - chapters/binary-outcomes.qmd
           - chapters/colors.qmd
           - chapters/interactive-figures.qmd
