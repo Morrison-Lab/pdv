@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 10:11:09 (PST)
+Last modified: 2026-12-28 18:16:25 (PST)
 
 ## 1 Keep the axes fixed under a slider
 
@@ -212,5 +212,83 @@ In plotly, give each trace a `name` and set `showlegend: true` in the layout: cl
 > ```
 >
 > With both groups shown, the steeper line of group A crosses the line of group B. Hiding the points leaves the two lines, and hiding group B leaves group A alone on the same axes.
+
+## 7 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Fix the axes of a density with a slider)** A figure draws the density of a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean 0. A slider sets the standard deviation from 0.2 to 3, and starts at 1. The code draws the curve from 4 standard deviations below the mean to 4 above it, and sets no range for either axis. [Figure 1](#fig-density-rescaled) shows the figure at two settings of the slider.
+>
+> Show R code
+>
+> ``` downlit
+> library(ggplot2)
+>
+> density_curves <- tidyr::expand_grid(
+>   sd = c(0.5, 2),
+>   z = seq(-4, 4, by = 0.05)
+> ) |>
+>   dplyr::mutate(
+>     x = sd * z,
+>     density = dnorm(x, sd = sd),
+>     setting = paste("Standard deviation", sd)
+>   )
+>
+> density_plot <- ggplot(density_curves, aes(x = x, y = density)) +
+>   geom_line(color = "#0072B2", linewidth = 1) +
+>   labs(x = "Value, x", y = "Density")
+>
+> density_plot + facet_wrap(vars(setting), scales = "free")
+> ```
+>
+> [![Two panels, for a standard deviation of 0.5 and of 2. The two bell curves have the same shape and fill their panels in the same way. Only the tick labels differ.](interactive-figures_files/figure-html/fig-density-rescaled-1.png)](interactive-figures_files/figure-html/fig-density-rescaled-1.png "Figure 1: The figure at two settings of its slider.")
+>
+> Figure 1: The figure at two settings of its slider.
+>
+> Choose a fixed range for each axis.
+
+> **NOTE:**
+>
+> *Solution*. Fix the horizontal axis at `[-6, 6]` and the vertical axis at `[0, 1]`.
+>
+> - At the starting setting the curve is 0.4 high, and almost all of it is between $-3$ and 3. Both ranges leave room for it to widen and to grow.
+> - At a standard deviation of 0.2 the curve is 2 high. A vertical axis that reached 2 would squeeze the starting curve into the bottom fifth of the plot, so the axis cuts off the narrowest curves.
+> - At a standard deviation of 3 the code draws the curve from $-12$ to 12. A horizontal axis that held all of it would squeeze the starting curve into the middle quarter of the plot, so the axis cuts off the tails of the widest curves.
+>
+> [Figure 2](#fig-density-fixed) shows the same two settings on the fixed axes.
+>
+> Show R code
+>
+> ``` downlit
+> # The narrowest curves, below a standard deviation of 0.4, leave the top
+> density_plot +
+>   facet_wrap(vars(setting)) +
+>   coord_cartesian(xlim = c(-6, 6), ylim = c(0, 1))
+> ```
+>
+> [![Two panels with the same axes. The curve for a standard deviation of 0.5 is tall and narrow, and the curve for 2 is low and wide.](interactive-figures_files/figure-html/fig-density-fixed-1.png)](interactive-figures_files/figure-html/fig-density-fixed-1.png "Figure 2: The same two settings of the slider, on fixed axes.")
+>
+> Figure 2: The same two settings of the slider, on fixed axes.
+>
+> A live version of [Figure 2](#fig-density-fixed) lets the reader move the slider:
+>
+> Show JavaScript code
+>
+> ``` js
+> viewof dnSd = Inputs.range([0.2, 3], {value: 1, step: 0.1, label: "standard deviation"})
+> ```
+>
+> Show JavaScript code
+>
+> ``` js
+> dnCurve = d3.range(-6, 6.001, 0.02).map((x) => ({
+>   x, density: Math.exp(-0.5 * (x / dnSd) ** 2) / (dnSd * Math.sqrt(2 * Math.PI))
+> }))
+> Plot.plot({
+>   width: 500, height: 280, grid: true,
+>   x: {domain: [-6, 6], label: "Value, x"}, y: {domain: [0, 1], label: "Density"},
+>   marks: [Plot.line(dnCurve, {x: "x", y: "density", stroke: "#0072B2", strokeWidth: 3, clip: true})]
+> })
+> ```
 
 Back to top

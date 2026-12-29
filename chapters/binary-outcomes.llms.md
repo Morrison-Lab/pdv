@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-28 10:11:09 (PST)
+Last modified: 2026-12-28 18:16:25 (PST)
 
 ## 0.1 Why a scatterplot fails
 
@@ -57,7 +67,7 @@ fitted_bmi = intercept + slope * wcgs["bmi"]
 > ``` python
 > import matplotlib.pyplot as plt
 >
-> fig, ax = plt.subplots()
+> fig, ax = plt.subplots(layout="constrained")
 > for chd, side in [(0, 0.0), (1, 1.0)]:
 >     bmi_chd = wcgs.loc[wcgs["chd"] == chd, "bmi"]
 >     ax.plot(bmi_chd, [side] * len(bmi_chd), "|", color="gray", alpha=0.3)
@@ -109,27 +119,96 @@ fitted_bmi = intercept + slope * wcgs["bmi"]
 > ## Python
 >
 > ``` python
-> breaks = np.arange(np.floor(wcgs["bmi"].min()), np.ceil(wcgs["bmi"].max()) + 1)
+> bmi_range = wcgs["bmi"].agg(["min", "max"])
+> lowest = np.floor(bmi_range["min"])
+> highest = np.ceil(bmi_range["max"])
+> breaks = np.arange(lowest, highest + 1)
 >
-> fig, ax = plt.subplots()
+> fig, ax = plt.subplots(layout="constrained")
 > for chd, base, sign in [(0, 0.0, 1), (1, 1.0, -1)]:
->     counts, _ = np.histogram(wcgs.loc[wcgs["chd"] == chd, "bmi"], bins=breaks)
->     ax.bar(breaks[:-1], sign * 0.3 * counts / counts.max(), width=1,
->            bottom=base, align="edge", alpha=0.4)
-> #> <BarContainer object of 28 artists>
-> #> <BarContainer object of 28 artists>
+>     bmi_chd = wcgs.loc[wcgs["chd"] == chd, "bmi"]
+>     counts, edges = np.histogram(bmi_chd, bins=breaks)
+>     heights = sign * 0.3 * counts / counts.max()
+>     bars = ax.bar(breaks[:-1], heights, width=1,
+>                   bottom=base, align="edge", alpha=0.4)
 > ax.plot(wcgs["bmi"], fitted_bmi)
-> #> [<matplotlib.lines.Line2D object at 0x7f77f809e210>]
 > ax.set_xlabel("Body mass index (bmi)")
-> #> Text(0.5, 0, 'Body mass index (bmi)')
 > ax.set_ylabel("Fitted chd")
-> #> Text(0, 0.5, 'Fitted chd')
 > plt.show()
 > ```
 >
 > [![The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left.](binary-outcomes_files/figure-html/unnamed-chunk-7-1.png)](binary-outcomes_files/figure-html/unnamed-chunk-7-1.png "The same line, with a histogram of bmi for the men with chd = 0 standing on the line y = 0 and one for the men with chd = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.")
 >
 > The same line, with a histogram of `bmi` for the men with `chd` = 0 standing on the line y = 0 and one for the men with `chd` = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high.
+
+## 0.4 Exercise
+
+> **NOTE:**
+>
+> **Exercise 1 (Show how the proportion of cases changes with age)** [Figure 1](#fig-chd-age-stripes) is a scatterplot of `chd` against age for the same men. Every dot is on one of two lines, and the dots at one age cover each other.
+>
+> Show R code
+>
+> ``` downlit
+> ggplot(wcgs, aes(x = age, y = chd)) +
+>   geom_point() +
+>   scale_y_continuous(breaks = c(0, 1)) + # the only values of chd
+>   labs(x = "Age (years)", y = "chd")
+> ```
+>
+> [![Scatterplot with two horizontal rows of evenly spaced dots, one row at 0 and one at 1, each running from age 39 to age 59. The two rows look the same.](binary-outcomes_files/figure-html/fig-chd-age-stripes-3.png)](binary-outcomes_files/figure-html/fig-chd-age-stripes-3.png "Figure 1: Coronary heart disease (chd) against age in the WCGS data.")
+>
+> Figure 1: Coronary heart disease (`chd`) against age in the WCGS data.
+>
+> Draw the data again, so that a reader can see how the proportion of men with `chd` $= 1$ changes with age.
+
+> **NOTE:**
+>
+> *Solution*. Each plot draws one dot at each age, at the proportion of men of that age with `chd` $= 1$. The area of a dot shows how many men it stands for.
+>
+> ## R
+>
+> Show R code
+>
+> ``` downlit
+> by_age <- wcgs |>
+>   dplyr::summarize(proportion = mean(chd), men = dplyr::n(), .by = age)
+>
+> ggplot(by_age, aes(x = age, y = proportion, size = men)) +
+>   geom_point(alpha = 0.6) +
+>   scale_size_area() +
+>   expand_limits(y = 0) +
+>   labs(x = "Age (years)", y = "Proportion with chd = 1", size = "Men")
+> ```
+>
+> [![Scatterplot with one dot at each age from 39 to 59. The proportion of cases stays near 0.05 up to age 47, and is mostly between 0.1 and 0.16 after that. The dots get smaller with age, and the smallest, at age 59, is the highest, near 0.23.](binary-outcomes_files/figure-html/unnamed-chunk-8-1.png)](binary-outcomes_files/figure-html/unnamed-chunk-8-1.png "Proportion of men with coronary heart disease at each age in the WCGS data.")
+>
+> Proportion of men with coronary heart disease at each age in the WCGS data.
+>
+> ## Python
+>
+> Show R code
+>
+> ``` python
+> by_age = wcgs.groupby("age")["chd"].agg(["mean", "size"])
+>
+> fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> dots = ax.scatter(
+>     by_age.index, by_age["mean"], s=by_age["size"], alpha=0.6
+> )
+> limits = ax.set_ylim(bottom=0)
+> ax.set_xlabel("Age (years)")
+> ax.set_ylabel("Proportion with chd = 1")
+> handles, labels = dots.legend_elements("sizes", num=4)
+> ax.legend(handles, labels, title="Men")
+> plt.show()
+> ```
+>
+> [![The same dots drawn in Python: a proportion near 0.05 up to age 47, and mostly between 0.1 and 0.16 after that, with smaller dots at older ages.](binary-outcomes_files/figure-html/unnamed-chunk-9-1.png)](binary-outcomes_files/figure-html/unnamed-chunk-9-1.png "Proportion of men with coronary heart disease at each age in the WCGS data.")
+>
+> Proportion of men with coronary heart disease at each age in the WCGS data.
+>
+> The proportion rises with age. It is 5% for the men aged 39 to 44, and 14% for the men aged 55 to 59. The highest dot is one of the smallest, so it says less about its age than a large dot does.
 
 # References
 

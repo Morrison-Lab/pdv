@@ -331,7 +331,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 10:11:09 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 18:16:25 (PST)</p>
 </section><section id="why-a-scatterplot-fails" class="slide level2" data-number="0.1"><h2>
 <span class="header-section-number">0.1</span> Why a scatterplot fails</h2>
 </section><section class="slide level2"><p>An outcome that takes only the values 0 and 1 puts every point of a scatterplot on one of two horizontal stripes. Dots on the same stripe overlap wherever the feature takes similar values, so the plot hides how many observations there are. Two plots avoid this: a rug and a pair of histograms.</p>
@@ -391,7 +391,7 @@
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb4-2"><a aria-label="2"></a></span>
-<span id="cb4-3"><a aria-label="3"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb4-3"><a aria-label="3"></a>fig, ax <span class="op">=</span> plt.subplots(layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
 <span id="cb4-4"><a aria-label="4"></a><span class="cf">for</span> chd, side <span class="kw">in</span> [(<span class="dv">0</span>, <span class="fl">0.0</span>), (<span class="dv">1</span>, <span class="fl">1.0</span>)]:</span>
 <span id="cb4-5"><a aria-label="5"></a>    bmi_chd <span class="op">=</span> wcgs.loc[wcgs[<span class="st">"chd"</span>] <span class="op">==</span> chd, <span class="st">"bmi"</span>]</span>
 <span id="cb4-6"><a aria-label="6"></a>    ax.plot(bmi_chd, [side] <span class="op">*</span> <span class="bu">len</span>(bmi_chd), <span class="st">"|"</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
@@ -452,21 +452,21 @@
 </div>
 <div id="tabset-3-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>breaks <span class="op">=</span> np.arange(np.floor(wcgs[<span class="st">"bmi"</span>].<span class="bu">min</span>()), np.ceil(wcgs[<span class="st">"bmi"</span>].<span class="bu">max</span>()) <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a></span>
-<span id="cb6-3"><a aria-label="3"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb6-4"><a aria-label="4"></a><span class="cf">for</span> chd, base, sign <span class="kw">in</span> [(<span class="dv">0</span>, <span class="fl">0.0</span>, <span class="dv">1</span>), (<span class="dv">1</span>, <span class="fl">1.0</span>, <span class="op">-</span><span class="dv">1</span>)]:</span>
-<span id="cb6-5"><a aria-label="5"></a>    counts, _ <span class="op">=</span> np.histogram(wcgs.loc[wcgs[<span class="st">"chd"</span>] <span class="op">==</span> chd, <span class="st">"bmi"</span>], bins<span class="op">=</span>breaks)</span>
-<span id="cb6-6"><a aria-label="6"></a>    ax.bar(breaks[:<span class="op">-</span><span class="dv">1</span>], sign <span class="op">*</span> <span class="fl">0.3</span> <span class="op">*</span> counts <span class="op">/</span> counts.<span class="bu">max</span>(), width<span class="op">=</span><span class="dv">1</span>,</span>
-<span id="cb6-7"><a aria-label="7"></a>           bottom<span class="op">=</span>base, align<span class="op">=</span><span class="st">"edge"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">#&gt; &lt;BarContainer object of 28 artists&gt;</span></span>
-<span id="cb6-9"><a aria-label="9"></a><span class="co">#&gt; &lt;BarContainer object of 28 artists&gt;</span></span>
-<span id="cb6-10"><a aria-label="10"></a>ax.plot(wcgs[<span class="st">"bmi"</span>], fitted_bmi)</span>
-<span id="cb6-11"><a aria-label="11"></a><span class="co">#&gt; [&lt;matplotlib.lines.Line2D object at 0x7f77f809e210&gt;]</span></span>
-<span id="cb6-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"Body mass index (bmi)"</span>)</span>
-<span id="cb6-13"><a aria-label="13"></a><span class="co">#&gt; Text(0.5, 0, 'Body mass index (bmi)')</span></span>
-<span id="cb6-14"><a aria-label="14"></a>ax.set_ylabel(<span class="st">"Fitted chd"</span>)</span>
-<span id="cb6-15"><a aria-label="15"></a><span class="co">#&gt; Text(0, 0.5, 'Fitted chd')</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>bmi_range <span class="op">=</span> wcgs[<span class="st">"bmi"</span>].agg([<span class="st">"min"</span>, <span class="st">"max"</span>])</span>
+<span id="cb6-2"><a aria-label="2"></a>lowest <span class="op">=</span> np.floor(bmi_range[<span class="st">"min"</span>])</span>
+<span id="cb6-3"><a aria-label="3"></a>highest <span class="op">=</span> np.ceil(bmi_range[<span class="st">"max"</span>])</span>
+<span id="cb6-4"><a aria-label="4"></a>breaks <span class="op">=</span> np.arange(lowest, highest <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a></span>
+<span id="cb6-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a><span class="cf">for</span> chd, base, sign <span class="kw">in</span> [(<span class="dv">0</span>, <span class="fl">0.0</span>, <span class="dv">1</span>), (<span class="dv">1</span>, <span class="fl">1.0</span>, <span class="op">-</span><span class="dv">1</span>)]:</span>
+<span id="cb6-8"><a aria-label="8"></a>    bmi_chd <span class="op">=</span> wcgs.loc[wcgs[<span class="st">"chd"</span>] <span class="op">==</span> chd, <span class="st">"bmi"</span>]</span>
+<span id="cb6-9"><a aria-label="9"></a>    counts, edges <span class="op">=</span> np.histogram(bmi_chd, bins<span class="op">=</span>breaks)</span>
+<span id="cb6-10"><a aria-label="10"></a>    heights <span class="op">=</span> sign <span class="op">*</span> <span class="fl">0.3</span> <span class="op">*</span> counts <span class="op">/</span> counts.<span class="bu">max</span>()</span>
+<span id="cb6-11"><a aria-label="11"></a>    bars <span class="op">=</span> ax.bar(breaks[:<span class="op">-</span><span class="dv">1</span>], heights, width<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="cb6-12"><a aria-label="12"></a>                  bottom<span class="op">=</span>base, align<span class="op">=</span><span class="st">"edge"</span>, alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb6-13"><a aria-label="13"></a>ax.plot(wcgs[<span class="st">"bmi"</span>], fitted_bmi)</span>
+<span id="cb6-14"><a aria-label="14"></a>ax.set_xlabel(<span class="st">"Body mass index (bmi)"</span>)</span>
+<span id="cb6-15"><a aria-label="15"></a>ax.set_ylabel(<span class="st">"Fitted chd"</span>)</span>
 <span id="cb6-16"><a aria-label="16"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -478,6 +478,80 @@
 </div>
 </div>
 </div>
+</div>
+</section><section id="exercise" class="slide level2" data-number="0.4"><h2>
+<span class="header-section-number">0.4</span> Exercise</h2>
+</section><section class="slide level2"><div id="exr-chd-by-age" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Show how the proportion of cases changes with age)</strong></span> <a href="#/fig-chd-age-stripes" class="quarto-xref">Figure&nbsp;1</a> is a scatterplot of <code>chd</code> against age for the same men. Every dot is on one of two lines, and the dots at one age cover each other.</p>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ggplot</span>(wcgs, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> chd)) <span class="sc">+</span></span>
+<span id="cb7-2"><a aria-label="2"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span> <span class="co"># the only values of chd</span></span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"chd"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-chd-age-stripes" class="quarto-float quarto-figure quarto-figure-center" alt="Scatterplot with two horizontal rows of evenly spaced dots, one row at 0 and one at 1, each running from age 39 to age 59. The two rows look the same.">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-chd-age-stripes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Coronary heart disease (<code>chd</code>) against age in the WCGS data.
+</figcaption><div aria-describedby="fig-chd-age-stripes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="binary-outcomes_files/figure-html/fig-chd-age-stripes-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;1: Coronary heart disease (chd) against age in the WCGS data."><img data-src="binary-outcomes_files/figure-html/fig-chd-age-stripes-3.png" alt="Scatterplot with two horizontal rows of evenly spaced dots, one row at 0 and one at 1, each running from age 39 to age 59. The two rows look the same." width="480"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+<p>Draw the data again, so that a reader can see how the proportion of men with <code>chd</code> <span class="math inline">\(= 1\)</span> changes with age.</p>
+</div>
+</section><section class="slide level2"><div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span>Each plot draws one dot at each age, at the proportion of men of that age with <code>chd</code> <span class="math inline">\(= 1\)</span>. The area of a dot shows how many men it stands for.</p>
+<div class="panel-tabset">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content">
+<div id="tabset-4-1">
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>by_age <span class="ot">&lt;-</span> wcgs <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(<span class="at">proportion =</span> <span class="fu">mean</span>(chd), <span class="at">men =</span> dplyr<span class="sc">::</span><span class="fu">n</span>(), <span class="at">.by =</span> age)</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="fu">ggplot</span>(by_age, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> proportion, <span class="at">size =</span> men)) <span class="sc">+</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">scale_size_area</span>() <span class="sc">+</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Age (years)"</span>, <span class="at">y =</span> <span class="st">"Proportion with chd = 1"</span>, <span class="at">size =</span> <span class="st">"Men"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><figcaption>Proportion of men with coronary heart disease at each age in the WCGS data.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Proportion of men with coronary heart disease at each age in the WCGS data."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-8-1.png" alt="Scatterplot with one dot at each age from 39 to 59. The proportion of cases stays near 0.05 up to age 47, and is mostly between 0.1 and 0.16 after that. The dots get smaller with age, and the smallest, at age 59, is the highest, near 0.23." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a>by_age <span class="op">=</span> wcgs.groupby(<span class="st">"age"</span>)[<span class="st">"chd"</span>].agg([<span class="st">"mean"</span>, <span class="st">"size"</span>])</span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb9-4"><a aria-label="4"></a>dots <span class="op">=</span> ax.scatter(</span>
+<span id="cb9-5"><a aria-label="5"></a>    by_age.index, by_age[<span class="st">"mean"</span>], s<span class="op">=</span>by_age[<span class="st">"size"</span>], alpha<span class="op">=</span><span class="fl">0.6</span></span>
+<span id="cb9-6"><a aria-label="6"></a>)</span>
+<span id="cb9-7"><a aria-label="7"></a>limits <span class="op">=</span> ax.set_ylim(bottom<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-8"><a aria-label="8"></a>ax.set_xlabel(<span class="st">"Age (years)"</span>)</span>
+<span id="cb9-9"><a aria-label="9"></a>ax.set_ylabel(<span class="st">"Proportion with chd = 1"</span>)</span>
+<span id="cb9-10"><a aria-label="10"></a>handles, labels <span class="op">=</span> dots.legend_elements(<span class="st">"sizes"</span>, num<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb9-11"><a aria-label="11"></a>ax.legend(handles, labels, title<span class="op">=</span><span class="st">"Men"</span>)</span>
+<span id="cb9-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><figcaption>Proportion of men with coronary heart disease at each age in the WCGS data.</figcaption><p><a href="binary-outcomes_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Proportion of men with coronary heart disease at each age in the WCGS data."><img data-src="binary-outcomes_files/figure-html/unnamed-chunk-9-1.png" alt="The same dots drawn in Python: a proportion near 0.05 up to age 47, and mostly between 0.1 and 0.16 after that, with smaller dots at older ages." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The proportion rises with age. It is 5% for the men aged 39 to 44, and 14% for the men aged 55 to 59. The highest dot is one of the smallest, so it says less about its age than a large dot does.</p>
 </div>
 </section><section><section id="references" class="title-slide slide level1 unnumbered center"><h1>References</h1>
 
