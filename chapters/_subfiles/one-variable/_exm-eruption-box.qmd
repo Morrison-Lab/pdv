@@ -1,0 +1,54 @@
+::: {#exm-eruption-box}
+
+## A box plot that covers a gap
+
+<!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
+
+The [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) in [an earlier example](#exm-eruption-bins) show two groups among 272 eruptions of the Old Faithful geyser,
+whose lengths are in `data/faithful.csv`.
+A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) of these lengths hides the two groups.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| label: fig-eruption-box
+#| fig-cap: "Box plot of the lengths of 272 eruptions of Old Faithful."
+#| fig-alt: >-
+#|   Horizontal box plot of eruption length. The box runs from about 2.2 to
+#|   4.5 minutes with the median at 4 minutes, and the whiskers reach 1.6 and
+#|   5.1 minutes. Nothing in the plot shows two groups.
+#| fig-width: 5
+#| fig-height: 2
+# `eruptions` was read in the first example
+eruptions |>
+  ggplot(aes(x = eruptions, y = "")) +
+  geom_boxplot() +
+  expand_limits(x = 0) +
+  labs(x = "Eruption length (minutes)", y = NULL) +
+  theme(axis.ticks.y = element_blank())
+```
+
+### Python
+
+```{python}
+#| label: fig-eruption-box-python
+#| fig-cap: "Box plot of the lengths of 272 eruptions of Old Faithful, drawn in Python."
+#| fig-alt: "Horizontal box plot of eruption length. The box runs from about 2.2 to 4.5 minutes with the median at 4 minutes, and the whiskers reach 1.6 and 5.1 minutes. Nothing in the plot shows two groups."
+# `eruptions` and `plt` come from the first example
+fig, ax = plt.subplots(figsize=(5, 2), layout="constrained")
+box = ax.boxplot(eruptions, orientation="horizontal", widths=0.5)
+limits = ax.set_xlim(left=0)
+ticks = ax.set_yticks([])
+label = ax.set_xlabel("Eruption length (minutes)")
+plt.show()
+```
+
+:::
+
+The box in @fig-eruption-box and @fig-eruption-box-python runs from about 2.2 to 4.5 minutes,
+as if eruptions of 3 minutes were typical.
+Only `r sum(eruptions$eruptions > 2.5 & eruptions$eruptions < 3.5)` of the 272 eruptions last between 2.5 and 3.5 minutes.
+
+:::

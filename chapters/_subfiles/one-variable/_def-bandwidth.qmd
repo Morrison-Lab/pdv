@@ -1,0 +1,12 @@
+::: {#def-bandwidth}
+
+## Bandwidth
+
+<!-- def-prose-ok: the bandwidth is a setting that the author chooses, so it has no formula -->
+<!-- wiktionary-link: wrong-sense: bandwidth -->
+
+The curve of a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) is the average of many [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) densities,
+one centered at each observation.
+The **bandwidth** of the plot is the [standard deviation](https://morrison-lab.github.io/pds/variance-covariance.html#def-sd) of each of those Gaussian densities. <!-- check-prose-symbols: allow: the standard deviation is a setting of the plot, not an estimate -->
+
+:::

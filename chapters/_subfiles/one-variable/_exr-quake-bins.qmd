@@ -1,0 +1,32 @@
+::: {#exr-quake-bins}
+
+## Earthquake magnitudes in bins 0.25 wide
+
+R's [`quakes` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/quakes.html)
+give the magnitudes of 1000 earthquakes near Fiji,
+recorded to one decimal place.
+@fig-quake-bins shows them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 0.25 wide.
+
+```{r}
+#| label: fig-quake-bins
+#| fig-cap: "Magnitudes of 1000 earthquakes near Fiji, in bins 0.25 wide."
+#| fig-alt: >-
+#|   Histogram of earthquake magnitude from 4 to 6.5. The first two bars are
+#|   about equal, the third is much taller, and the next two are equal and
+#|   much shorter.
+#| fig-width: 5
+#| fig-height: 3
+quake_plot <- quakes |>
+  ggplot(aes(x = mag)) +
+  labs(x = "Magnitude", y = "Number of earthquakes")
+
+quake_plot +
+  geom_histogram(
+    binwidth = 0.25, boundary = 4, closed = "left", color = "white"
+  )
+```
+
+Draw the [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) again,
+so that each bin holds the same number of the possible values.
+
+:::

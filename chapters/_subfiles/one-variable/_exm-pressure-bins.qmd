@@ -1,0 +1,75 @@
+::: {#exm-pressure-bins}
+
+## Blood pressures recorded as even numbers
+
+<!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
+
+`data/wcgs.csv` gives the systolic blood pressure (`sbp`) of 3154 men,
+in millimeters of mercury (mmHg),
+from the Western Collaborative Group Study [@rosenman1975coronary].
+All but 8 of the pressures are even numbers.
+@fig-pressure-bins and @fig-pressure-bins-python show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 5 mmHg wide and in bins 10 mmHg wide.
+Only the second width is a multiple of the step of 2 mmHg.
+We chose these two widths because both are round numbers.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| label: fig-pressure-bins
+#| fig-cap: "Systolic blood pressures of 3154 men."
+#| fig-subcap:
+#|   - "Bins 5 mmHg wide"
+#|   - "Bins 10 mmHg wide"
+#| fig-alt:
+#|   - >-
+#|     Histogram of systolic blood pressure whose bars alternate between tall
+#|     and short, like the teeth of a saw.
+#|   - >-
+#|     Histogram of the same pressures with bars that rise to one peak between
+#|     120 and 130 and then fall steadily, with a long right tail.
+#| layout-ncol: 2
+#| fig-width: 3.5
+#| fig-height: 3.5
+wcgs <- readr::read_csv("data/wcgs.csv", show_col_types = FALSE)
+
+pressure_plot <- wcgs |>
+  ggplot(aes(x = sbp)) +
+  expand_limits(x = 0) +
+  labs(x = "Systolic blood pressure (mmHg)", y = "Number of men")
+
+pressure_plot +
+  geom_histogram(binwidth = 5, boundary = 0, closed = "left")
+
+pressure_plot +
+  geom_histogram(binwidth = 10, boundary = 0, closed = "left")
+```
+
+### Python
+
+```{python}
+#| label: fig-pressure-bins-python
+#| fig-cap: "Systolic blood pressures of 3154 men, in bins 5 mmHg wide (left) and 10 mmHg wide (right)."
+#| fig-alt: "Two histograms of systolic blood pressure side by side. In the left one the bars alternate between tall and short. In the right one they rise to one peak between 120 and 130 and then fall steadily."
+# `np`, `pd` and `plt` come from the first example
+pressures = pd.read_csv("data/wcgs.csv")["sbp"]
+
+fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
+for ax, width in zip(axes, [5, 10], strict=True):
+    edges = np.arange(0, 240 + width, width)
+    bars = ax.hist(pressures, bins=edges)
+    label = ax.set_xlabel("Systolic blood pressure (mmHg)")
+    label = ax.set_ylabel("Number of men")
+plt.show()
+```
+
+:::
+
+A bin 5 mmHg wide holds three even numbers (120, 122, 124) or two (126, 128).
+So the bars of @fig-pressure-bins-1 and of the left panel of @fig-pressure-bins-python alternate between tall and short,
+though the men's blood pressures do not.
+A bin 10 mmHg wide always holds five even numbers,
+and the alternation is gone from @fig-pressure-bins-2 and from the right panel of @fig-pressure-bins-python.
+
+:::

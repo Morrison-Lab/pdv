@@ -1,0 +1,76 @@
+::: {#exm-eruption-bandwidth}
+
+## Eruption lengths under three bandwidths
+
+[An earlier example](#exm-eruption-bins) read the lengths of 272 eruptions of the Old Faithful geyser from `data/faithful.csv`.
+@fig-eruption-bandwidth and @fig-eruption-bandwidth-python estimate the density of these lengths three times,
+with a different [bandwidth](#def-bandwidth) each time.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| label: fig-eruption-bandwidth
+#| fig-cap: "Density of eruption length under three bandwidths, in minutes."
+#| fig-alt: >-
+#|   Three density curves of eruption length, one panel for each bandwidth.
+#|   With bandwidth 0.05 the curve has many narrow spikes. With 0.3 it has two
+#|   smooth peaks, near 2 and 4.4 minutes. With 1 it has one broad peak near
+#|   4 minutes.
+#| fig-width: 7
+#| fig-height: 3
+# `eruptions` was read in the first example
+bandwidths <- c(0.05, 0.3, 1)
+lengths <- seq(0, 8, by = 0.01)
+observed <- eruptions$eruptions
+curves <- tidyr::expand_grid(bandwidth = bandwidths, length = lengths) |>
+  dplyr::rowwise() |>
+  dplyr::mutate(density = mean(dnorm(length, observed, bandwidth)))
+
+curves |>
+  ggplot(aes(x = length, y = density)) +
+  geom_line() +
+  facet_wrap(vars(bandwidth), labeller = label_both) +
+  labs(x = "Eruption length (minutes)", y = "Density (per minute)")
+```
+
+### Python
+
+```{python}
+#| label: fig-eruption-bandwidth-python
+#| fig-cap: "Density of eruption length under three bandwidths, in minutes, drawn in Python."
+#| fig-alt: "Three density curves of eruption length, one panel for each bandwidth. With bandwidth 0.05 the curve has many narrow spikes. With 0.3 it has two smooth peaks, near 2 and 4.4 minutes. With 1 it has one broad peak near 4 minutes."
+# `eruptions`, `np` and `plt` come from the first example
+from scipy.stats import norm
+
+lengths = np.arange(0, 8, 0.01)
+fig, axes = plt.subplots(
+    ncols=3, sharey=True, figsize=(7, 3), layout="constrained"
+)
+for ax, bandwidth in zip(axes, [0.05, 0.3, 1], strict=True):
+    parts = norm.pdf(lengths[:, None], loc=eruptions, scale=bandwidth)
+    curve = parts.mean(axis=1)
+    line = ax.plot(lengths, curve, color="black")
+    title = ax.set_title(f"bandwidth: {bandwidth}")
+    label = ax.set_xlabel("Eruption length (minutes)")
+label = axes[0].set_ylabel("Density (per minute)")
+plt.show()
+```
+
+:::
+
+- With a bandwidth of 0.05 minutes,
+  the curve has many small peaks.
+- With a bandwidth of 0.3 minutes,
+  it shows the two groups.
+- With a bandwidth of 1 minute,
+  the two groups merge into one peak.
+  The curve also gives some density to eruptions of less than 1 minute,
+  though none of the 272 was that short.
+
+The code averages the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) densities itself.
+In R, `geom_density(bw = 0.3)` draws the middle curve in one step,
+but only from the shortest eruption to the longest.
+
+:::

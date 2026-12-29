@@ -1,0 +1,108 @@
+---
+title: "Plotting One Variable"
+format:
+  html: default
+  revealjs:
+    output-file: one-variable-slides.html
+  pdf:
+    output-file: one-variable-handout.pdf
+  docx:
+    output-file: one-variable.docx
+resources:
+  - data/faithful.csv
+  - data/wcgs.csv
+---
+
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+```{r}
+#| include: false
+library(reticulate)
+python_packages <- c("numpy", "pandas", "matplotlib>=3.10", "scipy")
+py_require(python_packages)
+```
+
+# Match the plot to the variable
+
+- **[Categorical variable](https://morrison-lab.github.io/sds/data.html#def-categorical-var):**
+  draw a [bar chart](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bar-chart).
+- **[Continuous variable](https://morrison-lab.github.io/sds/data.html#def-continuous-var):**
+  draw a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram)
+  or a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot).
+- **Continuous variable in several groups:**
+  draw one histogram or density plot for each group,
+  or a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each group
+  when there are too many groups for separate plots.
+
+Each plot of a continuous variable leaves something out.
+A setting that you choose decides what it leaves out.
+Try more than one setting before you trust the shape you see.
+
+# Compare several bin widths
+
+A [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) hides whatever happens inside one [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin).
+The default number of bins does not depend on the shape of the data:
+it is [30 in ggplot2](https://ggplot2.tidyverse.org/reference/geom_histogram.html)
+and [10 in matplotlib](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html).
+Set the bin width yourself,
+and draw the histogram with a narrow bin and with a wide one.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_exm-eruption-bins.qmd >}}
+
+# Match the bin width to the rounding {#sec-bin-rounding}
+
+Measurements are often rounded,
+for example to a whole number or to an even one.
+Make the width of a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) a multiple of the step between rounded values.
+Otherwise some bins hold more of the possible values than others do,
+and their bars are taller for that reason alone.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_exm-pressure-bins.qmd >}}
+
+# Check a box plot against a histogram
+
+A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) shows the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median)
+and the [quartiles](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-quartiles) of a variable,
+not where its values gather.
+Two variables with different shapes can have the same box plot.
+Draw a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) first,
+and use box plots to compare groups
+once you know that each group has a single peak.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_exm-eruption-box.qmd >}}
+
+# Vary the bandwidth of a density plot
+
+The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) has the same effect
+as the width of a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) in a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram).
+A narrow bandwidth shows noise,
+and a wide one hides the shape.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_def-bandwidth.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_exm-eruption-bandwidth.qmd >}}
+
+# Exercise
+
+{{< include _subfiles/one-variable/_exr-quake-bins.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/one-variable/_sol-quake-bins.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
