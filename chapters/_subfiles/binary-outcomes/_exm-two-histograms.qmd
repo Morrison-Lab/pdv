@@ -49,13 +49,18 @@ ggplot(wcgs, aes(bmi, chd)) +
 #| code-fold: false
 #| fig-cap: "The same line, with a histogram of `bmi` for the men with `chd` = 0 standing on the line y = 0 and one for the men with `chd` = 1 hanging from the line y = 1. Each histogram is scaled so its tallest bar is 0.3 high."
 #| fig-alt: "The same rising straight line, with a histogram standing on y equals 0 and a histogram hanging down from y equals 1, both peaking near a body mass index of 25 and both scaled to the same maximum height of 0.3. The line dips just below 0 at the far left."
-breaks = np.arange(np.floor(wcgs["bmi"].min()), np.ceil(wcgs["bmi"].max()) + 1)
+bmi_range = wcgs["bmi"].agg(["min", "max"])
+lowest = np.floor(bmi_range["min"])
+highest = np.ceil(bmi_range["max"])
+breaks = np.arange(lowest, highest + 1)
 
-fig, ax = plt.subplots()
+fig, ax = plt.subplots(layout="constrained")
 for chd, base, sign in [(0, 0.0, 1), (1, 1.0, -1)]:
-    counts, _ = np.histogram(wcgs.loc[wcgs["chd"] == chd, "bmi"], bins=breaks)
-    ax.bar(breaks[:-1], sign * 0.3 * counts / counts.max(), width=1,
-           bottom=base, align="edge", alpha=0.4)
+    bmi_chd = wcgs.loc[wcgs["chd"] == chd, "bmi"]
+    counts, edges = np.histogram(bmi_chd, bins=breaks)
+    heights = sign * 0.3 * counts / counts.max()
+    bars = ax.bar(breaks[:-1], heights, width=1,
+                  bottom=base, align="edge", alpha=0.4)
 ax.plot(wcgs["bmi"], fitted_bmi)
 ax.set_xlabel("Body mass index (bmi)")
 ax.set_ylabel("Fitted chd")

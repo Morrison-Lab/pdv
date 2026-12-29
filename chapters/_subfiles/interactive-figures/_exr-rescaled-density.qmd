@@ -1,0 +1,43 @@
+::: {#exr-rescaled-density}
+
+## Fix the axes of a density with a slider
+
+A figure draws the density of a [Gaussian distribution](https://morrison-lab.github.io/pds/random-variables.html#def-normal) with mean 0.
+A slider sets the standard deviation from 0.2 to 3,
+and starts at 1.
+The code draws the curve from 4 standard deviations below the mean to 4 above it,
+and sets no range for either axis.
+@fig-density-rescaled shows the figure at two settings of the slider.
+
+```{r}
+#| label: fig-density-rescaled
+#| fig-cap: "The figure at two settings of its slider."
+#| fig-alt: >-
+#|   Two panels, for a standard deviation of 0.5 and of 2. The two bell
+#|   curves have the same shape and fill their panels in the same way. Only
+#|   the tick labels differ.
+#| fig-width: 6
+#| fig-height: 3
+
+library(ggplot2)
+
+density_curves <- tidyr::expand_grid(
+  sd = c(0.5, 2),
+  z = seq(-4, 4, by = 0.05)
+) |>
+  dplyr::mutate(
+    x = sd * z,
+    density = dnorm(x, sd = sd),
+    setting = paste("Standard deviation", sd)
+  )
+
+density_plot <- ggplot(density_curves, aes(x = x, y = density)) +
+  geom_line(color = "#0072B2", linewidth = 1) +
+  labs(x = "Value, x", y = "Density")
+
+density_plot + facet_wrap(vars(setting), scales = "free")
+```
+
+Choose a fixed range for each axis.
+
+:::
