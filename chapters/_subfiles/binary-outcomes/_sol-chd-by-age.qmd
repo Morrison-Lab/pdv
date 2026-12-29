@@ -1,0 +1,71 @@
+::: {.solution}
+
+Each plot draws one dot at each age,
+at the proportion of men of that age with `chd` $= 1$.
+The area of a dot shows how many men it stands for.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| code-fold: true
+#| fig-cap: >-
+#|   Proportion of men with coronary heart disease at each age in the WCGS data.
+#| fig-alt: >-
+#|   Scatterplot with one dot at each age from 39 to 59. The proportion of
+#|   cases stays near 0.05 up to age 47, and is mostly between 0.1 and 0.16
+#|   after that. The dots get smaller with age, and the smallest, at age 59,
+#|   is the highest, near 0.23.
+#| fig-width: 5
+#| fig-height: 3.5
+
+by_age <- wcgs |>
+  dplyr::summarize(proportion = mean(chd), men = dplyr::n(), .by = age)
+
+ggplot(by_age, aes(x = age, y = proportion, size = men)) +
+  geom_point(alpha = 0.6) +
+  scale_size_area() +
+  expand_limits(y = 0) +
+  labs(x = "Age (years)", y = "Proportion with chd = 1", size = "Men")
+```
+
+### Python
+
+```{python}
+#| code-fold: true
+#| fig-cap: >-
+#|   Proportion of men with coronary heart disease at each age in the WCGS data.
+#| fig-alt: >-
+#|   The same dots drawn in Python: a proportion near 0.05 up to age 47, and
+#|   mostly between 0.1 and 0.16 after that, with smaller dots at older ages.
+by_age = wcgs.groupby("age")["chd"].agg(["mean", "size"])
+
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+dots = ax.scatter(
+    by_age.index, by_age["mean"], s=by_age["size"], alpha=0.6
+)
+limits = ax.set_ylim(bottom=0)
+ax.set_xlabel("Age (years)")
+ax.set_ylabel("Proportion with chd = 1")
+handles, labels = dots.legend_elements("sizes", num=4)
+ax.legend(handles, labels, title="Men")
+plt.show()
+```
+
+:::
+
+```{r}
+#| include: false
+percent_chd <- function(rows) sprintf("%.0f%%", 100 * mean(rows$chd))
+youngest <- percent_chd(dplyr::filter(wcgs, age <= 44))
+oldest <- percent_chd(dplyr::filter(wcgs, age >= 55))
+```
+
+The proportion rises with age.
+It is `r youngest` for the men aged 39 to 44,
+and `r oldest` for the men aged 55 to 59.
+The highest dot is one of the smallest,
+so it says less about its age than a large dot does.
+
+:::

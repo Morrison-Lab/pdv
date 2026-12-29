@@ -1,0 +1,56 @@
+::: {.solution}
+
+Fix the horizontal axis at `[-6, 6]` and the vertical axis at `[0, 1]`.
+
+- At the starting setting the curve is 0.4 high,
+  and almost all of it is between $-3$ and 3.
+  Both ranges leave room for it to widen and to grow.
+- At a standard deviation of 0.2 the curve is 2 high.
+  A vertical axis that reached 2 would squeeze the starting curve
+  into the bottom fifth of the plot,
+  so the axis cuts off the narrowest curves.
+
+@fig-density-fixed shows the same two settings on the fixed axes.
+
+```{r}
+#| label: fig-density-fixed
+#| fig-cap: "The same two settings of the slider, on fixed axes."
+#| fig-alt: >-
+#|   Two panels with the same axes. The curve for a standard deviation of 0.5
+#|   is tall and narrow, and the curve for 2 is low and wide.
+#| fig-width: 6
+#| fig-height: 3
+
+# The narrowest curves, below a standard deviation of 0.4, leave the top
+density_plot +
+  facet_wrap(vars(setting)) +
+  coord_cartesian(xlim = c(-6, 6), ylim = c(0, 1))
+```
+
+::: {.content-visible when-format="html"}
+
+A live version of @fig-density-fixed lets the reader move the slider:
+
+```{ojs}
+//| code-fold: true
+//| code-summary: "Show JavaScript code"
+viewof dnSd = Inputs.range([0.2, 3], {value: 1, step: 0.1, label: "standard deviation"})
+```
+
+```{ojs}
+//| code-fold: true
+//| code-summary: "Show JavaScript code"
+// Below a standard deviation of 0.4, the top of the curve leaves the plot.
+dnCurve = d3.range(-6, 6.001, 0.02).map((x) => ({
+  x, density: Math.exp(-0.5 * (x / dnSd) ** 2) / (dnSd * Math.sqrt(2 * Math.PI))
+}))
+Plot.plot({
+  width: 500, height: 280, grid: true,
+  x: {domain: [-6, 6], label: "Value, x"}, y: {domain: [0, 1], label: "Density"},
+  marks: [Plot.line(dnCurve, {x: "x", y: "density", stroke: "#0072B2", strokeWidth: 3, clip: true})]
+})
+```
+
+:::
+
+:::

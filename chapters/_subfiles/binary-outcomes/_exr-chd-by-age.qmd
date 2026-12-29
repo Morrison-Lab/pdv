@@ -1,0 +1,28 @@
+::: {#exr-chd-by-age}
+
+## Show how the proportion of cases changes with age
+
+@fig-chd-age-stripes is a scatterplot of `chd` against age for the same men.
+Every dot is on one of two lines,
+and the dots at one age cover each other.
+
+```{r}
+#| label: fig-chd-age-stripes
+#| fig-cap: "Coronary heart disease (`chd`) against age in the WCGS data."
+#| fig-alt: >-
+#|   Scatterplot with two horizontal rows of evenly spaced dots, one row at
+#|   0 and one at 1, each running from age 39 to age 59. The two rows look
+#|   the same.
+#| fig-width: 5
+#| fig-height: 2.5
+
+ggplot(wcgs, aes(x = age, y = chd)) +
+  geom_point() +
+  scale_y_continuous(breaks = c(0, 1)) + # the only values of chd
+  labs(x = "Age (years)", y = "chd")
+```
+
+Draw the data again,
+so that a reader can see how the proportion of men with `chd` $= 1$ changes with age.
+
+:::

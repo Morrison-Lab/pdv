@@ -34,6 +34,14 @@ Two plots avoid this: a rug and a pair of histograms.
 
 {{< include _subfiles/binary-outcomes/_exm-two-histograms.qmd >}}
 
+## Exercise
+
+{{< include _subfiles/binary-outcomes/_exr-chd-by-age.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/binary-outcomes/_sol-chd-by-age.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

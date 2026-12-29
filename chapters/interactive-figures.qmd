@@ -351,3 +351,11 @@ and hiding group B leaves group A alone on the same axes.
 :::
 
 :::
+
+## Exercise
+
+{{< include _subfiles/interactive-figures/_exr-rescaled-density.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/interactive-figures/_sol-rescaled-density.qmd >}}
