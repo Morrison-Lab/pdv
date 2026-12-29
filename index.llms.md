@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 01:50:09 (PST)
+Last modified: 2026-12-29 03:47:02 (PST)
 
 # Welcome
 
@@ -12,6 +12,7 @@ Last modified: 2026-12-29 01:50:09 (PST)
 
 ## 0.1 Pages
 
+- [Plotting One Variable](chapters/one-variable.llms.md): how a plot’s settings change the shape that a reader sees.
 - [Plotting a Binary Outcome](chapters/binary-outcomes.llms.md): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.llms.md): how far apart a palette’s closest two colors are under simulated color vision deficiency.
 - [Placing Legends](chapters/legends.llms.md): put a figure’s legend below it, so the figure keeps its width on a phone.
