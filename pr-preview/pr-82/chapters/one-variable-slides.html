@@ -350,7 +350,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 03:13:06 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 03:24:50 (PST)</p>
 </section><section class="slide level2"><!-- The sections start at level 1:
 gha's check-heading-levels requires it on a changed page,
 and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="match-the-plot-to-the-variable" class="title-slide slide level1 center" data-number="1"><h1>
@@ -364,7 +364,7 @@ and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><s
 <li>
 <strong>Continuous variable in several groups:</strong> draw one histogram or density plot for each group, or a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot">box plot</a> for each group when there are too many groups for separate plots.</li>
 </ul>
-<p>Each plot of a continuous variable leaves something out, and a setting that you choose decides what. Try more than one setting before you trust the shape you see.</p>
+<p>Each plot of a continuous variable leaves something out. A setting that you choose decides what it leaves out. Try more than one setting before you trust the shape you see.</p>
 </section></section><section><section id="compare-several-bin-widths" class="title-slide slide level1 center" data-number="2"><h1>
 <span class="header-section-number">2</span> Compare several bin widths</h1>
 
@@ -372,7 +372,7 @@ and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><s
 </section><section class="slide level2"><div id="exm-eruption-bins" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1 (Eruptions of a geyser in wide and narrow bins)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
-<p>The data in <code>data/faithful.csv</code> give the length, in minutes, of 272 eruptions of the Old Faithful geyser. They are R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html"><code>faithful</code> data</a>, a version of the data in <span class="citation" data-cites="azzalini1990">Azzalini and Bowman (<a href="#/references" role="doc-biblioref" onclick="">1990</a>)</span>. <a href="#/fig-eruption-bins" class="quarto-xref">Figure&nbsp;1</a> and <a href="#/fig-eruption-bins-python" class="quarto-xref">Figure&nbsp;2</a> show them in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> of two widths: 2 minutes and 0.25 minutes. We chose 2 minutes because it is a round number. We chose 0.25 minutes because it is much shorter than most eruptions.</p>
+<p><code>data/faithful.csv</code> gives the length, in minutes, of 272 eruptions of the Old Faithful geyser. It holds R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html"><code>faithful</code> data</a>, a version of the data in <span class="citation" data-cites="azzalini1990">Azzalini and Bowman (<a href="#/references" role="doc-biblioref" onclick="">1990</a>)</span>. <a href="#/fig-eruption-bins" class="quarto-xref">Figure&nbsp;1</a> and <a href="#/fig-eruption-bins-python" class="quarto-xref">Figure&nbsp;2</a> show the lengths in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> of two widths: 2 minutes and 0.25 minutes. We chose 2 minutes because it is a round number. We chose 0.25 minutes because it is much shorter than most eruptions.</p>
 <div class="panel-tabset">
 <ul id="tabset-1" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
@@ -436,7 +436,7 @@ Figure&nbsp;1: Lengths of 272 eruptions of Old Faithful.
 <span id="cb2-5"><a aria-label="5"></a>eruptions <span class="op">=</span> pd.read_csv(<span class="st">"data/faithful.csv"</span>)[<span class="st">"eruptions"</span>]</span>
 <span id="cb2-6"><a aria-label="6"></a></span>
 <span id="cb2-7"><a aria-label="7"></a>fig, axes <span class="op">=</span> plt.subplots(ncols<span class="op">=</span><span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb2-8"><a aria-label="8"></a><span class="cf">for</span> ax, width <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="dv">2</span>, <span class="fl">0.25</span>]):</span>
+<span id="cb2-8"><a aria-label="8"></a><span class="cf">for</span> ax, width <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="dv">2</span>, <span class="fl">0.25</span>], strict<span class="op">=</span><span class="va">True</span>):</span>
 <span id="cb2-9"><a aria-label="9"></a>    edges <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">6</span> <span class="op">+</span> width, width)</span>
 <span id="cb2-10"><a aria-label="10"></a>    bars <span class="op">=</span> ax.hist(eruptions, bins<span class="op">=</span>edges, edgecolor<span class="op">=</span><span class="st">"white"</span>)</span>
 <span id="cb2-11"><a aria-label="11"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"Eruption length (minutes)"</span>)</span>
@@ -469,7 +469,7 @@ Figure&nbsp;2: Lengths of 272 eruptions of Old Faithful, in bins 2 minutes wide 
 </section><section class="slide level2"><div id="exm-pressure-bins" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (Blood pressures recorded as even numbers)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
-<p>The Western Collaborative Group Study measured the systolic blood pressure of 3154 men, in millimeters of mercury (mmHg) <span class="citation" data-cites="rosenman1975coronary">(<a href="#/references" role="doc-biblioref" onclick="">Rosenman et al. 1975</a>)</span>. In <code>data/wcgs.csv</code>, all but 8 of the values of <code>sbp</code> are even numbers. <a href="#/fig-pressure-bins" class="quarto-xref">Figure&nbsp;3</a> and <a href="#/fig-pressure-bins-python" class="quarto-xref">Figure&nbsp;4</a> show them in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> 5 mmHg wide and in bins 10 mmHg wide. Only the second width is a multiple of the step of 2 mmHg. We chose these two widths because both are round numbers.</p>
+<p><code>data/wcgs.csv</code> gives the systolic blood pressure (<code>sbp</code>) of 3154 men, in millimeters of mercury (mmHg), from the Western Collaborative Group Study <span class="citation" data-cites="rosenman1975coronary">(<a href="#/references" role="doc-biblioref" onclick="">Rosenman et al. 1975</a>)</span>. All but 8 of the pressures are even numbers. <a href="#/fig-pressure-bins" class="quarto-xref">Figure&nbsp;3</a> and <a href="#/fig-pressure-bins-python" class="quarto-xref">Figure&nbsp;4</a> show them in <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bins</a> 5 mmHg wide and in bins 10 mmHg wide. Only the second width is a multiple of the step of 2 mmHg. We chose these two widths because both are round numbers.</p>
 <div class="panel-tabset">
 <ul id="tabset-2" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
@@ -521,15 +521,16 @@ Figure&nbsp;3: Systolic blood pressures of 3154 men.
 </div>
 <div id="tabset-2-2">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a>pressures <span class="op">=</span> pd.read_csv(<span class="st">"data/wcgs.csv"</span>)[<span class="st">"sbp"</span>]</span>
-<span id="cb4-2"><a aria-label="2"></a></span>
-<span id="cb4-3"><a aria-label="3"></a>fig, axes <span class="op">=</span> plt.subplots(ncols<span class="op">=</span><span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb4-4"><a aria-label="4"></a><span class="cf">for</span> ax, width <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="dv">5</span>, <span class="dv">10</span>]):</span>
-<span id="cb4-5"><a aria-label="5"></a>    edges <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">240</span> <span class="op">+</span> width, width)</span>
-<span id="cb4-6"><a aria-label="6"></a>    bars <span class="op">=</span> ax.hist(pressures, bins<span class="op">=</span>edges)</span>
-<span id="cb4-7"><a aria-label="7"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"Systolic blood pressure (mmHg)"</span>)</span>
-<span id="cb4-8"><a aria-label="8"></a>    label <span class="op">=</span> ax.set_ylabel(<span class="st">"Number of men"</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="co"># `np`, `pd` and `plt` come from the first example</span></span>
+<span id="cb4-2"><a aria-label="2"></a>pressures <span class="op">=</span> pd.read_csv(<span class="st">"data/wcgs.csv"</span>)[<span class="st">"sbp"</span>]</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>fig, axes <span class="op">=</span> plt.subplots(ncols<span class="op">=</span><span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a><span class="cf">for</span> ax, width <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="dv">5</span>, <span class="dv">10</span>], strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb4-6"><a aria-label="6"></a>    edges <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">240</span> <span class="op">+</span> width, width)</span>
+<span id="cb4-7"><a aria-label="7"></a>    bars <span class="op">=</span> ax.hist(pressures, bins<span class="op">=</span>edges)</span>
+<span id="cb4-8"><a aria-label="8"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"Systolic blood pressure (mmHg)"</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a>    label <span class="op">=</span> ax.set_ylabel(<span class="st">"Number of men"</span>)</span>
+<span id="cb4-10"><a aria-label="10"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-pressure-bins-python" class="quarto-float quarto-figure quarto-figure-center" alt="Two histograms of systolic blood pressure side by side. In the left one the bars alternate between tall and short. In the right one they rise to one peak between 120 and 130 and then fall steadily.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-pressure-bins-python-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -553,7 +554,7 @@ Figure&nbsp;4: Systolic blood pressures of 3154 men, in bins 5 mmHg wide (left) 
 </section><section class="slide level2"><div id="exm-eruption-box" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (A box plot that covers a gap)</strong></span> &nbsp;</p>
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
-<p>A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot">box plot</a> of the same 272 eruptions hides the two groups that <a href="#/exm-eruption-bins">the histograms</a> show.</p>
+<p>The <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram">histograms</a> in <a href="#/exm-eruption-bins">an earlier example</a> show two groups among 272 eruptions of the Old Faithful geyser, whose lengths are in <code>data/faithful.csv</code>. A <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot">box plot</a> of these lengths hides the two groups.</p>
 <div class="panel-tabset">
 <ul id="tabset-3" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
@@ -562,12 +563,13 @@ Figure&nbsp;4: Systolic blood pressures of 3154 men, in bins 5 mmHg wide (left) 
 <div class="tab-content">
 <div id="tabset-3-1">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>eruptions <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> eruptions, <span class="at">y =</span> <span class="st">""</span>)) <span class="sc">+</span></span>
-<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb5-5"><a aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Eruption length (minutes)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">theme</span>(<span class="at">axis.ticks.y =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># `eruptions` was read in the first example</span></span>
+<span id="cb5-2"><a aria-label="2"></a>eruptions <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> eruptions, <span class="at">y =</span> <span class="st">""</span>)) <span class="sc">+</span></span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="fu">expand_limits</span>(<span class="at">x =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Eruption length (minutes)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb5-7"><a aria-label="7"></a>  <span class="fu">theme</span>(<span class="at">axis.ticks.y =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-eruption-box" class="quarto-float quarto-figure quarto-figure-center" alt="Horizontal box plot of eruption length. The box runs from about 2.2 to 4.5 minutes with the median at 4 minutes, and the whiskers reach 1.6 and 5.1 minutes. Nothing in the plot shows two groups.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eruption-box-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -582,12 +584,13 @@ Figure&nbsp;5: Box plot of the lengths of 272 eruptions of Old Faithful.
 </div>
 <div id="tabset-3-2">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">2</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb6-2"><a aria-label="2"></a>box <span class="op">=</span> ax.boxplot(eruptions, orientation<span class="op">=</span><span class="st">"horizontal"</span>, widths<span class="op">=</span><span class="fl">0.5</span>)</span>
-<span id="cb6-3"><a aria-label="3"></a>limits <span class="op">=</span> ax.set_xlim(left<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb6-4"><a aria-label="4"></a>ticks <span class="op">=</span> ax.set_yticks([])</span>
-<span id="cb6-5"><a aria-label="5"></a>label <span class="op">=</span> ax.set_xlabel(<span class="st">"Eruption length (minutes)"</span>)</span>
-<span id="cb6-6"><a aria-label="6"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="co"># `eruptions` and `plt` come from the first example</span></span>
+<span id="cb6-2"><a aria-label="2"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">2</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-3"><a aria-label="3"></a>box <span class="op">=</span> ax.boxplot(eruptions, orientation<span class="op">=</span><span class="st">"horizontal"</span>, widths<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb6-4"><a aria-label="4"></a>limits <span class="op">=</span> ax.set_xlim(left<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>ticks <span class="op">=</span> ax.set_yticks([])</span>
+<span id="cb6-6"><a aria-label="6"></a>label <span class="op">=</span> ax.set_xlabel(<span class="st">"Eruption length (minutes)"</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-eruption-box-python" class="quarto-float quarto-figure quarto-figure-center" alt="Horizontal box plot of eruption length. The box runs from about 2.2 to 4.5 minutes with the median at 4 minutes, and the whiskers reach 1.6 and 5.1 minutes. Nothing in the plot shows two groups.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eruption-box-python-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -607,7 +610,7 @@ Figure&nbsp;6: Box plot of the lengths of 272 eruptions of Old Faithful, drawn i
 </section></section><section><section id="vary-the-bandwidth-of-a-density-plot" class="title-slide slide level1 center" data-number="5"><h1>
 <span class="header-section-number">5</span> Vary the bandwidth of a density plot</h1>
 
-</section><section class="slide level2"><p>The <a href="#/def-bandwidth">bandwidth</a> of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot">density plot</a> works as the width of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bin</a> does in a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram">histogram</a>: a narrow bandwidth shows noise, and a wide one hides the shape.</p>
+</section><section class="slide level2"><p>The <a href="#/def-bandwidth">bandwidth</a> of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot">density plot</a> has the same effect as the width of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bin</a> in a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram">histogram</a>. A narrow bandwidth shows noise, and a wide one hides the shape.</p>
 </section><section class="slide level2"><div id="def-bandwidth" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Bandwidth)</strong></span> &nbsp;</p>
 <!-- def-prose-ok: the bandwidth is a setting that the author chooses, so it has no formula -->
@@ -615,7 +618,7 @@ Figure&nbsp;6: Box plot of the lengths of 272 eruptions of Old Faithful, drawn i
 <p>The curve of a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot">density plot</a> is the average of many <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> densities, one centered at each observation. The <strong>bandwidth</strong> of the plot is the <a href="https://morrison-lab.github.io/pds/variance-covariance.html#def-sd">standard deviation</a> of each of those Gaussian densities. <!-- check-prose-symbols: allow: the standard deviation is a setting of the plot, not an estimate --></p>
 </div>
 </section><section class="slide level2"><div id="exm-eruption-bandwidth" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (Eruption lengths under three bandwidths)</strong></span> <a href="#/fig-eruption-bandwidth" class="quarto-xref">Figure&nbsp;7</a> and <a href="#/fig-eruption-bandwidth-python" class="quarto-xref">Figure&nbsp;8</a> estimate the density of the same 272 eruption lengths three times, with a different <a href="#/def-bandwidth">bandwidth</a> each time.</p>
+<p><span class="theorem-title"><strong>Example 4 (Eruption lengths under three bandwidths)</strong></span> <a href="#/exm-eruption-bins">An earlier example</a> read the lengths of 272 eruptions of the Old Faithful geyser from <code>data/faithful.csv</code>. <a href="#/fig-eruption-bandwidth" class="quarto-xref">Figure&nbsp;7</a> and <a href="#/fig-eruption-bandwidth-python" class="quarto-xref">Figure&nbsp;8</a> estimate the density of these lengths three times, with a different <a href="#/def-bandwidth">bandwidth</a> each time.</p>
 <div class="panel-tabset">
 <ul id="tabset-4" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
@@ -624,18 +627,19 @@ Figure&nbsp;6: Box plot of the lengths of 272 eruptions of Old Faithful, drawn i
 <div class="tab-content">
 <div id="tabset-4-1">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>bandwidths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="dv">1</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>lengths <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb7-3"><a aria-label="3"></a>observed <span class="ot">&lt;-</span> eruptions<span class="sc">$</span>eruptions</span>
-<span id="cb7-4"><a aria-label="4"></a>curves <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">bandwidth =</span> bandwidths, <span class="at">length =</span> lengths) <span class="sc">|&gt;</span></span>
-<span id="cb7-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">rowwise</span>() <span class="sc">|&gt;</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">mean</span>(<span class="fu">dnorm</span>(length, observed, bandwidth)))</span>
-<span id="cb7-7"><a aria-label="7"></a></span>
-<span id="cb7-8"><a aria-label="8"></a>curves <span class="sc">|&gt;</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> length, <span class="at">y =</span> density)) <span class="sc">+</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb7-11"><a aria-label="11"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(bandwidth), <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
-<span id="cb7-12"><a aria-label="12"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Eruption length (minutes)"</span>, <span class="at">y =</span> <span class="st">"Density (per minute)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># `eruptions` was read in the first example</span></span>
+<span id="cb7-2"><a aria-label="2"></a>bandwidths <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="dv">1</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>lengths <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb7-4"><a aria-label="4"></a>observed <span class="ot">&lt;-</span> eruptions<span class="sc">$</span>eruptions</span>
+<span id="cb7-5"><a aria-label="5"></a>curves <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">bandwidth =</span> bandwidths, <span class="at">length =</span> lengths) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">rowwise</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">mean</span>(<span class="fu">dnorm</span>(length, observed, bandwidth)))</span>
+<span id="cb7-8"><a aria-label="8"></a></span>
+<span id="cb7-9"><a aria-label="9"></a>curves <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> length, <span class="at">y =</span> density)) <span class="sc">+</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="fu">facet_wrap</span>(<span class="fu">vars</span>(bandwidth), <span class="at">labeller =</span> label_both) <span class="sc">+</span></span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Eruption length (minutes)"</span>, <span class="at">y =</span> <span class="st">"Density (per minute)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-eruption-bandwidth" class="quarto-float quarto-figure quarto-figure-center" alt="Three density curves of eruption length, one panel for each bandwidth. With bandwidth 0.05 the curve has many narrow spikes. With 0.3 it has two smooth peaks, near 2 and 4.4 minutes. With 1 it has one broad peak near 4 minutes.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eruption-bandwidth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -650,20 +654,21 @@ Figure&nbsp;7: Density of eruption length under three bandwidths, in minutes.
 </div>
 <div id="tabset-4-2">
 <div class="cell">
-<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
-<span id="cb8-2"><a aria-label="2"></a></span>
-<span id="cb8-3"><a aria-label="3"></a>lengths <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">8</span>, <span class="fl">0.01</span>)</span>
-<span id="cb8-4"><a aria-label="4"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
-<span id="cb8-5"><a aria-label="5"></a>    ncols<span class="op">=</span><span class="dv">3</span>, sharey<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span></span>
-<span id="cb8-6"><a aria-label="6"></a>)</span>
-<span id="cb8-7"><a aria-label="7"></a><span class="cf">for</span> ax, bandwidth <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="dv">1</span>]):</span>
-<span id="cb8-8"><a aria-label="8"></a>    parts <span class="op">=</span> norm.pdf(lengths[:, <span class="va">None</span>], loc<span class="op">=</span>eruptions, scale<span class="op">=</span>bandwidth)</span>
-<span id="cb8-9"><a aria-label="9"></a>    curve <span class="op">=</span> parts.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb8-10"><a aria-label="10"></a>    line <span class="op">=</span> ax.plot(lengths, curve, color<span class="op">=</span><span class="st">"black"</span>)</span>
-<span id="cb8-11"><a aria-label="11"></a>    title <span class="op">=</span> ax.set_title(<span class="ss">f"bandwidth: </span><span class="sc">{</span>bandwidth<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb8-12"><a aria-label="12"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"Eruption length (minutes)"</span>)</span>
-<span id="cb8-13"><a aria-label="13"></a>label <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Density (per minute)"</span>)</span>
-<span id="cb8-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="co"># `eruptions`, `np` and `plt` come from the first example</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>lengths <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">8</span>, <span class="fl">0.01</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>fig, axes <span class="op">=</span> plt.subplots(</span>
+<span id="cb8-6"><a aria-label="6"></a>    ncols<span class="op">=</span><span class="dv">3</span>, sharey<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>), layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb8-7"><a aria-label="7"></a>)</span>
+<span id="cb8-8"><a aria-label="8"></a><span class="cf">for</span> ax, bandwidth <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">0.05</span>, <span class="fl">0.3</span>, <span class="dv">1</span>], strict<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb8-9"><a aria-label="9"></a>    parts <span class="op">=</span> norm.pdf(lengths[:, <span class="va">None</span>], loc<span class="op">=</span>eruptions, scale<span class="op">=</span>bandwidth)</span>
+<span id="cb8-10"><a aria-label="10"></a>    curve <span class="op">=</span> parts.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb8-11"><a aria-label="11"></a>    line <span class="op">=</span> ax.plot(lengths, curve, color<span class="op">=</span><span class="st">"black"</span>)</span>
+<span id="cb8-12"><a aria-label="12"></a>    title <span class="op">=</span> ax.set_title(<span class="ss">f"bandwidth: </span><span class="sc">{</span>bandwidth<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>    label <span class="op">=</span> ax.set_xlabel(<span class="st">"Eruption length (minutes)"</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a>label <span class="op">=</span> axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Density (per minute)"</span>)</span>
+<span id="cb8-15"><a aria-label="15"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div id="fig-eruption-bandwidth-python" class="quarto-float quarto-figure quarto-figure-center" alt="Three density curves of eruption length, one panel for each bandwidth. With bandwidth 0.05 the curve has many narrow spikes. With 0.3 it has two smooth peaks, near 2 and 4.4 minutes. With 1 it has one broad peak near 4 minutes.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-eruption-bandwidth-python-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -681,7 +686,7 @@ Figure&nbsp;8: Density of eruption length under three bandwidths, in minutes, dr
 <ul>
 <li>With a bandwidth of 0.05 minutes, the curve has many small peaks.</li>
 <li>With a bandwidth of 0.3 minutes, it shows the two groups.</li>
-<li>With a bandwidth of 1 minute, the two groups merge into one peak, and the curve gives some density to eruptions of less than 1 minute, though none of the 272 was that short.</li>
+<li>With a bandwidth of 1 minute, the two groups merge into one peak. The curve also gives some density to eruptions of less than 1 minute, though none of the 272 was that short.</li>
 </ul>
 <p>The code averages the <a href="https://morrison-lab.github.io/pds/random-variables.html#def-normal">Gaussian</a> densities itself. In R, <code>geom_density(bw = 0.3)</code> draws the middle curve in one step, but only from the shortest eruption to the longest.</p>
 </div>
@@ -713,7 +718,7 @@ Figure&nbsp;9: Magnitudes of 1000 earthquakes near Fiji, in bins 0.25 wide.
 <p>Draw the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram">histogram</a> again, so that each bin holds the same number of the possible values.</p>
 </div>
 </section><section class="slide level2"><div class="proof solution">
-<p><span class="proof-title"><em>Solution</em>. </span>The recorded magnitudes are 0.1 apart, so a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bin</a> 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4). We chose a width of 0.2 for <a href="#/fig-quake-bins-even" class="quarto-xref">Figure&nbsp;10</a>, because it is twice the step: each bin then holds two recorded magnitudes. The first bin starts halfway between two possible values, so no recorded magnitude falls on the edge of a bin.</p>
+<p><span class="proof-title"><em>Solution</em>. </span>R’s <code>quakes</code> data give each earthquake’s magnitude to one decimal place. Two neighboring magnitudes are therefore 0.1 apart, so a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin">bin</a> 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4). We chose a width of 0.2 for <a href="#/fig-quake-bins-even" class="quarto-xref">Figure&nbsp;10</a>, because it is twice the step: each bin then holds two recorded magnitudes. The first bin starts halfway between two possible values, so no recorded magnitude falls on the edge of a bin.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>quake_plot <span class="sc">+</span></span>
 <span id="cb10-2"><a aria-label="2"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="fl">0.2</span>, <span class="at">boundary =</span> <span class="fl">3.95</span>, <span class="at">color =</span> <span class="st">"white"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

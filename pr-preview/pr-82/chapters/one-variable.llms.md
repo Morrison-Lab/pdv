@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:13:06 (PST)
+Last modified: 2026-12-29 03:24:50 (PST)
 
 # 1 Match the plot to the variable
 
@@ -22,7 +22,7 @@ Last modified: 2026-12-29 03:13:06 (PST)
 - **[Continuous variable](https://morrison-lab.github.io/sds/data.html#def-continuous-var):** draw a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) or a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot).
 - **Continuous variable in several groups:** draw one histogram or density plot for each group, or a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each group when there are too many groups for separate plots.
 
-Each plot of a continuous variable leaves something out, and a setting that you choose decides what. Try more than one setting before you trust the shape you see.
+Each plot of a continuous variable leaves something out. A setting that you choose decides what it leaves out. Try more than one setting before you trust the shape you see.
 
 # 2 Compare several bin widths
 
@@ -32,7 +32,7 @@ A [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#de
 >
 > **Example 1 (Eruptions of a geyser in wide and narrow bins)**  
 >
-> The data in `data/faithful.csv` give the length, in minutes, of 272 eruptions of the Old Faithful geyser. They are R’s [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html), a version of the data in Azzalini and Bowman ([1990](#ref-azzalini1990)). [Figure 1](#fig-eruption-bins) and [Figure 2](#fig-eruption-bins-python) show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of two widths: 2 minutes and 0.25 minutes. We chose 2 minutes because it is a round number. We chose 0.25 minutes because it is much shorter than most eruptions.
+> `data/faithful.csv` gives the length, in minutes, of 272 eruptions of the Old Faithful geyser. It holds R’s [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html), a version of the data in Azzalini and Bowman ([1990](#ref-azzalini1990)). [Figure 1](#fig-eruption-bins) and [Figure 2](#fig-eruption-bins-python) show the lengths in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of two widths: 2 minutes and 0.25 minutes. We chose 2 minutes because it is a round number. We chose 0.25 minutes because it is much shorter than most eruptions.
 >
 > ## R
 >
@@ -80,7 +80,7 @@ A [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#de
 > eruptions = pd.read_csv("data/faithful.csv")["eruptions"]
 >
 > fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
-> for ax, width in zip(axes, [2, 0.25]):
+> for ax, width in zip(axes, [2, 0.25], strict=True):
 >     edges = np.arange(0, 6 + width, width)
 >     bars = ax.hist(eruptions, bins=edges, edgecolor="white")
 >     label = ax.set_xlabel("Eruption length (minutes)")
@@ -105,7 +105,7 @@ Measurements are often rounded, for example to a whole number or to an even one.
 >
 > **Example 2 (Blood pressures recorded as even numbers)**  
 >
-> The Western Collaborative Group Study measured the systolic blood pressure of 3154 men, in millimeters of mercury (mmHg) ([Rosenman et al. 1975](#ref-rosenman1975coronary)). In `data/wcgs.csv`, all but 8 of the values of `sbp` are even numbers. [Figure 3](#fig-pressure-bins) and [Figure 4](#fig-pressure-bins-python) show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 5 mmHg wide and in bins 10 mmHg wide. Only the second width is a multiple of the step of 2 mmHg. We chose these two widths because both are round numbers.
+> `data/wcgs.csv` gives the systolic blood pressure (`sbp`) of 3154 men, in millimeters of mercury (mmHg), from the Western Collaborative Group Study ([Rosenman et al. 1975](#ref-rosenman1975coronary)). All but 8 of the pressures are even numbers. [Figure 3](#fig-pressure-bins) and [Figure 4](#fig-pressure-bins-python) show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 5 mmHg wide and in bins 10 mmHg wide. Only the second width is a multiple of the step of 2 mmHg. We chose these two widths because both are round numbers.
 >
 > ## R
 >
@@ -141,10 +141,11 @@ Measurements are often rounded, for example to a whole number or to an even one.
 > Show R code
 >
 > ``` python
+> # `np`, `pd` and `plt` come from the first example
 > pressures = pd.read_csv("data/wcgs.csv")["sbp"]
 >
 > fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
-> for ax, width in zip(axes, [5, 10]):
+> for ax, width in zip(axes, [5, 10], strict=True):
 >     edges = np.arange(0, 240 + width, width)
 >     bars = ax.hist(pressures, bins=edges)
 >     label = ax.set_xlabel("Systolic blood pressure (mmHg)")
@@ -166,13 +167,14 @@ A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def
 >
 > **Example 3 (A box plot that covers a gap)**  
 >
-> A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) of the same 272 eruptions hides the two groups that [the histograms](#exm-eruption-bins) show.
+> The [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram) in [an earlier example](#exm-eruption-bins) show two groups among 272 eruptions of the Old Faithful geyser, whose lengths are in `data/faithful.csv`. A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) of these lengths hides the two groups.
 >
 > ## R
 >
 > Show R code
 >
 > ``` downlit
+> # `eruptions` was read in the first example
 > eruptions |>
 >   ggplot(aes(x = eruptions, y = "")) +
 >   geom_boxplot() +
@@ -190,6 +192,7 @@ A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def
 > Show R code
 >
 > ``` python
+> # `eruptions` and `plt` come from the first example
 > fig, ax = plt.subplots(figsize=(5, 2), layout="constrained")
 > box = ax.boxplot(eruptions, orientation="horizontal", widths=0.5)
 > limits = ax.set_xlim(left=0)
@@ -206,7 +209,7 @@ A [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def
 
 # 5 Vary the bandwidth of a density plot
 
-The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) works as the width of a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) does in a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram): a narrow bandwidth shows noise, and a wide one hides the shape.
+The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-density-plot) has the same effect as the width of a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) in a [histogram](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram). A narrow bandwidth shows noise, and a wide one hides the shape.
 
 > **NOTE:**
 >
@@ -216,13 +219,14 @@ The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.
 
 > **NOTE:**
 >
-> **Example 4 (Eruption lengths under three bandwidths)** [Figure 7](#fig-eruption-bandwidth) and [Figure 8](#fig-eruption-bandwidth-python) estimate the density of the same 272 eruption lengths three times, with a different [bandwidth](#def-bandwidth) each time.
+> **Example 4 (Eruption lengths under three bandwidths)** [An earlier example](#exm-eruption-bins) read the lengths of 272 eruptions of the Old Faithful geyser from `data/faithful.csv`. [Figure 7](#fig-eruption-bandwidth) and [Figure 8](#fig-eruption-bandwidth-python) estimate the density of these lengths three times, with a different [bandwidth](#def-bandwidth) each time.
 >
 > ## R
 >
 > Show R code
 >
 > ``` downlit
+> # `eruptions` was read in the first example
 > bandwidths <- c(0.05, 0.3, 1)
 > lengths <- seq(0, 8, by = 0.01)
 > observed <- eruptions$eruptions
@@ -246,13 +250,14 @@ The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.
 > Show R code
 >
 > ``` python
+> # `eruptions`, `np` and `plt` come from the first example
 > from scipy.stats import norm
 >
 > lengths = np.arange(0, 8, 0.01)
 > fig, axes = plt.subplots(
 >     ncols=3, sharey=True, figsize=(7, 3), layout="constrained"
 > )
-> for ax, bandwidth in zip(axes, [0.05, 0.3, 1]):
+> for ax, bandwidth in zip(axes, [0.05, 0.3, 1], strict=True):
 >     parts = norm.pdf(lengths[:, None], loc=eruptions, scale=bandwidth)
 >     curve = parts.mean(axis=1)
 >     line = ax.plot(lengths, curve, color="black")
@@ -268,7 +273,7 @@ The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.
 >
 > - With a bandwidth of 0.05 minutes, the curve has many small peaks.
 > - With a bandwidth of 0.3 minutes, it shows the two groups.
-> - With a bandwidth of 1 minute, the two groups merge into one peak, and the curve gives some density to eruptions of less than 1 minute, though none of the 272 was that short.
+> - With a bandwidth of 1 minute, the two groups merge into one peak. The curve also gives some density to eruptions of less than 1 minute, though none of the 272 was that short.
 >
 > The code averages the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) densities itself. In R, `geom_density(bw = 0.3)` draws the middle curve in one step, but only from the shortest eruption to the longest.
 
@@ -299,7 +304,7 @@ The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.
 
 > **NOTE:**
 >
-> *Solution*. The recorded magnitudes are 0.1 apart, so a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4). We chose a width of 0.2 for [Figure 10](#fig-quake-bins-even), because it is twice the step: each bin then holds two recorded magnitudes. The first bin starts halfway between two possible values, so no recorded magnitude falls on the edge of a bin.
+> *Solution*. R’s `quakes` data give each earthquake’s magnitude to one decimal place. Two neighboring magnitudes are therefore 0.1 apart, so a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4). We chose a width of 0.2 for [Figure 10](#fig-quake-bins-even), because it is twice the step: each bin then holds two recorded magnitudes. The first bin starts halfway between two possible values, so no recorded magnitude falls on the edge of a bin.
 >
 > Show R code
 >
