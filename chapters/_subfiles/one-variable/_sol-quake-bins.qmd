@@ -1,0 +1,23 @@
+::: {.solution}
+
+The recorded magnitudes are 0.1 apart,
+so a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4).
+We chose a width of 0.2 for @fig-quake-bins-even,
+because it is twice the step:
+each bin then holds two recorded magnitudes.
+The first bin starts halfway between two possible values,
+so no recorded magnitude falls on the edge of a bin.
+
+```{r}
+#| label: fig-quake-bins-even
+#| fig-cap: "Magnitudes of 1000 earthquakes near Fiji, in bins 0.2 wide."
+#| fig-alt: >-
+#|   Histogram of the same magnitudes. The bars rise to one peak between about
+#|   4.4 and 4.8, and then fall steadily toward magnitude 6.5.
+#| fig-width: 5
+#| fig-height: 3
+quake_plot +
+  geom_histogram(binwidth = 0.2, boundary = 3.95, color = "white")
+```
+
+:::

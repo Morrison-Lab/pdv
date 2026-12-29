@@ -1,0 +1,87 @@
+::: {#exm-eruption-bins}
+
+## Eruptions of a geyser in wide and narrow bins
+
+<!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
+
+The data in `data/faithful.csv` give the length, in minutes, of 272 eruptions of the Old Faithful geyser.
+They are R's [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html),
+a version of the data in @azzalini1990.
+@fig-eruption-bins and @fig-eruption-bins-python show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of two widths:
+2 minutes and 0.25 minutes.
+We chose 2 minutes because it is a round number.
+We chose 0.25 minutes because it is much shorter than most eruptions.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| label: fig-eruption-bins
+#| fig-cap: "Lengths of 272 eruptions of Old Faithful."
+#| fig-subcap:
+#|   - "Bins 2 minutes wide"
+#|   - "Bins 0.25 minutes wide"
+#| fig-alt:
+#|   - >-
+#|     Histogram of eruption length with three bars that rise from left to
+#|     right, so the longest eruptions look like the usual ones.
+#|   - >-
+#|     Histogram of the same lengths with narrow bars. One group of bars peaks
+#|     near 2 minutes, a taller group peaks near 4.5 minutes, and almost no
+#|     eruptions last about 3 minutes.
+#| layout-ncol: 2
+#| fig-width: 3.5
+#| fig-height: 3.5
+library(ggplot2)
+eruptions <- readr::read_csv("data/faithful.csv", show_col_types = FALSE)
+
+eruption_plot <- eruptions |>
+  ggplot(aes(x = eruptions)) +
+  expand_limits(x = 0) +
+  labs(x = "Eruption length (minutes)", y = "Number of eruptions")
+
+eruption_plot +
+  geom_histogram(
+    binwidth = 2, boundary = 0, closed = "left", color = "white"
+  )
+
+eruption_plot +
+  geom_histogram(
+    binwidth = 0.25, boundary = 0, closed = "left", color = "white"
+  )
+```
+
+### Python
+
+```{python}
+#| label: fig-eruption-bins-python
+#| fig-cap: "Lengths of 272 eruptions of Old Faithful, in bins 2 minutes wide (left) and 0.25 minutes wide (right)."
+#| fig-alt: "Two histograms of eruption length side by side. The left one has three bars that rise from left to right. The right one has two groups of narrow bars, one near 2 minutes and a taller one near 4.5 minutes, with almost no eruptions near 3 minutes."
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+eruptions = pd.read_csv("data/faithful.csv")["eruptions"]
+
+fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
+for ax, width in zip(axes, [2, 0.25]):
+    edges = np.arange(0, 6 + width, width)
+    bars = ax.hist(eruptions, bins=edges, edgecolor="white")
+    label = ax.set_xlabel("Eruption length (minutes)")
+    label = ax.set_ylabel("Number of eruptions")
+plt.show()
+```
+
+:::
+
+- In the wide bins (@fig-eruption-bins-1, and the left panel of @fig-eruption-bins-python),
+  the bars rise from left to right,
+  as if longer eruptions were always more common.
+- In the narrow bins (@fig-eruption-bins-2, and the right panel of @fig-eruption-bins-python),
+  the eruptions form two groups,
+  short ones near 2 minutes and long ones near 4.5 minutes.
+
+The wide bin from 2 to 4 minutes covers the gap between the groups.
+
+:::
