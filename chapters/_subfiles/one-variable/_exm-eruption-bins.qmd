@@ -4,10 +4,10 @@
 
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
 
-The data in `data/faithful.csv` give the length, in minutes, of 272 eruptions of the Old Faithful geyser.
-They are R's [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html),
+`data/faithful.csv` gives the length, in minutes, of 272 eruptions of the Old Faithful geyser.
+It holds R's [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html),
 a version of the data in @azzalini1990.
-@fig-eruption-bins and @fig-eruption-bins-python show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of two widths:
+@fig-eruption-bins and @fig-eruption-bins-python show the lengths in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) of two widths:
 2 minutes and 0.25 minutes.
 We chose 2 minutes because it is a round number.
 We chose 0.25 minutes because it is much shorter than most eruptions.
@@ -65,7 +65,7 @@ import pandas as pd
 eruptions = pd.read_csv("data/faithful.csv")["eruptions"]
 
 fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
-for ax, width in zip(axes, [2, 0.25]):
+for ax, width in zip(axes, [2, 0.25], strict=True):
     edges = np.arange(0, 6 + width, width)
     bars = ax.hist(eruptions, bins=edges, edgecolor="white")
     label = ax.set_xlabel("Eruption length (minutes)")

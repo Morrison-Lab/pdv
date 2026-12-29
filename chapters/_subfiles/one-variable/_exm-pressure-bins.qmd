@@ -4,10 +4,10 @@
 
 <!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
 
-The Western Collaborative Group Study measured the systolic blood pressure of 3154 men,
-in millimeters of mercury (mmHg) [@rosenman1975coronary].
-In `data/wcgs.csv`,
-all but 8 of the values of `sbp` are even numbers.
+`data/wcgs.csv` gives the systolic blood pressure (`sbp`) of 3154 men,
+in millimeters of mercury (mmHg),
+from the Western Collaborative Group Study [@rosenman1975coronary].
+All but 8 of the pressures are even numbers.
 @fig-pressure-bins and @fig-pressure-bins-python show them in [bins](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 5 mmHg wide and in bins 10 mmHg wide.
 Only the second width is a multiple of the step of 2 mmHg.
 We chose these two widths because both are round numbers.
@@ -52,10 +52,11 @@ pressure_plot +
 #| label: fig-pressure-bins-python
 #| fig-cap: "Systolic blood pressures of 3154 men, in bins 5 mmHg wide (left) and 10 mmHg wide (right)."
 #| fig-alt: "Two histograms of systolic blood pressure side by side. In the left one the bars alternate between tall and short. In the right one they rise to one peak between 120 and 130 and then fall steadily."
+# `np`, `pd` and `plt` come from the first example
 pressures = pd.read_csv("data/wcgs.csv")["sbp"]
 
 fig, axes = plt.subplots(ncols=2, figsize=(7, 3.5), layout="constrained")
-for ax, width in zip(axes, [5, 10]):
+for ax, width in zip(axes, [5, 10], strict=True):
     edges = np.arange(0, 240 + width, width)
     bars = ax.hist(pressures, bins=edges)
     label = ax.set_xlabel("Systolic blood pressure (mmHg)")

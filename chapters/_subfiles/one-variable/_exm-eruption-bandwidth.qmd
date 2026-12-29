@@ -2,7 +2,8 @@
 
 ## Eruption lengths under three bandwidths
 
-@fig-eruption-bandwidth and @fig-eruption-bandwidth-python estimate the density of the same 272 eruption lengths three times,
+[An earlier example](#exm-eruption-bins) read the lengths of 272 eruptions of the Old Faithful geyser from `data/faithful.csv`.
+@fig-eruption-bandwidth and @fig-eruption-bandwidth-python estimate the density of these lengths three times,
 with a different [bandwidth](#def-bandwidth) each time.
 
 ::: {.panel-tabset}
@@ -19,6 +20,7 @@ with a different [bandwidth](#def-bandwidth) each time.
 #|   4 minutes.
 #| fig-width: 7
 #| fig-height: 3
+# `eruptions` was read in the first example
 bandwidths <- c(0.05, 0.3, 1)
 lengths <- seq(0, 8, by = 0.01)
 observed <- eruptions$eruptions
@@ -39,13 +41,14 @@ curves |>
 #| label: fig-eruption-bandwidth-python
 #| fig-cap: "Density of eruption length under three bandwidths, in minutes, drawn in Python."
 #| fig-alt: "Three density curves of eruption length, one panel for each bandwidth. With bandwidth 0.05 the curve has many narrow spikes. With 0.3 it has two smooth peaks, near 2 and 4.4 minutes. With 1 it has one broad peak near 4 minutes."
+# `eruptions`, `np` and `plt` come from the first example
 from scipy.stats import norm
 
 lengths = np.arange(0, 8, 0.01)
 fig, axes = plt.subplots(
     ncols=3, sharey=True, figsize=(7, 3), layout="constrained"
 )
-for ax, bandwidth in zip(axes, [0.05, 0.3, 1]):
+for ax, bandwidth in zip(axes, [0.05, 0.3, 1], strict=True):
     parts = norm.pdf(lengths[:, None], loc=eruptions, scale=bandwidth)
     curve = parts.mean(axis=1)
     line = ax.plot(lengths, curve, color="black")
@@ -62,8 +65,8 @@ plt.show()
 - With a bandwidth of 0.3 minutes,
   it shows the two groups.
 - With a bandwidth of 1 minute,
-  the two groups merge into one peak,
-  and the curve gives some density to eruptions of less than 1 minute,
+  the two groups merge into one peak.
+  The curve also gives some density to eruptions of less than 1 minute,
   though none of the 272 was that short.
 
 The code averages the [Gaussian](https://morrison-lab.github.io/pds/random-variables.html#def-normal) densities itself.

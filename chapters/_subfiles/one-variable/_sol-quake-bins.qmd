@@ -1,6 +1,7 @@
 ::: {.solution}
 
-The recorded magnitudes are 0.1 apart,
+R's `quakes` data give each earthquake's magnitude to one decimal place.
+Two neighboring magnitudes are therefore 0.1 apart,
 so a [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) 0.25 wide holds three of them (4.0, 4.1, 4.2) or two (4.3, 4.4).
 We chose a width of 0.2 for @fig-quake-bins-even,
 because it is twice the step:
