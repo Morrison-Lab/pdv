@@ -1,0 +1,6 @@
+- [Don't go 3D](https://clauswilke.com/dataviz/no-3d.html) [@wilke2019]:
+  the case against most 3D plots,
+  and the uses that remain, such as the relief of an island.
+- [Surfaces](https://ggplot2-book.org/statistical-summaries.html#sec-surface) [@wickham3e]:
+  contours, colored tiles, and bubble plots in ggplot2,
+  which draws no 3D surfaces.

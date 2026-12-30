@@ -1,0 +1,3 @@
+- [Choosing the right visualization software](https://clauswilke.com/dataviz/choosing-visualization-software.html) [@wilke2019]:
+  what a tool should do while you explore data,
+  and what it should do for the figure you publish.

@@ -1,0 +1,9 @@
+- [Color scales](https://clauswilke.com/dataviz/color-basics.html) [@wilke2019]:
+  colors that tell groups apart, show a value, or highlight one group.
+- [Common pitfalls of color use](https://clauswilke.com/dataviz/color-pitfalls.html) [@wilke2019]:
+  too many colors, rainbow scales,
+  and colors that some readers cannot tell apart.
+- [Redundant coding](https://clauswilke.com/dataviz/redundant-coding.html) [@wilke2019]:
+  a point's shape that repeats what its color says.
+- [Colour scales and legends](https://ggplot2-book.org/scales-colour.html) [@wickham3e]: <!-- check-avoided-words: allow: the chapter's own title -->
+  how to set the colors of a plot in ggplot2.

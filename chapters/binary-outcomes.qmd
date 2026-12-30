@@ -42,6 +42,10 @@ Two plots avoid this: a rug and a pair of histograms.
 
 {{< include _subfiles/binary-outcomes/_sol-chd-by-age.qmd >}}
 
+## Further reading {.unnumbered}
+
+{{< include _subfiles/binary-outcomes/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -79,3 +79,12 @@ The plane cuts the surface along the contour line.
 {{< slidebreak >}}
 
 {{< include _subfiles/surfaces/_sol-volcano-slice.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include _subfiles/surfaces/_read-books.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

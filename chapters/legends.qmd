@@ -158,6 +158,10 @@ say why in a comment next to the code that places the legend.
 
 {{< include _subfiles/legends/_sol-chick-diets.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/legends/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

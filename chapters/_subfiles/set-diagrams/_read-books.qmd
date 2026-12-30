@@ -1,0 +1,2 @@
+- [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html) [@wilke2019]:
+  how to order, label, and align the panels of one figure.

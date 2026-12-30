@@ -1,0 +1,9 @@
+- [Histograms and density plots](https://clauswilke.com/dataviz/histograms-density-plots.html) [@wilke2019]:
+  the ages of the *Titanic*'s passengers,
+  drawn with four [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) widths and four settings of a density plot.
+- [Empirical cumulative distribution functions and q-q plots](https://clauswilke.com/dataviz/ecdf-qq.html) [@wilke2019]:
+  two plots that need neither a bin width nor a [bandwidth](#def-bandwidth).
+- [Visualizing many distributions at once](https://clauswilke.com/dataviz/boxplots-violins.html) [@wilke2019]:
+  [box plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot), violin plots, and ridgeline plots for many groups.
+- [Displaying distributions](https://ggplot2-book.org/statistical-summaries.html#sec-distributions) [@wickham3e]:
+  the ggplot2 functions that draw a distribution.

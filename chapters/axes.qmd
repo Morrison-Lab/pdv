@@ -215,6 +215,10 @@ rather than cutting the axis.
 
 {{< include _subfiles/axes/_sol-chick-weights.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/axes/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

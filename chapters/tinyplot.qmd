@@ -150,6 +150,10 @@ Either way, choose colors that pass the tests on the
 
 {{< include _subfiles/tinyplot/_sol-island-facets.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/tinyplot/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

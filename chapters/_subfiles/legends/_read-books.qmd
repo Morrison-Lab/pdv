@@ -1,0 +1,5 @@
+- [Redundant coding](https://clauswilke.com/dataviz/redundant-coding.html) [@wilke2019]:
+  legend entries in the order that the data appear,
+  and labels on the lines themselves in place of a legend.
+- [Legend position](https://ggplot2-book.org/scales-colour.html#sec-legend-layout) [@wickham3e]:
+  how to move a legend in ggplot2.
