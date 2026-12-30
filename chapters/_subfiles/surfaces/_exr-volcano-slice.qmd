@@ -1,0 +1,32 @@
+::: {#exr-volcano-slice}
+
+## The ground above 160 meters
+
+@fig-volcano-line draws one contour line of the volcano in @exm-volcano,
+the line at 160 meters.
+It has two pieces.
+
+<!-- no-3d: the exercise asks for the surface plot -->
+
+```{r}
+#| label: fig-volcano-line
+#| fig-cap: "The points of Maunga Whau at a height of 160 meters."
+#| fig-alt: >-
+#|   Two closed curves, a small one inside a large one, with no sign of which
+#|   side of each curve is higher.
+#| fig-width: 5
+#| fig-height: 4
+line_plot <- ggplot(ground, aes(x = north, y = west, z = height)) +
+  geom_contour(
+    breaks = 160, # check-unexplained-choices: allow
+    color = "black"
+  ) +
+  coord_equal() +
+  labs(x = "Distance north (m)", y = "Distance west (m)")
+
+line_plot
+```
+
+Draw a surface plot that shows which ground is higher than 160 meters.
+
+:::
