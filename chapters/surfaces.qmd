@@ -43,7 +43,8 @@ Each view gives what the other lacks.
 Put a surface plot beside every contour plot,
 as two panels of one figure.
 The rule runs one way:
-a surface plot can stand alone when no reader needs exact heights.
+a surface plot can stand alone
+when no reader needs exact heights.
 [*Principles of Scientific Writing* states this rule](https://morrison-lab.github.io/psw/chapters/figures-and-tables.html#sec-3d-graphs).
 
 {{< slidebreak >}}
@@ -54,7 +55,8 @@ a surface plot can stand alone when no reader needs exact heights.
 
 - **Colors:** give a height the same color in both panels.
 - **Axes:** label all three.
-- **Box:** when the three axes share a unit, as in @exm-volcano, scale them equally,
+- **Box:** when the three axes share a unit, as in @exm-volcano,
+  scale them equally,
   so that the slopes look as steep as they are.
   Otherwise make the three sides of the box the same length.
   In plotly, set `aspectmode` to `"data"` or to `"cube"`.
@@ -65,10 +67,10 @@ a surface plot can stand alone when no reader needs exact heights.
 
 A plot of one contour line hides even more than a full contour plot:
 it does not say which side of the line is higher.
-A classifier's decision boundary is such a line.
+A classifier's [decision boundary](https://morrison-lab.github.io/lds/chapters/classification-problems.html#def-decision-boundary) is such a line.
 Beside it, draw the surface,
 with a horizontal plane at the line's height.
-The contour line is where the plane cuts the surface.
+The plane cuts the surface along the contour line.
 
 {{< slidebreak >}}
 
