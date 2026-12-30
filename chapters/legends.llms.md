@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Put the legend below the figure
 
@@ -137,8 +137,17 @@ For any other exception, say why in a comment next to the code that places the l
 >
 > Figure 3: Mean chick weight by age on four diets, with a label on each line.
 
+# Further reading
+
+- [Redundant coding](https://clauswilke.com/dataviz/redundant-coding.html) ([Wilke 2019](#ref-wilke2019)): legend entries in the order that the data appear, and labels on the lines themselves in place of a legend.
+- [Legend position](https://ggplot2-book.org/scales-colour.html#sec-legend-layout) ([Wickham et al., n.d.](#ref-wickham3e)): how to move a legend in ggplot2.
+
 # References
 
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus *Pygoscelis*).” *PLoS ONE* 9 (3): e90081. <https://doi.org/10.1371/journal.pone.0090081>.
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

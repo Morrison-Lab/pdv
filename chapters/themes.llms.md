@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Separate the theme from the data
 
@@ -165,6 +165,11 @@ Two choices fit a news graphic but not a figure in notes or a paper:
 >
 > Figure 4: Body mass against flipper length by species, with the legend below.
 
+# Further reading
+
+- [Balance the data and the context](https://clauswilke.com/dataviz/balance-data-context.html) ([Wilke 2019](#ref-wilke2019)): how much grid, frame, and background a figure needs.
+- [Themes](https://ggplot2-book.org/themes.html) ([Wickham et al., n.d.](#ref-wickham3e)): each part of a ggplot2 figure that a theme sets.
+
 # References
 
 Arnold, Jeffrey B. 2026. *Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’*. <https://doi.org/10.32614/CRAN.package.ggthemes>.
@@ -174,5 +179,9 @@ Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological
 Stylianou, Nassos, Clara Guibourg, Will Dahlgreen, Robert Cuffe, Tom Calver, and Ransome Mpini. 2019. *Bbplot: Making Ggplot Graphics in BBC News Style*. <https://github.com/bbc/bbplot>.
 
 Wickham, Hadley. 2016. *Ggplot2: Elegant Graphics for Data Analysis*. Springer-Verlag New York. <https://doi.org/10.1007/978-3-319-24277-4>.
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

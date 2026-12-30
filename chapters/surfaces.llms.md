@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Put the surface beside its contour plot
 
@@ -243,5 +243,16 @@ A plot of one contour line hides even more than a full contour plot: it does not
 >
 > - The large piece runs along the outer slope of the volcano.
 > - The small piece runs along the inner slope, down to the crater floor.
+
+# Further reading
+
+- [Don’t go 3D](https://clauswilke.com/dataviz/no-3d.html) ([Wilke 2019](#ref-wilke2019)): the case against most 3D plots, and the uses that remain, such as the relief of an island.
+- [Surfaces](https://ggplot2-book.org/statistical-summaries.html#sec-surface) ([Wickham et al., n.d.](#ref-wickham3e)): contours, colored tiles, and bubble plots in ggplot2, which draws no 3D surfaces.
+
+# References
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

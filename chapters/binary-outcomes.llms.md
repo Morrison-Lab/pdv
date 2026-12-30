@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 ## 0.1 Why a scatterplot fails
 
@@ -210,8 +210,15 @@ fitted_bmi = intercept + slope * wcgs["bmi"]
 >
 > The proportion rises with age. It is 5% for the men aged 39 to 44, and 14% for the men aged 55 to 59. The highest dot is one of the smallest, so it says less about its age than a large dot does.
 
+## Further reading
+
+- [Handling overlapping points](https://clauswilke.com/dataviz/overlapping-points.html) ([Wilke 2019](#ref-wilke2019)): partly transparent points, jittered points, and two-dimensional [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram), for data where many points share a position.
+- [Histograms and density plots](https://clauswilke.com/dataviz/histograms-density-plots.html) ([Wilke 2019](#ref-wilke2019)): why two histograms are hard to read when one is stacked on the other or drawn over it.
+
 # References
 
 Rosenman, Ray H, Richard J Brand, C David Jenkins, Meyer Friedman, Reuben Straus, and Moses Wurm. 1975. “Coronary Heart Disease in the Western Collaborative Group Study: Final Follow-up Experience of 8 1/2 Years.” *JAMA* 233 (8): 872–77. <https://doi.org/10.1001/jama.1975.03260080034016>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

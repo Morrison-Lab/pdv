@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Extend base R graphics with tinyplot
 
@@ -126,6 +126,10 @@ Use `tinyplot` where a script should not depend on ggplot2, or where it already 
 >
 > The panels show what the single plotting area hides: Adelie penguins live on all three islands, and each of the other two species lives on one.
 
+# Further reading
+
+- [Choosing the right visualization software](https://clauswilke.com/dataviz/choosing-visualization-software.html) ([Wilke 2019](#ref-wilke2019)): what a tool should do while you explore data, and what it should do for the figure you publish.
+
 # References
 
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus *Pygoscelis*).” *PLoS ONE* 9 (3): e90081. <https://doi.org/10.1371/journal.pone.0090081>.
@@ -133,5 +137,7 @@ Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological
 McDermott, Grant, Vincent Arel-Bundock, and Achim Zeileis. 2026. *tinyplot: Lightweight Extension of the Base r Graphics System*. <https://doi.org/10.32614/CRAN.package.tinyplot>.
 
 Okabe, Masataka, and Kei Ito. 2008. *Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People*. <https://jfly.uni-koeln.de/color/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

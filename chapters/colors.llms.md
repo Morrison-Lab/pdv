@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Test a palette by simulation
 
@@ -146,10 +146,21 @@ The `rcartocolor` package’s `Safe` palette gives up to 12 colors, so it is the
 >
 > Figure 2: Trunk circumference by age for five orange trees, in Okabe-Ito colors with a line type for each tree.
 
+# Further reading
+
+- [Color scales](https://clauswilke.com/dataviz/color-basics.html) ([Wilke 2019](#ref-wilke2019)): colors that tell groups apart, show a value, or highlight one group.
+- [Common pitfalls of color use](https://clauswilke.com/dataviz/color-pitfalls.html) ([Wilke 2019](#ref-wilke2019)): too many colors, rainbow scales, and colors that some readers cannot tell apart.
+- [Redundant coding](https://clauswilke.com/dataviz/redundant-coding.html) ([Wilke 2019](#ref-wilke2019)): a point’s shape that repeats what its color says.
+- [Colour scales and legends](https://ggplot2-book.org/scales-colour.html) ([Wickham et al., n.d.](#ref-wickham3e)): how to set the colors of a plot in ggplot2.
+
 # References
 
 Nowosad, Jakub. 2025. *Colorblindcheck: Check Color Palettes for Problems with Color Vision Deficiency*. <https://CRAN.R-project.org/package=colorblindcheck>.
 
 Okabe, Masataka, and Kei Ito. 2008. *Color Universal Design (CUD): How to Make Figures and Presentations That Are Friendly to Colorblind People*. <https://jfly.uni-koeln.de/color/>.
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

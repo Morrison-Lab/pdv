@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Match the plot to the variable
 
@@ -317,10 +317,21 @@ The [bandwidth](#def-bandwidth) of a [density plot](https://morrison-lab.github.
 >
 > Figure 10: Magnitudes of 1000 earthquakes near Fiji, in bins 0.2 wide.
 
+# Further reading
+
+- [Histograms and density plots](https://clauswilke.com/dataviz/histograms-density-plots.html) ([Wilke 2019](#ref-wilke2019)): the ages of the *Titanic*’s passengers, drawn with four [bin](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-bin) widths and four settings of a density plot.
+- [Empirical cumulative distribution functions and q-q plots](https://clauswilke.com/dataviz/ecdf-qq.html) ([Wilke 2019](#ref-wilke2019)): two plots that need neither a bin width nor a [bandwidth](#def-bandwidth).
+- [Visualizing many distributions at once](https://clauswilke.com/dataviz/boxplots-violins.html) ([Wilke 2019](#ref-wilke2019)): [box plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot), violin plots, and ridgeline plots for many groups.
+- [Displaying distributions](https://ggplot2-book.org/statistical-summaries.html#sec-distributions) ([Wickham et al., n.d.](#ref-wickham3e)): the ggplot2 functions that draw a distribution.
+
 # References
 
 Azzalini, Adelchi, and Adrian W. Bowman. 1990. “A Look at Some Data on the Old Faithful Geyser.” *Journal of the Royal Statistical Society Series C: Applied Statistics* 39 (3): 357–65. <https://doi.org/10.2307/2347385>.
 
 Rosenman, Ray H, Richard J Brand, C David Jenkins, Meyer Friedman, Reuben Straus, and Moses Wurm. 1975. “Coronary Heart Disease in the Western Collaborative Group Study: Final Follow-up Experience of 8 1/2 Years.” *JAMA* 233 (8): 872–77. <https://doi.org/10.1001/jama.1975.03260080034016>.
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

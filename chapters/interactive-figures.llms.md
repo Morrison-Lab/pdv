@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 ## 1 Keep the axes fixed under a slider
 
@@ -290,5 +290,14 @@ In plotly, give each trace a `name` and set `showlegend: true` in the layout: cl
 >   marks: [Plot.line(dnCurve, {x: "x", y: "density", stroke: "#0072B2", strokeWidth: 3, clip: true})]
 > })
 > ```
+
+## Further reading
+
+- [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html) ([Wilke 2019](#ref-wilke2019)): why the panels of a figure should share their axis ranges, as the settings of a slider should.
+- [Don’t go 3D](https://clauswilke.com/dataviz/no-3d.html) ([Wilke 2019](#ref-wilke2019)): why a 3D plot that the reader can rotate avoids a problem of a printed one.
+
+## References
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

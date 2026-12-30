@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Give each panel its own subfigure
 
@@ -164,5 +164,13 @@ Avoid these two ways of showing overlap:
 > Figure 3: The complement of $B$, then its intersection with $A$.
 >
 > The shaded region in [Figure 3 (b)](#fig-difference-operand-2) is the part of the shaded region in [Figure 3 (a)](#fig-difference-operand-1) that lies inside circle $A$.
+
+# Further reading
+
+- [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html) ([Wilke 2019](#ref-wilke2019)): how to order, label, and align the panels of one figure.
+
+# References
+
+Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
 Back to top

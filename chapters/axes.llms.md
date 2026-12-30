@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:21:35 (PST)
+Last modified: 2026-12-30 14:10:39 (PST)
 
 # 1 Include 0 for every ratio variable
 
@@ -160,7 +160,14 @@ Both rules hold in every format. A slide or a phone screen leaves less room, so 
 >
 > The mean weight is 329 g on sunflower and 160 g on horsebean, so the ratio is 2.1. In [Figure 4](#fig-chick-weights-zero), the sunflower point is about twice as far from 0 as the horsebean point, which shows that ratio. In [Figure 3](#fig-chick-weights-fitted), the horsebean point sits at the left edge, and the picture suggests a much larger ratio.
 
+# Further reading
+
+- [The principle of proportional ink](https://clauswilke.com/dataviz/proportional-ink.html) ([Wilke 2019](#ref-wilke2019)): why a bar or a shaded area must start at 0.
+- [Numeric position scales](https://ggplot2-book.org/scales-position.html#sec-numeric-position-scales) ([Wickham et al., n.d.](#ref-wickham3e)): how to set the limits of an axis in ggplot2, and how to zoom in without dropping data.
+
 # References
+
+Wickham, Hadley, Danielle Navarro, and Thomas Lin Pedersen. n.d. *Ggplot2: Elegant Graphics for Data Analysis (3e)*. Online work in progress for the third edition of the book published by Springer. <https://ggplot2-book.org/>.
 
 Wilke, Claus O. 2019. *Fundamentals of Data Visualization*. Online edition of the book published by O’Reilly Media. <https://clauswilke.com/dataviz/>.
 
