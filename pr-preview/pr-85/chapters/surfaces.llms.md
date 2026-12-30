@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 17:52:57 (PST)
+Last modified: 2026-12-29 18:08:58 (PST)
 
 # 1 Put the surface beside its contour plot
 
@@ -71,9 +71,10 @@ Each view gives what the other lacks. Put a surface plot beside every contour pl
 >   plotly::layout(scene = list(
 >     xaxis = list(title = list(text = "North (m)"), nticks = 5),
 >     yaxis = list(title = list(text = "West (m)"), nticks = 4),
->     zaxis = list(title = list(text = "Height (m)"), nticks = 3),
+>     # one tick: at this size, the labels of two would overlap
+>     zaxis = list(title = list(text = "Height (m)"), tickvals = list(150)),
 >     aspectmode = "data",
->     camera = list(eye = list(x = 3.8, y = -4.7, z = 3.9))
+>     camera = list(eye = list(x = 4.9, y = -6.1, z = 5.0))
 >   ), margin = list(l = 0, r = 0, t = 0, b = 0))
 > ```
 >
@@ -83,7 +84,7 @@ Each view gives what the other lacks. Put a surface plot beside every contour pl
 >
 > ## Python
 >
-> Show R code
+> Show Python code
 >
 > ``` python
 > import html
@@ -116,7 +117,13 @@ Each view gives what the other lacks. Put a surface plot beside every contour pl
 > )
 > solid = go.Surface(x=north, y=west, z=height.T, **colors)
 >
-> fig = make_subplots(cols=2, specs=[[{"type": "xy"}, {"type": "scene"}]])
+> fig = make_subplots(
+>     cols=2,
+>     specs=[[{"type": "xy"}, {"type": "scene"}]],
+>     # the surface needs more room, for its axis titles
+>     column_widths=[0.45, 0.55],
+>     horizontal_spacing=0.05,
+> )
 > fig = fig.add_trace(flat, row=1, col=1)
 > fig = fig.add_trace(solid, row=1, col=2)
 > fig = fig.update_xaxes(title="Distance north (m)")
@@ -129,9 +136,10 @@ Each view gives what the other lacks. Put a surface plot beside every contour pl
 >     zaxis_title="Height (m)",
 >     xaxis_nticks=5,
 >     yaxis_nticks=4,
->     zaxis_nticks=3,
+>     # one tick: at this size, the labels of two would overlap
+>     zaxis_tickvals=[150],
 >     aspectmode="data",
->     camera_eye={"x": 4.5, "y": -5.6, "z": 4.6},
+>     camera_eye={"x": 5.7, "y": -7.1, "z": 5.8},
 > )
 > fig = fig.update_layout(
 >     # a hidden tab has no width for plotly to fill, so set one
