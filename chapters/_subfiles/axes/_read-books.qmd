@@ -1,0 +1,5 @@
+- [The principle of proportional ink](https://clauswilke.com/dataviz/proportional-ink.html) [@wilke2019]:
+  why a bar or a shaded area must start at 0.
+- [Numeric position scales](https://ggplot2-book.org/scales-position.html#sec-numeric-position-scales) [@wickham3e]:
+  how to set the limits of an axis in ggplot2,
+  and how to zoom in without dropping data.

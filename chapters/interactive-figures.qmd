@@ -421,3 +421,12 @@ Plot.plot({
 :::
 
 :::
+
+## Further reading {.unnumbered}
+
+{{< include _subfiles/interactive-figures/_read-books.qmd >}}
+
+## References {.unnumbered}
+
+::: {#refs}
+:::

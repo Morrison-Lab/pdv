@@ -1,0 +1,6 @@
+- [Multi-panel figures](https://clauswilke.com/dataviz/multi-panel-figures.html) [@wilke2019]:
+  why the panels of a figure should share their axis ranges,
+  as the settings of a slider should.
+- [Don't go 3D](https://clauswilke.com/dataviz/no-3d.html) [@wilke2019]:
+  why a 3D plot that the reader can rotate
+  avoids a problem of a printed one.

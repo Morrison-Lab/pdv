@@ -201,3 +201,12 @@ Avoid these two ways of showing overlap:
 {{< slidebreak >}}
 
 {{< include _subfiles/set-diagrams/_sol-difference-panels.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include _subfiles/set-diagrams/_read-books.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

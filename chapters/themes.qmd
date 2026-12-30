@@ -211,6 +211,10 @@ Two choices fit a news graphic but not a figure in notes or a paper:
 
 {{< include _subfiles/themes/_sol-theme-order.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/themes/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

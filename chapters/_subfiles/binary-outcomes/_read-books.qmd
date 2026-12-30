@@ -1,0 +1,6 @@
+- [Handling overlapping points](https://clauswilke.com/dataviz/overlapping-points.html) [@wilke2019]:
+  partly transparent points, jittered points, and two-dimensional [histograms](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-histogram),
+  for data where many points share a position.
+- [Histograms and density plots](https://clauswilke.com/dataviz/histograms-density-plots.html) [@wilke2019]:
+  why two histograms are hard to read
+  when one is stacked on the other or drawn over it.

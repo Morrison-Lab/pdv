@@ -120,6 +120,10 @@ The [`fxtas` package](https://ucdavis.github.io/fxtas/) uses it for its biomarke
 
 {{< include _subfiles/colors/_sol-orange-trees.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/colors/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

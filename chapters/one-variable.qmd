@@ -102,6 +102,10 @@ and a wide one hides the shape.
 
 {{< include _subfiles/one-variable/_sol-quake-bins.qmd >}}
 
+# Further reading {.unnumbered}
+
+{{< include _subfiles/one-variable/_read-books.qmd >}}
+
 # References {.unnumbered}
 
 ::: {#refs}

@@ -1,0 +1,4 @@
+- [Balance the data and the context](https://clauswilke.com/dataviz/balance-data-context.html) [@wilke2019]:
+  how much grid, frame, and background a figure needs.
+- [Themes](https://ggplot2-book.org/themes.html) [@wickham3e]:
+  each part of a ggplot2 figure that a theme sets.
