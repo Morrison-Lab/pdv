@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 17:45:54 (PST)
+Last modified: 2026-12-29 17:52:57 (PST)
 
 # 1 Put the surface beside its contour plot
 
@@ -172,7 +172,7 @@ Each view gives what the other lacks. Put a surface plot beside every contour pl
 
 # 3 Show one contour line as a slice
 
-A plot of one contour line hides even more than a full contour plot: it does not say which side of the line is higher. A classifier’s decision boundary is such a line. Beside it, draw the surface, with a horizontal plane at the line’s height. The contour line is where the plane cuts the surface.
+A plot of one contour line hides even more than a full contour plot: it does not say which side of the line is higher. A classifier’s [decision boundary](https://morrison-lab.github.io/lds/chapters/classification-problems.html#def-decision-boundary) is such a line. Beside it, draw the surface, with a horizontal plane at the line’s height. The plane cuts the surface along the contour line.
 
 > **NOTE:**
 >
