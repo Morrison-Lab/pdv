@@ -33,6 +33,7 @@ The code runs when the site is built, so every figure comes from the data shown.
 - [Plotting One Variable](chapters/one-variable.qmd): <!-- check-title-references: allow --> how a plot's settings change the shape that a reader sees.
 - [Plotting a Binary Outcome](chapters/binary-outcomes.qmd): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.qmd): how far apart a palette's closest two colors are under simulated color vision deficiency.
+- [Contour Plots and Surfaces](chapters/surfaces.qmd): <!-- check-title-references: allow --> draw the surface beside its contour plot, so that a reader sees which side of a line is higher. <!-- no-figure: the page holds the figures -->
 - [Placing Legends](chapters/legends.qmd): put a figure's legend below it, so the figure keeps its width on a phone.
 - [Setting Axis Limits](chapters/axes.qmd): <!-- check-title-references: allow --> include 0 for every [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), and let an unbounded curve leave the panel.
 

@@ -1,0 +1,81 @@
+---
+title: "Contour Plots and Surfaces" # <!-- no-figure: a page title -->
+format:
+  html: default
+  revealjs:
+    output-file: surfaces-slides.html
+  pdf:
+    output-file: surfaces-handout.pdf
+  docx:
+    output-file: surfaces.docx
+resources:
+  - data/volcano.csv
+---
+
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+```{r}
+#| include: false
+library(reticulate)
+python_packages <- c("numpy", "matplotlib>=3.10", "plotly")
+py_require(python_packages)
+```
+
+# Put the surface beside its contour plot
+
+A [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of two variables is a surface:
+the two variables give a position,
+and the function gives a height there.
+
+- A contour plot draws the surface from above,
+  as [contour lines](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-contour-line).
+  A reader can read a height off each line,
+  but must work out the shape between the lines.
+- A surface plot draws the surface in three dimensions.
+  A reader sees peaks and pits at once,
+  but cannot read exact heights off it.
+
+{{< slidebreak >}}
+
+Each view gives what the other lacks.
+Put a surface plot beside every contour plot,
+as two panels of one figure.
+The rule runs one way:
+a surface plot can stand alone
+when no reader needs exact heights.
+[*Principles of Scientific Writing* states this rule](https://morrison-lab.github.io/psw/chapters/figures-and-tables.html#sec-3d-graphs).
+
+{{< slidebreak >}}
+
+{{< include _subfiles/surfaces/_exm-volcano.qmd >}}
+
+# Set up the surface plot
+
+- **Colors:** give a height the same color in both panels.
+- **Axes:** label all three.
+- **Box:** when the three axes share a unit, as in @exm-volcano,
+  scale them equally,
+  so that the slopes look as steep as they are.
+  Otherwise make the three sides of the box the same length.
+  In plotly, set `aspectmode` to `"data"` or to `"cube"`.
+- **View:** choose an angle that does not hide the feature you discuss.
+  On a web page, [let the reader turn the surface](interactive-figures.qmd#let-the-reader-turn-a-3d-figure-by-dragging).
+
+# Show one contour line as a slice
+
+A plot of one contour line hides even more than a full contour plot:
+it does not say which side of the line is higher.
+A classifier's [decision boundary](https://morrison-lab.github.io/lds/chapters/classification-problems.html#def-decision-boundary) is such a line.
+Beside it, draw the surface,
+with a horizontal plane at the line's height.
+The plane cuts the surface along the contour line.
+
+{{< slidebreak >}}
+
+{{< include _subfiles/surfaces/_exr-volcano-slice.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/surfaces/_sol-volcano-slice.qmd >}}

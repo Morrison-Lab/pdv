@@ -1,0 +1,77 @@
+::: {.solution}
+
+@fig-volcano-slice colors the ground above 160 meters orange.
+
+::: {.content-visible when-format="html"}
+
+::: {#fig-volcano-slice}
+
+```{r}
+#| eval: !expr knitr::is_html_output()
+plane <- matrix(160, nrow = length(west), ncol = length(north))
+
+plotly::plot_ly(x = north, y = west, showscale = FALSE) |>
+  # two colors that meet at 160 meters
+  plotly::add_surface(
+    z = t(volcano),
+    cmin = 159.9,
+    cmax = 160.1,
+    colorscale = list(list(0, "gray"), list(1, "#D55E00"))
+  ) |>
+  plotly::add_surface(
+    z = plane,
+    opacity = 0.4,
+    colorscale = list(list(0, "#0072B2"), list(1, "#0072B2"))
+  ) |>
+  plotly::layout(scene = list(
+    xaxis = list(title = list(text = "Distance north (m)")),
+    yaxis = list(title = list(text = "Distance west (m)")),
+    zaxis = list(title = list(text = "Height (m)")),
+    aspectmode = "data",
+    camera = list(eye = list(x = 1.6, y = -2.1, z = 1.8))
+  ), margin = list(l = 0, r = 0, t = 0, b = 0))
+```
+
+Maunga Whau, with the ground above 160 meters in orange and a blue plane at 160 meters.
+The plane cuts the surface along the two curves of @fig-volcano-line.
+
+:::
+
+:::
+
+::: {.content-visible unless-format="html"}
+
+```{r}
+#| label: fig-volcano-slice
+#| fig-cap: "Maunga Whau, with the ground above 160 meters in orange."
+#| fig-alt: >-
+#|   Surface of the volcano. An orange ring, the rim, stands above 160 meters.
+#|   The gray ground outside the ring and the gray crater floor inside it are
+#|   lower.
+#| fig-width: 6
+#| fig-height: 4.5
+#| eval: !expr isFALSE(knitr::is_html_output())
+corners <- volcano[-1, -1] + volcano[-1, -61] +
+  volcano[-87, -1] + volcano[-87, -61]
+persp(
+  x = north, y = west, z = volcano, scale = FALSE,
+  theta = 30, phi = 40, border = NA,
+  shade = 0.4, ltheta = 120,
+  ticktype = "detailed", nticks = 3,
+  col = ifelse(corners / 4 > 160, "#D55E00", "gray"),
+  xlab = "Distance north (m)",
+  ylab = "Distance west (m)",
+  zlab = "Height (m)"
+)
+```
+
+:::
+
+The higher ground is the ring between the two pieces of the line.
+The ring is the rim of the crater.
+
+- The large piece runs along the outer slope of the volcano.
+- The small piece runs along the inner slope,
+  down to the crater floor.
+
+:::
