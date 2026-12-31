@@ -1,9 +1,13 @@
-# Update this site's copies of the lab's Quarto extensions, such as
-# code-language-labels, from the repositories that own them (gha#3009).
+# Keep the files this site shares with the lab's other sites, such as the
+# theme dropdown, and its copies of the lab's Quarto extensions the same as
+# their originals (gha#1796, gha#3009).
 # The weekly run (or a manual dispatch) copies each file at its pinned
 # upstream commit, records the commit and sha256 hash in the manifest,
 # and opens a PR only when something changed.
-# Do not hand-edit those copies here; edit them in the extension's repository.
+# Do not hand-edit those copies here; edit them in the repository that owns them.
+# `bundles` names a list kept in gha (vendor-shared-files/bundles/), so a file
+# added to the list arrives here with no edit to this workflow.
+# Naming any list also updates the extensions that this site has.
 name: Sync site scaffolding
 
 on:
@@ -18,7 +22,7 @@ jobs:
       pull-requests: write
     uses: Morrison-Lab/gha/.github/workflows/sync-shared-fragments.yml@v3
     with:
-      bundles: quarto-extensions
+      bundles: notes-site
       manifest-path: .github/site-scaffolding.json
       pr-branch: automated/sync-site-scaffolding
     secrets:
