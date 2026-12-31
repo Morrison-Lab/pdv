@@ -350,7 +350,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-30 16:10:31 (PST)</p>
+  <p class="date">Last modified: 2026-12-30 16:22:09 (PST)</p>
 </section><section class="slide level2"><!-- The sections start at level 1:
 gha's check-heading-levels requires it on a changed page,
 and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="state-the-pattern-in-the-figure" class="title-slide slide level1 center" data-number="1"><h1>
@@ -474,7 +474,7 @@ Figure&nbsp;2: Time to the next eruption against the length of an eruption, for 
 <span class="header-section-number">7</span> Exercise</h1>
 
 </section><section class="slide level2"><div id="exr-ozone-by-month" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 1 (Alt text for five box plots)</strong></span> R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html"><code>airquality</code> data</a> give the ozone level in New York on most days from May to September 1973. <a href="#/fig-ozone-by-month" class="quarto-xref">Figure&nbsp;3</a> shows a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot">box plot</a> for each month.</p>
+<p><span class="theorem-title"><strong>Exercise 1 (Alt text for five box plots)</strong></span> R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html"><code>airquality</code> data</a> give the ozone level in New York on most days from May to September 1973. <a href="#/fig-ozone-by-month" class="quarto-xref">Figure&nbsp;3</a> shows a <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot">box plot</a> for each month, and <a href="#/tbl-ozone-by-month" class="quarto-xref">Table&nbsp;1</a> gives the <a href="https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median">median</a> and the largest value.</p>
 <div class="cell">
 <details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>ozone_days <span class="ot">&lt;-</span> airquality <span class="sc">|&gt;</span></span>
 <span id="cb3-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Ozone)) <span class="sc">|&gt;</span></span>
@@ -486,14 +486,64 @@ Figure&nbsp;2: Time to the next eruption against the length of an eruption, for 
 <span id="cb3-8"><a aria-label="8"></a>  <span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>) <span class="sc">+</span></span>
 <span id="cb3-9"><a aria-label="9"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Month"</span>, <span class="at">y =</span> <span class="st">"Ozone (parts per billion)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="fig-ozone-by-month" class="quarto-float quarto-figure quarto-figure-center" alt="Five box plots of daily ozone in parts per billion, one for each month. The medians from May to September are 18, 23, 60, 52, and 23.">
+<div id="fig-ozone-by-month" class="quarto-float quarto-figure quarto-figure-center" alt="Five box plots of daily ozone, one for each month. The table after this figure gives the median and the largest value of each month.">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ozone-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Daily ozone in New York, May to September 1973.
 </figcaption><div aria-describedby="fig-ozone-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="alt-text_files/figure-html/fig-ozone-by-month-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Daily ozone in New York, May to September 1973."><img data-src="alt-text_files/figure-html/fig-ozone-by-month-1.png" alt="Five box plots of daily ozone in parts per billion, one for each month. The medians from May to September are 18, 23, 60, 52, and 23." width="480"></a>
+<a href="alt-text_files/figure-html/fig-ozone-by-month-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Daily ozone in New York, May to September 1973."><img data-src="alt-text_files/figure-html/fig-ozone-by-month-1.png" alt="Five box plots of daily ozone, one for each month. The table after this figure gives the median and the largest value of each month." width="480"></a>
 </div>
 </figure>
 </div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold"><summary>[R code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>ozone_summary <span class="ot">&lt;-</span> ozone_days <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(<span class="at">Median =</span> <span class="fu">median</span>(Ozone), <span class="at">Largest =</span> <span class="fu">max</span>(Ozone), <span class="at">.by =</span> month) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="at">Month =</span> month)</span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(ozone_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-ozone-by-month" class="cell quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ozone-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Daily ozone by month, in parts per billion.
+</figcaption><div aria-describedby="tbl-ozone-by-month-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top">
+<thead><tr class="header">
+<th style="text-align: left;">Month</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Largest</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">May</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">115</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">June</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">July</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">135</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">August</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">168</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">September</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">96</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
 </div>
 </div>
 <p>An author gives this figure the <a href="#/def-alt-text">alt text</a> “Box plots of ozone by month”.</p>

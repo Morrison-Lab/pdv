@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 16:10:31 (PST)
+Last modified: 2026-12-30 16:22:09 (PST)
 
 # 1 State the pattern in the figure
 
@@ -122,7 +122,7 @@ Some figures hold more than a few sentences can say. The [W3C tutorial on comple
 
 > **NOTE:**
 >
-> **Exercise 1 (Alt text for five box plots)** R’s [`airquality` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html) give the ozone level in New York on most days from May to September 1973. [Figure 3](#fig-ozone-by-month) shows a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each month.
+> **Exercise 1 (Alt text for five box plots)** R’s [`airquality` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html) give the ozone level in New York on most days from May to September 1973. [Figure 3](#fig-ozone-by-month) shows a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each month, and [Table 1](#tbl-ozone-by-month) gives the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) and the largest value.
 >
 > Show R code
 >
@@ -138,9 +138,29 @@ Some figures hold more than a few sentences can say. The [W3C tutorial on comple
 >   labs(x = "Month", y = "Ozone (parts per billion)")
 > ```
 >
-> [![Five box plots of daily ozone in parts per billion, one for each month. The medians from May to September are 18, 23, 60, 52, and 23.](alt-text_files/figure-html/fig-ozone-by-month-1.png)](alt-text_files/figure-html/fig-ozone-by-month-1.png "Figure 3: Daily ozone in New York, May to September 1973.")
+> [![Five box plots of daily ozone, one for each month. The table after this figure gives the median and the largest value of each month.](alt-text_files/figure-html/fig-ozone-by-month-1.png)](alt-text_files/figure-html/fig-ozone-by-month-1.png "Figure 3: Daily ozone in New York, May to September 1973.")
 >
 > Figure 3: Daily ozone in New York, May to September 1973.
+>
+> Show R code
+>
+> ``` downlit
+> ozone_summary <- ozone_days |>
+>   dplyr::summarise(Median = median(Ozone), Largest = max(Ozone), .by = month) |>
+>   dplyr::rename(Month = month)
+>
+> knitr::kable(ozone_summary)
+> ```
+>
+> | Month     | Median | Largest |
+> |:----------|-------:|--------:|
+> | May       |     18 |     115 |
+> | June      |     23 |      71 |
+> | July      |     60 |     135 |
+> | August    |     52 |     168 |
+> | September |     23 |      96 |
+>
+> Table 1: Daily ozone by month, in parts per billion.
 >
 > An author gives this figure the [alt text](#def-alt-text) “Box plots of ozone by month”.
 >
