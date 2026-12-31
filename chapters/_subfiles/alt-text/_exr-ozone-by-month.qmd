@@ -4,14 +4,16 @@
 
 R's [`airquality` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html)
 give the ozone level in New York on most days from May to September 1973.
-@fig-ozone-by-month shows a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each month.
+@fig-ozone-by-month shows a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each month,
+and @tbl-ozone-by-month gives the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) and the largest value.
 
 ```{r}
 #| label: fig-ozone-by-month
 #| fig-cap: "Daily ozone in New York, May to September 1973."
 #| fig-alt: >-
-#|   Five box plots of daily ozone in parts per billion, one for each month.
-#|   The medians from May to September are 18, 23, 60, 52, and 23.
+#|   Five box plots of daily ozone, one for each month.
+#|   The table after this figure gives the median and the largest value
+#|   of each month.
 #| fig-width: 5
 #| fig-height: 3.2
 ozone_days <- airquality |>
@@ -26,8 +28,18 @@ ozone_days |>
 ```
 
 ```{r}
+#| label: tbl-ozone-by-month
+#| tbl-cap: "Daily ozone by month, in parts per billion."
+ozone_summary <- ozone_days |>
+  dplyr::summarise(Median = median(Ozone), Largest = max(Ozone), .by = month) |>
+  dplyr::rename(Month = month)
+
+knitr::kable(ozone_summary)
+```
+
+```{r}
 #| include: false
-# the numbers in the alt text above and in the solution
+# the numbers in the solution
 ozone_medians <- tapply(ozone_days$Ozone, ozone_days$month, median)
 stopifnot(
   all(ozone_medians == c(18, 23, 60, 52, 23)),
