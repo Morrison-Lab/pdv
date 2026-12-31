@@ -122,7 +122,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-71f8514154d994e64d60211d850824b5.css">
+<link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-2f864dea3a88ad6a30a035ab8c618cbd.css">
 <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
 <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -216,18 +216,19 @@
     }
   </style>
 <!--
-    Colour-theme dropdown for the pdv revealjs format: Light, Off-white,
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
     Parchment, Dark. Pulled into every slide deck via the `include-in-header`
     entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
     `styles-reveal.scss`, which defines the palette CSS variables; the select
     reads those vars so it stays legible in every palette. Light is the
     default variable set, Off-white and Parchment are a data-palette attribute
-    on <html>, and Dark is the body.pdv-dark class. The choice is saved under
-    "mln-theme", the key the website's theme dropdown (theme-picker.html) uses,
-    so it carries across the site and the decks. First-time visitors get
-    Dark if their system prefers it, and Off-white otherwise.
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
   --><style>
-    #pdv-theme-select {
+    #qwt-theme-select {
       position: fixed;
       bottom: 8px;
       left: 8px;
@@ -236,30 +237,31 @@
          corners so they don't overlap. Keep them aligned if you bump this. */
       z-index: 31;
       padding: 2px 4px;
-      border: 1px solid var(--pdv-border, rgba(0, 0, 0, 0.2));
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
       border-radius: 4px;
-      background: var(--pdv-chip-bg, rgba(255, 255, 255, 0.8));
-      color: var(--pdv-fg, #000);
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
       cursor: pointer;
       font: 12px sans-serif;
       opacity: 0.7;
     }
-    #pdv-theme-select:hover,
-    #pdv-theme-select:focus-visible {
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
       opacity: 1;
-      border-color: var(--pdv-fg, rgba(0, 0, 0, 0.4));
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
     }
-    #pdv-theme-select:focus-visible {
-      outline: 2px solid var(--pdv-link, #2a76dd);
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
       outline-offset: 2px;
     }
-    @media print { #pdv-theme-select { display: none; } }
+    @media print { #qwt-theme-select { display: none; } }
   </style>
 <script>
   (function () {
     "use strict";
-    var KEY = "mln-theme";
-    var DARK_CLASS = "pdv-dark";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
     var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
     var root = document.documentElement;
 
@@ -268,7 +270,7 @@
     }
 
     function stored() {
-      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
     }
 
     function initialTheme() {
@@ -294,10 +296,10 @@
     applyTheme(start); // set the palette before first paint
 
     function init() {
-      if (document.getElementById("pdv-theme-select")) return;
+      if (document.getElementById("qwt-theme-select")) return;
       applyTheme(start);
       var sel = document.createElement("select");
-      sel.id = "pdv-theme-select";
+      sel.id = "qwt-theme-select";
       sel.setAttribute("aria-label", "Colour theme");
       OPTIONS.forEach(function (o) {
         var opt = document.createElement("option");
@@ -331,7 +333,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-31 09:46:37 (PST)</p>
+  <p class="date">Last modified: 2026-12-31 10:01:42 (PST)</p>
 </section><section class="slide level2"><!-- The sections start at level 1:
 gha's check-heading-levels requires it on a changed page,
 and a page that starts at level 2 numbers its sections 0.1, 0.2. --></section><section><section id="give-each-panel-its-own-subfigure" class="title-slide slide level1 center" data-number="1"><h1>
@@ -552,18 +554,18 @@ Wilke, Claus O. 2019. <em>Fundamentals of Data Visualization</em>. Online editio
     "  line-height: 1;",
     "}",
     "#revealjs-html-link a {",
-    "  color: var(--pdv-muted, rgba(0, 0, 0, 0.5));",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
     "  text-decoration: none;",
-    "  border: 1px solid var(--pdv-border, rgba(0, 0, 0, 0.2));",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
     "  padding: 4px 8px;",
     "  border-radius: 4px;",
-    "  background: var(--pdv-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
     "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
     "}",
     "#revealjs-html-link a:hover {",
-    "  color: var(--pdv-fg, rgba(0, 0, 0, 0.9));",
-    "  background: var(--pdv-chip-bg-hover, rgba(255, 255, 255, 0.98));",
-    "  border-color: var(--pdv-fg, rgba(0, 0, 0, 0.4));",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
     "}"
   ].join("\n");
 
