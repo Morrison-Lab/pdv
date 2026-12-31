@@ -15,4 +15,9 @@ It does not say why ozone is higher in July,
 because that is an interpretation,
 and it belongs in the text beside the figure.
 
+The numbers are in the alt text
+because this author's report has no table.
+Beside a table of the same numbers,
+the alt text can name the plot, state the pattern, and point to the table.
+
 :::

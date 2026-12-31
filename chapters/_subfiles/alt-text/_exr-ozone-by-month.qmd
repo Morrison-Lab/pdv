@@ -48,8 +48,9 @@ stopifnot(
 )
 ```
 
-An author gives this figure the [alt text](#def-alt-text) "Box plots of ozone by month".
+An author puts this figure in a report without the table,
+and gives the figure the [alt text](#def-alt-text) "Box plots of ozone by month".
 
-Give a better alt text.
+Give a better alt text for the report.
 
 :::
