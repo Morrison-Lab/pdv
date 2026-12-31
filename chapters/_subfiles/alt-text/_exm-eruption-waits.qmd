@@ -14,7 +14,9 @@ Each point of the [scatterplot](https://morrison-lab.github.io/sds/exploratory-d
 
 ```{r}
 #| label: fig-eruption-waits
-#| fig-cap: "Time to the next eruption against the length of an eruption, for 272 eruptions of Old Faithful."
+#| fig-cap: >-
+#|   Time to the next eruption against the length of an eruption,
+#|   for 272 eruptions of Old Faithful.
 #| fig-alt: >-
 #|   Scatterplot of the wait for the next eruption against the length of the
 #|   eruption, both in minutes. The points form two groups. The 97 eruptions
