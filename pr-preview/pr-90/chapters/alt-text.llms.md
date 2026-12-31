@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 16:22:09 (PST)
+Last modified: 2026-12-30 16:34:28 (PST)
 
 # 1 State the pattern in the figure
 
@@ -162,9 +162,9 @@ Some figures hold more than a few sentences can say. The [W3C tutorial on comple
 >
 > Table 1: Daily ozone by month, in parts per billion.
 >
-> An author gives this figure the [alt text](#def-alt-text) “Box plots of ozone by month”.
+> An author puts this figure in a report without the table, and gives the figure the [alt text](#def-alt-text) “Box plots of ozone by month”.
 >
-> Give a better alt text.
+> Give a better alt text for the report.
 
 > **NOTE:**
 >
@@ -173,6 +173,8 @@ Some figures hold more than a few sentences can say. The [W3C tutorial on comple
 > > Five box plots of daily ozone in parts per billion, one for each month from May to September. Ozone is highest in the middle of the summer. The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) rises from 18 in May to 60 in July, is 52 in August, and falls back to 23 in September. The highest single day, at 168, is in August.
 >
 > The first sentence names the plot and its axes. The rest gives the numbers and the pattern, which the author’s version leaves out. It does not say why ozone is higher in July, because that is an interpretation, and it belongs in the text beside the figure.
+>
+> The numbers are in the alt text because this author’s report has no table. Beside a table of the same numbers, the alt text can name the plot, state the pattern, and point to the table.
 
 # Further reading
 
