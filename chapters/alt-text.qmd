@@ -1,0 +1,119 @@
+---
+title: "Writing Alt Text"
+format:
+  html: default
+  revealjs:
+    output-file: alt-text-slides.html
+  pdf:
+    output-file: alt-text-handout.pdf
+  docx:
+    output-file: alt-text.docx
+resources:
+  - data/faithful.csv
+---
+
+<!-- The sections start at level 1:
+gha's check-heading-levels requires it on a changed page,
+and a page that starts at level 2 numbers its sections 0.1, 0.2. -->
+
+```{r}
+#| include: false
+library(reticulate)
+python_packages <- c("pandas", "matplotlib>=3.10")
+py_require(python_packages)
+```
+
+# State the pattern in the figure
+
+{{< include _subfiles/alt-text/_def-alt-text.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/alt-text/_exm-eruption-waits.qmd >}}
+
+{{< slidebreak >}}
+
+Write [alt text](#def-alt-text) in three parts:
+
+1. the type of plot and what each axis shows,
+2. the numbers that a reader would take from the plot,
+   such as the largest value or the center of each group,
+3. the pattern, such as a trend, a gap, or two groups.
+
+Keep the first part short.
+Leave out your interpretation of the data,
+and put it in the text beside the figure.
+
+{{< slidebreak >}}
+
+These parts follow a study by @lundgard2022,
+in which 30 blind readers and 90 sighted readers ranked four kinds of descriptions of the same charts.
+The blind readers ranked statistics and trends as the most useful kinds.
+They ranked a description of the axes and marks among the least useful,
+and also a description that adds context or opinion.
+Many sighted readers preferred the added context,
+so a sighted author's own taste is a poor guide here.
+
+# Give the caption and the alt text different jobs
+
+Everyone reads the caption,
+and a reader who uses a screen reader hears the [alt text](#def-alt-text) as well.
+Do not repeat the caption in the alt text.
+Use the caption to say what the data are and where they came from.
+Use the alt text to say what the plot looks like.
+
+If the caption already states the pattern,
+let the alt text give the numbers behind it.
+
+# Leave out what does not carry information
+
+- Do not start with "Image of" or "Figure showing",
+  because a screen reader already says that it has reached an image.
+- Name a color only when the text or the legend uses it to tell groups apart.
+- Do not name the package or the functions that drew the figure.
+
+# Check the numbers against the data
+
+[Alt text](#def-alt-text) is hard to proofread,
+because an author who sees the figure rarely reads it.
+It goes out of date when the data or the plot changes.
+Compute each number that the alt text states,
+and compare the two again after each change to the figure.
+
+# Set the alt text in each tool
+
+- **Quarto and R Markdown code chunks:** set the `fig-alt` option of the chunk,
+  for R and for Python.
+  A chunk that draws several panels takes a list with [one entry for each panel](set-diagrams.qmd#give-each-panel-its-own-subfigure).
+- **Images in Markdown:** add the attribute `fig-alt="..."` to the image.
+  Quarto's guide to [figures](https://quarto.org/docs/authoring/figures.html) shows an example.
+- **ggplot2 outside a document:** add `labs(alt = "...")` to the plot,
+  and read the text back with [`get_alt_text()`](https://ggplot2.tidyverse.org/reference/get_alt_text.html).
+- **Observable Plot:** set the `ariaLabel` option of the plot.
+
+# Describe a complicated figure in the text
+
+Some figures hold more than a few sentences can say.
+The [W3C tutorial on complex images](https://www.w3.org/WAI/tutorials/images/complex/) asks for two descriptions of such a figure:
+a short one in the [alt text](#def-alt-text),
+and a long one that gives the values and the trends.
+Put the long description on the page,
+as a paragraph or a table,
+where every reader can use it.
+
+# Exercise
+
+{{< include _subfiles/alt-text/_exr-ozone-by-month.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include _subfiles/alt-text/_sol-ozone-by-month.qmd >}}
+
+# Further reading {.unnumbered}
+
+{{< include _subfiles/alt-text/_read-alt-text.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

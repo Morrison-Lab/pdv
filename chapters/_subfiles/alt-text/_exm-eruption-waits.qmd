@@ -1,0 +1,93 @@
+::: {#exm-eruption-waits}
+
+## Two alt texts for one scatterplot
+
+<!-- check-example-placement: allow: the example illustrates the rule at the top of this section, which is not a definition or a result -->
+
+`data/faithful.csv` holds R's [`faithful` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html),
+a version of the data in @azzalini1990.
+Each point of the [scatterplot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-scatterplot) in @fig-eruption-waits and @fig-eruption-waits-python is one eruption of the Old Faithful geyser.
+
+::: {.panel-tabset}
+
+### R
+
+```{r}
+#| label: fig-eruption-waits
+#| fig-cap: "Time to the next eruption against the length of an eruption, for 272 eruptions of Old Faithful."
+#| fig-alt: >-
+#|   Scatterplot of the wait for the next eruption against the length of the
+#|   eruption, both in minutes. The points form two groups. The 97 eruptions
+#|   shorter than 3 minutes have a median wait of 54 minutes. The 175 longer
+#|   ones have a median wait of 80 minutes. Within each group, the wait also
+#|   tends to rise with the length.
+#| fig-width: 5
+#| fig-height: 3.5
+library(ggplot2)
+geyser <- readr::read_csv("data/faithful.csv", show_col_types = FALSE)
+
+geyser |>
+  ggplot(aes(x = eruptions, y = waiting)) +
+  geom_point(alpha = 0.5) +
+  expand_limits(x = 0, y = 0) +
+  labs(
+    x = "Eruption length (minutes)",
+    y = "Wait for the next one (minutes)"
+  )
+```
+
+### Python
+
+```{python}
+#| label: fig-eruption-waits-python
+#| fig-cap: "Time to the next eruption against the length of an eruption, for 272 eruptions of Old Faithful."
+#| fig-alt: "Scatterplot of the wait for the next eruption against the length of the eruption, both in minutes. The points form two groups. The 97 eruptions shorter than 3 minutes have a median wait of 54 minutes. The 175 longer ones have a median wait of 80 minutes. Within each group, the wait also tends to rise with the length."
+import matplotlib.pyplot as plt
+import pandas as pd
+
+geyser = pd.read_csv("data/faithful.csv")
+
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+points = ax.scatter(geyser["eruptions"], geyser["waiting"], alpha=0.5)
+label = ax.set_xlabel("Eruption length (minutes)")
+label = ax.set_ylabel("Wait for the next one (minutes)")
+limits = ax.set_xlim(left=0)
+limits = ax.set_ylim(bottom=0)
+plt.show()
+```
+
+:::
+
+```{r}
+#| include: false
+# the numbers in the alt text above
+is_short <- geyser$eruptions < 3
+short_waits <- geyser$waiting[is_short]
+long_waits <- geyser$waiting[!is_short]
+short_lengths <- geyser$eruptions[is_short]
+long_lengths <- geyser$eruptions[!is_short]
+stopifnot(
+  length(short_waits) == 97,
+  length(long_waits) == 175,
+  median(short_waits) == 54,
+  median(long_waits) == 80,
+  cor(short_lengths, short_waits) > 0.2,
+  cor(long_lengths, long_waits) > 0.2
+)
+```
+
+> ❌ Image of a scatterplot of eruption length and waiting time.
+>
+> ✅ Scatterplot of the wait for the next eruption against the length of the eruption, both in minutes.
+> The points form two groups.
+> The 97 eruptions shorter than 3 minutes have a [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) wait of 54 minutes.
+> The 175 longer ones have a median wait of 80 minutes.
+> Within each group, the wait also tends to rise with the length.
+
+The ❌ version names the plot and its axes.
+A reader who hears it does not learn that the eruptions come in two kinds,
+which is the main pattern in the figure.
+The ✅ version is the [alt text](#def-alt-text) of both figures.
+It gives the two groups, their sizes, and their usual waits.
+
+:::

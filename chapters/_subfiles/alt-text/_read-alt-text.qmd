@@ -1,0 +1,8 @@
+- [Complex images](https://www.w3.org/WAI/tutorials/images/complex/), from the W3C Web Accessibility Initiative:
+  how to write a short and a long description of a chart,
+  and how to connect the long one to the image.
+- [Accessible visualization via natural language descriptions](https://arxiv.org/abs/2110.04406) [@lundgard2022]:
+  the study behind the three parts on this page,
+  with four levels of description and an example of each.
+- [Make figures accessible](https://morrison-lab.github.io/psw/chapters/teaching-illustrations.html#make-figures-accessible) in *Principles of Scientific Writing*:
+  the rules for captions, [alt text](#def-alt-text), and shown code in teaching materials.

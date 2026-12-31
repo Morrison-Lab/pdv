@@ -1,0 +1,11 @@
+::: {#def-alt-text}
+
+## Alt text
+
+<!-- def-prose-ok: alt text is a piece of writing, so it has no formula -->
+
+The **alt text** of a figure is a short text that takes the place of the figure for a reader who cannot see it [@wiktionary_alt_text].
+A screen reader reads it aloud,
+and a browser shows it in place of an image that does not load.
+
+:::
