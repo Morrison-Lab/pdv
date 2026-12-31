@@ -1,0 +1,23 @@
+::: {.solution}
+
+One possible [alt text](#def-alt-text) for the [box plots](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) of ozone is:
+
+> Five box plots of daily ozone in parts per billion, one for each month from May to September.
+> Ozone is highest in the middle of the summer.
+> The [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) rises from 18 in May to 60 in July,
+> is 52 in August, and falls back to 23 in September.
+> The highest single day, at 168, is in August.
+
+The first sentence names the plot and its axes.
+The rest gives the numbers and the pattern,
+which the author's version leaves out.
+It does not say why ozone is higher in July,
+because that is an interpretation,
+and it belongs in the text beside the figure.
+
+The numbers are in the alt text
+because this author's report has no table.
+Beside a table of the same numbers,
+the alt text can name the plot, state the pattern, and point to the table.
+
+:::

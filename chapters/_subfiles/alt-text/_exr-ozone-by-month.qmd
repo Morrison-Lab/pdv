@@ -1,0 +1,56 @@
+::: {#exr-ozone-by-month}
+
+## Alt text for five box plots
+
+R's [`airquality` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html)
+give the ozone level in New York on most days from May to September 1973.
+@fig-ozone-by-month shows a [box plot](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-boxplot) for each month,
+and @tbl-ozone-by-month gives the [median](https://morrison-lab.github.io/sds/exploratory-descriptive.html#def-sample-median) and the largest value.
+
+```{r}
+#| label: fig-ozone-by-month
+#| fig-cap: "Daily ozone in New York, May to September 1973."
+#| fig-alt: >-
+#|   Five box plots of daily ozone, one for each month.
+#|   The table after this figure gives the median and the largest value
+#|   of each month.
+#| fig-width: 5
+#| fig-height: 3.2
+ozone_days <- airquality |>
+  dplyr::filter(!is.na(Ozone)) |>
+  dplyr::mutate(month = factor(Month, labels = month.name[5:9]))
+
+ozone_days |>
+  ggplot(aes(x = month, y = Ozone)) +
+  geom_boxplot() +
+  expand_limits(y = 0) +
+  labs(x = "Month", y = "Ozone (parts per billion)")
+```
+
+```{r}
+#| label: tbl-ozone-by-month
+#| tbl-cap: "Daily ozone by month, in parts per billion."
+ozone_summary <- ozone_days |>
+  dplyr::summarise(Median = median(Ozone), Largest = max(Ozone), .by = month) |>
+  dplyr::rename(Month = month)
+
+knitr::kable(ozone_summary)
+```
+
+```{r}
+#| include: false
+# the numbers in the solution
+ozone_medians <- tapply(ozone_days$Ozone, ozone_days$month, median)
+stopifnot(
+  all(ozone_medians == c(18, 23, 60, 52, 23)),
+  max(ozone_days$Ozone) == 168,
+  ozone_days$month[which.max(ozone_days$Ozone)] == "August"
+)
+```
+
+An author puts this figure in a report without the table,
+and gives the figure the [alt text](#def-alt-text) "Box plots of ozone by month".
+
+Give a better alt text for the report.
+
+:::
