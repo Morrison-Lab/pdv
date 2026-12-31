@@ -30,6 +30,11 @@ The code runs when the site is built, so every figure comes from the data shown.
 
 ## Pages
 
+<!-- For authors and reviewers: a new page is listed here in the pull request that adds it. -->
+<!-- Its navbar and sidebar entries come in the next pull request, because check-pr-concerns -->
+<!-- fails one that changes both _quarto-website.yml and a page. -->
+<!-- So a page that is listed here but not yet in the menu is expected, not a defect. -->
+
 - [Plotting One Variable](chapters/one-variable.qmd): <!-- check-title-references: allow --> how a plot's settings change the shape that a reader sees.
 - [Plotting a Binary Outcome](chapters/binary-outcomes.qmd): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.qmd): how far apart a palette's closest two colors are under simulated color vision deficiency.
