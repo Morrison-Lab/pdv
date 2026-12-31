@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 18:42:01 (PST)
+Last modified: 2026-12-30 19:54:21 (PST)
 
 # Welcome
 
@@ -15,9 +15,14 @@ Last modified: 2026-12-30 18:42:01 (PST)
 - [Plotting One Variable](chapters/one-variable.llms.md): how a plot’s settings change the shape that a reader sees.
 - [Plotting a Binary Outcome](chapters/binary-outcomes.llms.md): a rug and two histograms for a 0/1 outcome and a continuous feature.
 - [Choosing Colors](chapters/colors.llms.md): how far apart a palette’s closest two colors are under simulated color vision deficiency.
+- [Interactive Figures](chapters/interactive-figures.llms.md): fix the axes, so that a slider moves the curve and not the scale.
 - [Contour Plots and Surfaces](chapters/surfaces.llms.md): draw the surface beside its contour plot, so that a reader sees which side of a line is higher.
+- [Writing Alt Text](chapters/alt-text.llms.md): give the numbers and the pattern to a reader who cannot see the figure.
 - [Placing Legends](chapters/legends.llms.md): put a figure’s legend below it, so the figure keeps its width on a phone.
 - [Setting Axis Limits](chapters/axes.llms.md): include 0 for every [ratio variable](https://morrison-lab.github.io/sds/data.html#def-ratio-var), and let an unbounded curve leave the panel.
+- [Drawing Set Operations](chapters/set-diagrams.llms.md): draw each operand before the result, one panel each.
+- [Choosing a ggplot2 Theme](chapters/themes.llms.md): pick one theme and set it once.
+- [Quick Plots with tinyplot](chapters/tinyplot.llms.md): grouped plots, legends, and facets in base R graphics.
 
 ## 0.2 Formats
 
