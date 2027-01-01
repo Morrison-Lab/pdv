@@ -62,6 +62,36 @@ when no reader needs exact heights.
   In plotly, set `aspectmode` to `"data"` or to `"cube"`.
 - **View:** choose an angle that does not hide the feature you discuss.
   On a web page, [let the reader turn the surface](interactive-figures.qmd#let-the-reader-turn-a-3d-figure-by-dragging).
+- **Log scales:** when the horizontal positions are evenly spaced on a log scale,
+  plot their logs on a linear axis,
+  and label the ticks with the original values.
+
+{{< slidebreak >}}
+
+In plotly, a log scale on a horizontal axis makes a surface slow to redraw,
+which matters most when a slider redraws it.
+plotly adds points between the positions you give it,
+so that the drawn points fit the gaps between those positions.
+It measures the gaps before it takes logs,
+and there the gaps are very uneven,
+so it adds many more points.
+We drew a surface from 31 by 31 positions, from 0.001 to 30 each way:
+
+- With `type: "log"` on both horizontal axes,
+  plotly.js 4.4.0 drew 714 by 714 points.
+- With the logs on linear axes, it drew 125 by 125 points.
+
+For tick labels at 0.01, 0.1, and 1,
+give plotly the logs of those values as `tickvals`
+and the values themselves as `ticktext`:
+
+```js
+xaxis: {
+  type: "linear",
+  tickvals: [-2, -1, 0],
+  ticktext: ["0.01", "0.1", "1"]
+}
+```
 
 # Show one contour line as a slice
 
