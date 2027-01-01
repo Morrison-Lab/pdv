@@ -90,7 +90,8 @@ We drew a surface from 31 by 31 positions, from 0.001 to about 32 each way:
 
 {{< slidebreak >}}
 
-This code draws the surface $z = xy$ at the positions 0.01, 0.1, and 1.
+This code draws the surface whose height is the product of its two horizontal positions.
+The positions on each axis are 0.01, 0.1, and 1.
 It gives plotly the base-10 logs of the positions as `x`, `y`, and `tickvals`,
 and the positions themselves as `ticktext`.
 The axes of a surface belong to the layout's `scene`:
