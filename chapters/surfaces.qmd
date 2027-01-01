@@ -62,19 +62,26 @@ when no reader needs exact heights.
   In plotly, set `aspectmode` to `"data"` or to `"cube"`.
 - **View:** choose an angle that does not hide the feature you discuss.
   On a web page, [let the reader turn the surface](interactive-figures.qmd#let-the-reader-turn-a-3d-figure-by-dragging).
-- **Log scales:** some surfaces have horizontal positions that are evenly spaced on a log scale.
-  Plot their base-10 logs on a linear axis,
-  and label the ticks with the original values.
 
-{{< slidebreak >}}
+# Draw a surface on log scales
 
-In plotly, a log scale on a horizontal axis makes a surface slow to redraw.
+The horizontal positions of a surface can be evenly spaced on a log scale,
+such as 0.01, 0.1, and 1,
+with uneven gaps between the values themselves.
+Plot the base-10 logs of those positions on a linear axis,
+and label the ticks with the original values.
+
+In plotly, a log axis makes such a surface slow to redraw.
 The delay matters most in a figure that redraws at each move of a slider.
 plotly adds points between the positions you give it,
-so that the drawn points fit the gaps between those positions.
+so that the drawn points fit the gaps between those positions
+([source code](https://github.com/plotly/plotly.js/blob/v4.4.0/src/traces/surface/convert.js)).
 It measures the gaps before it takes logs,
 and there the gaps are very uneven,
 so it adds many more points.
+
+{{< slidebreak >}}
+
 We drew a surface from 31 by 31 positions, from 0.001 to about 32 each way:
 
 - With `type: "log"` on both horizontal axes,
@@ -85,15 +92,39 @@ We drew a surface from 31 by 31 positions, from 0.001 to about 32 each way:
 
 For tick labels at 0.01, 0.1, and 1,
 give plotly the base-10 logs of those values as `tickvals`
-and the values themselves as `ticktext`:
+and the values themselves as `ticktext`.
+The axes of a surface belong to the layout's `scene`:
 
-```js
-xaxis: {
-  type: "linear",
-  tickvals: [-2, -1, 0],
-  ticktext: ["0.01", "0.1", "1"]
-}
+::: {.panel-tabset}
+
+### R
+
+```r
+log_axis <- list(
+  type = "linear",
+  tickvals = c(-2, -1, 0),
+  ticktext = c("0.01", "0.1", "1")
+)
+plotly::layout(
+  figure,
+  scene = list(xaxis = log_axis, yaxis = log_axis)
+)
 ```
+
+### Python
+
+```python
+log_axis = {
+    "type": "linear",
+    "tickvals": [-2, -1, 0],
+    "ticktext": ["0.01", "0.1", "1"],
+}
+figure.update_layout(
+    scene={"xaxis": log_axis, "yaxis": log_axis}
+)
+```
+
+:::
 
 # Show one contour line as a slice
 
