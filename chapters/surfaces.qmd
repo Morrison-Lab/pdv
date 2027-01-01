@@ -76,7 +76,8 @@ The delay matters most in a figure that redraws at each move of a slider.
 plotly adds points between the positions you give it,
 so that the drawn points fit the gaps between those positions
 ([source code](https://github.com/plotly/plotly.js/blob/v4.4.0/src/traces/surface/convert.js)).
-It measures the gaps before it takes logs,
+It measures the gaps
+before it takes logs,
 and there the gaps are very uneven,
 so it adds many more points.
 
