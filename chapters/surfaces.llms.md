@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:24:16 (PST)
+Last modified: 2026-12-31 23:47:14 (PST)
 
 # 1 Put the surface beside its contour plot
 
