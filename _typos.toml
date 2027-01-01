@@ -1,0 +1,9 @@
+# Configuration for crate-ci/typos, read by the check-typos workflow
+# (.github/workflows/check-typos.yml). https://github.com/crate-ci/typos
+# Each entry is a word typos reads as a misspelling that pdv uses on purpose.
+
+[default.extend-words]
+# numpy.arange(), in Python code.
+arange = "arange"
+# Okabe and Ito's name for their orange-red.
+vermillion = "vermillion"
