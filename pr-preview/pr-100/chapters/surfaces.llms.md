@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 22:06:52 (PST)
+Last modified: 2026-12-31 22:21:06 (PST)
 
 # 1 Put the surface beside its contour plot
 
@@ -189,30 +189,42 @@ We drew a surface from 31 by 31 positions, from 0.001 to about 32 each way:
 - With `type: "log"` on both horizontal axes, plotly.js 4.4.0 drew 714 by 714 points.
 - With the logs on linear axes, it drew 125 by 125 points.
 
-For tick labels at 0.01, 0.1, and 1, give plotly the base-10 logs of those values as `tickvals` and the values themselves as `ticktext`. The axes of a surface belong to the layout’s `scene`:
+This code draws the surface whose height is the product of its two horizontal positions. The positions on each axis are 0.01, 0.1, and 1. It gives plotly the base-10 logs of the positions as `x`, `y`, and `tickvals`, and the positions themselves as `ticktext`. The axes of a surface belong to the layout’s `scene`:
 
 ## R
 
 ``` downlit
+positions <- c(0.01, 0.1, 1)
+heights <- outer(positions, positions)
+logs <- log10(positions)
 log_axis <- list(
   type = "linear",
-  tickvals = c(-2, -1, 0),
+  tickvals = logs,
   ticktext = c("0.01", "0.1", "1")
 )
-plotly::layout(
-  figure,
-  scene = list(xaxis = log_axis, yaxis = log_axis)
-)
+plotly::plot_ly(x = logs, y = logs, z = heights) |>
+  plotly::add_surface() |>
+  plotly::layout(
+    scene = list(xaxis = log_axis, yaxis = log_axis)
+  )
 ```
 
 ## Python
 
 ``` python
+import numpy as np
+import plotly.graph_objects as go
+
+positions = np.array([0.01, 0.1, 1])
+heights = np.outer(positions, positions)
+logs = np.log10(positions)
 log_axis = {
     "type": "linear",
-    "tickvals": [-2, -1, 0],
+    "tickvals": logs,
     "ticktext": ["0.01", "0.1", "1"],
 }
+surface = go.Surface(x=logs, y=logs, z=heights)
+figure = go.Figure(surface)
 figure.update_layout(
     scene={"xaxis": log_axis, "yaxis": log_axis}
 )
