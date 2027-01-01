@@ -63,7 +63,7 @@ when no reader needs exact heights.
 - **View:** choose an angle that does not hide the feature you discuss.
   On a web page, [let the reader turn the surface](interactive-figures.qmd#let-the-reader-turn-a-3d-figure-by-dragging).
 - **Log scales:** some surfaces have horizontal positions that are evenly spaced on a log scale.
-  Plot their logs on a linear axis,
+  Plot their base-10 logs on a linear axis,
   and label the ticks with the original values.
 
 {{< slidebreak >}}
@@ -81,8 +81,10 @@ We drew a surface from 31 by 31 positions, from 0.001 to about 32 each way:
   plotly.js 4.4.0 drew 714 by 714 points.
 - With the logs on linear axes, it drew 125 by 125 points.
 
+{{< slidebreak >}}
+
 For tick labels at 0.01, 0.1, and 1,
-give plotly the logs of those values as `tickvals`
+give plotly the base-10 logs of those values as `tickvals`
 and the values themselves as `ticktext`:
 
 ```js
