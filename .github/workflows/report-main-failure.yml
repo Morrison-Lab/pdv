@@ -15,6 +15,7 @@ on:  # zizmor: ignore[dangerous-triggers] -- the job checks out nothing and runs
     workflows:
       - Check Bibliography DOIs
       - Check caller permissions
+      - Check format output files
       - Check junk files
       - Check new markdown lines for missing semantic breaks
       - Check Non-Standard Characters
