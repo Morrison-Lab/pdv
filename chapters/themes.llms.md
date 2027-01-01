@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-31 23:47:14 (PST)
+Last modified: 2027-01-01 00:12:27 (PST)
 
 # 1 Separate the theme from the data
 
@@ -168,11 +168,14 @@ Two choices fit a news graphic but not a figure in notes or a paper:
 # Further reading
 
 - [Balance the data and the context](https://clauswilke.com/dataviz/balance-data-context.html) ([Wilke 2019](#ref-wilke2019)): how much grid, frame, and background a figure needs.
+- [Dynamic and customized data graphics](https://mdsr-book.github.io/mdsr2e/ch-vizIII.html) ([Baumer et al. 2021](#ref-baumer2021mdsr)): a chapter on interactive graphics, Shiny apps, and how to customize a ggplot2 theme. The authors also have a [draft of the third edition](https://mdsr-book.github.io/mdsr3e/) online.
 - [Themes](https://ggplot2-book.org/themes.html) ([Wickham et al., n.d.](#ref-wickham3e)): each part of a ggplot2 figure that a theme sets.
 
 # References
 
 Arnold, Jeffrey B. 2026. *Ggthemes: Extra Themes, Scales and Geoms for ’Ggplot2’*. <https://doi.org/10.32614/CRAN.package.ggthemes>.
+
+Baumer, Benjamin S., Daniel T. Kaplan, and Nicholas J. Horton. 2021. *Modern Data Science with R*. 2nd ed. Chapman; Hall/CRC. <https://doi.org/10.1201/9780429200717>.
 
 Gorman, Kristen B., Tony D. Williams, and William R. Fraser. 2014. “Ecological Sexual Dimorphism and Environmental Variability Within a Community of Antarctic Penguins (Genus *Pygoscelis*).” *PLoS ONE* 9 (3): e90081. <https://doi.org/10.1371/journal.pone.0090081>.
 
